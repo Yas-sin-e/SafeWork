@@ -1,3 +1,8 @@
+> **Mise à jour (28/11/2026) — à lire d'abord :** les consignes du professeur de [`docs/PROMPT_2_V2.md`](docs/PROMPT_2_V2.md)
+> **priment sur ce document pour l'architecture** : 10 Activities maximum (pas de Fragments), navigation par Intent,
+> pas de ViewModel / Repository / LiveData / `Resource<T>`, tout Firebase dans `config/FirebaseConfig`, code simple
+> commenté en français. Les fonctionnalités, le design, l'IA et la contrainte « 100 % gratuit » ci-dessous restent valables.
+
 # MASTER PROMPT — SAFEWORK
 ## Application Android SaaS complète : du projet vide jusqu'à l'APK final
 

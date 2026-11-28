@@ -1,49 +1,72 @@
-# SafeWork
+# SafeWork — version 2
 
-**Signalement et suivi des incidents de sécurité au travail** : application Android SaaS multi-entreprises.
+**Signalement et suivi des incidents de sécurité au travail.** Application Android SaaS multi-entreprises.
 Binôme : Yassine Aounallah et Yassine Laribi. Mini-projet de développement mobile Android.
 
-> Le cahier des charges complet est dans [`CLAUDE.md`](CLAUDE.md).
-> Projet **100 % gratuit** : Firebase plan Spark, sans carte bancaire et sans Play Store (APK signé).
+> Projet **100 % gratuit** : Firebase plan Spark (sans carte bancaire), Cloudflare Worker gratuit, pas de Google Play (APK).
 
-## Stack
+| Document | Contenu |
+|---|---|
+| [`docs/SOUTENANCE_V2.md`](docs/SOUTENANCE_V2.md) | **Dossier de soutenance** : fichiers et relations, schémas, scénario de démo, questions du professeur |
+| [`docs/03_TESTS_V2.md`](docs/03_TESTS_V2.md) | Résultats des tests (parcours A à E, règles, IA, hors-ligne) + [captures](docs/captures/) |
+| [`docs/02_PLAN_V2.md`](docs/02_PLAN_V2.md) · [`docs/01_ANALYSE_V1.md`](docs/01_ANALYSE_V1.md) | Plan de la v2 et analyse de la v1 |
+| [`docs/PROMPT_2_V2.md`](docs/PROMPT_2_V2.md) · [`CLAUDE.md`](CLAUDE.md) | Consignes (prompt 2 prioritaire pour l'architecture, prompt 1 pour les fonctionnalités) |
 
-Java 17 · MVVM (Activity → ViewModel → Repository → Firebase) · Material 3 · ViewBinding ·
-Firebase Auth + Firestore (hors-ligne) · Gradle Kotlin DSL + Version Catalog (`gradle/libs.versions.toml`) ·
-minSdk 26 / targetSdk 36 / compileSdk 36 · AGP 9.3.3 · Gradle 9.6.0.
+La **version 1** est conservée sous le tag Git `v1.0`.
 
-## Avancement
+## Ce que fait l'application
 
-| Phase | Contenu | État |
-|---|---|---|
-| 0 | Projet Java, Gradle, Version Catalog, packages, Git, `CLAUDE.md` | ✅ |
-| 1 | Design system clair/sombre, typographie, composants, icône adaptative, Splash | ✅ (écran de démo) |
-| 2 | Modèles + énumérations, `Resource<T>`, dépôts Firebase, émulateurs | ✅ (16 tests unitaires) |
-| 3 → 13 | Authentification, écrans, IA, notifications, tableau de bord, release | ⏳ |
+- **Ouvrier** : signale un danger en moins de 30 secondes (photo, GPS, type, gravité, description, dictée vocale), suit ses signalements, reçoit les notifications.
+- **Responsable sécurité** : est prévenu tout de suite, assigne une action corrective avec une échéance, ajoute la photo de preuve, clôture ; tableau de bord et résumé IA.
+- **Admin** : crée l'entreprise, invite l'équipe avec des codes (le code fixe le rôle), gère les membres et les zones.
+- **IA** : ML Kit (sur le téléphone) puis Gemini via Firebase AI Logic proposent des suggestions **modifiables**, jamais une décision automatique.
 
-## Ce que vous devez faire vous-mêmes (gratuit)
+## Organisation du code
 
-1. **Valider l'`applicationId`** : `com.safework.app` est proposé. Il ne faut plus le changer une fois enregistré dans Firebase.
-2. **Créer le projet Firebase** sur https://console.firebase.google.com :
-   - « Ajouter un projet » → nom `SafeWork` → Google Analytics facultatif.
-   - **Rester sur le plan Spark** : ne jamais cliquer sur « Passer au forfait Blaze ».
-   - « Ajouter une application » → Android → package `com.safework.app` → télécharger **`google-services.json`**.
-   - Copier ce fichier dans `app/google-services.json`. Il est ignoré par Git.
-   - Menu **Authentication** → « Commencer » → activer **E-mail/Mot de passe**.
-   - Menu **Firestore Database** → « Créer une base de données » → emplacement `eur3` (Europe) → **mode production**.
-3. **Créer un compte Cloudflare gratuit** sur https://dash.cloudflare.com/sign-up, sans carte. Il ne servira qu'à la phase 9 (notifications push).
-4. **Installer Node.js LTS** (https://nodejs.org), nécessaire pour la Firebase Local Emulator Suite et les tests des règles (phase 3).
+```
+app/src/main/java/com/safework/app/
+    activities/   10 Activities (une par écran, navigation par Intent)
+    adapters/     IncidentAdapter, NotificationAdapter, MembreAdapter (RecyclerView), RaccourciAdapter (GridView)
+    models/       Entreprise, Zone, Invitation, Utilisateur, Incident, HistoriqueStatut, ActionCorrective, Notification
+    config/       FirebaseConfig (tout Firebase), WorkerConfig (push), NotificationService (réception FCM)
+    ia/           AIService (ML Kit + Gemini)
+    utils/        Constantes, DateUtils, ImageUtils, UiUtils, RappelWorker
+firestore.rules   règles de sécurité (notre « serveur »)
+tests-regles/     37 tests des règles sur l'émulateur Firestore
+worker/           Cloudflare Worker des notifications push (TypeScript)
+donnees-demo/     données de démonstration pour l'émulateur local
+docs/             documents du projet et de la soutenance
+```
 
-Sans `google-services.json`, l'application compile et se lance quand même, avec un message « Firebase n'est pas encore configuré ».
+Stack : Java 17 · vues XML Material 3 · ViewBinding · Firebase Auth + Firestore + Messaging + AI Logic · ML Kit · MPAndroidChart · WorkManager · minSdk 26 / targetSdk 36 · AGP 9.3.3 · Gradle 9.6.0.
 
-## Lancer le projet
+## Lancer l'application (sans compte Firebase, avec l'émulateur local)
 
-- **Android Studio** : File → Open → ce dossier → attendre le Gradle Sync → ▶ Run.
-- **Ligne de commande** (émulateur ouvert ou téléphone branché) :
+Il faut Android Studio (et son émulateur) et **Node.js LTS** (https://nodejs.org).
+
+1. Démarrer l'émulateur Firebase avec les données de démo (laisser ce terminal ouvert) :
+
+```powershell
+cd tests-regles; npm install; npm run demo
+```
+
+2. Ouvrir le projet dans Android Studio (File → Open → ce dossier) puis ▶ **Run** sur un émulateur Android.
+   En ligne de commande :
 
 ```powershell
 $env:JAVA_HOME="C:\Program Files\Android\Android Studio\jbr"; .\gradlew installDebug
 ```
+
+Sans `google-services.json`, l'application de debug se connecte automatiquement à l'émulateur local (projet `demo-safework`). L'interface de l'émulateur est sur http://127.0.0.1:4000.
+
+### Comptes de démonstration (émulateur local uniquement)
+
+| Rôle | E-mail | Mot de passe |
+|---|---|---|
+| Admin (responsable) | `chef@safework.fr` | `demo1234` |
+| Ouvrier | `marc@safework.fr` | `demo1234` |
+
+Entreprise « Chantier Demo » avec 3 zones et 2 incidents. Codes d'invitation déjà créés : `ACZ87LZX` (ouvrier) et `D9489U5C` (responsable), valables jusqu'au 05/12/2026 ; l'admin peut en générer d'autres dans Profil → « Gérer l'équipe et les zones ».
 
 ## Tests
 
@@ -53,19 +76,54 @@ $env:JAVA_HOME="C:\Program Files\Android\Android Studio\jbr"; .\gradlew installD
 ```powershell
 .\gradlew lintDebug
 ```
-
-## Architecture (packages)
-
+```powershell
+cd tests-regles; npm test
 ```
-com.safework.app
-  data/enums        Role, TypeDanger, Gravite, Statut, StatutAction
-  data/model        Entreprise, Zone, Invitation, Utilisateur, Incident, HistoriqueStatut,
-                    ActionCorrective, Notification, Photo
-  data/repository   FirestoreChemins, AuthRepository, IncidentRepository
-  data/remote       FirebaseProvider (cache hors-ligne, émulateurs) — puis AIService (phase 6)
-  ui/common         Badges, StatutStepperView, EdgeToEdgeUtils
-  ui/demo           DesignSystemActivity (démo des composants)
-  util              Resource<T>, FirebaseErreurs, FirestoreLiveData, TaskLiveData, ThemeManager
+```powershell
+cd worker; npm install; npm run verifier
 ```
 
-L'ancienne version Kotlin + SQLite reste dans l'historique Git (commits `c0932b4` et `31289bf`).
+## Passer au vrai projet Firebase (à faire par vous, gratuit)
+
+1. https://console.firebase.google.com → « Ajouter un projet » → **rester sur le plan Spark** (ne jamais passer en Blaze).
+2. Ajouter une application Android, package **`com.safework.app`**, télécharger `google-services.json` dans `app/` (il est ignoré par Git).
+3. **Authentication** → activer « E-mail/Mot de passe ». **Firestore** → créer la base (mode production, région `eur3`).
+4. Publier les règles : `cd tests-regles; npx firebase login; npx firebase deploy --only firestore:rules --project <id-du-projet>`.
+5. **Firebase AI Logic** → « Commencer » → fournisseur **Gemini Developer API** (niveau gratuit). C'est ce qui active les vraies suggestions de l'IA.
+6. Recompiler : avec `google-services.json`, l'app utilise le vrai projet (l'émulateur n'est plus utilisé).
+
+## Notifications push (Cloudflare Worker, gratuit)
+
+1. Compte gratuit sur https://dash.cloudflare.com/sign-up (sans carte).
+2. Console Firebase → Paramètres du projet → Comptes de service → « Générer une nouvelle clé privée » (fichier JSON, **à ne jamais mettre dans Git**).
+3. Dans `worker/` :
+
+```powershell
+npx wrangler login
+```
+```powershell
+npx wrangler kv namespace create CACHE
+```
+
+   Coller l'identifiant obtenu et l'id du projet Firebase dans `wrangler.toml`, puis :
+
+```powershell
+npx wrangler secret put FIREBASE_SERVICE_ACCOUNT
+```
+```powershell
+npm run deployer
+```
+
+4. Mettre l'adresse du Worker dans `gradle.properties` : `safework.workerUrl=https://safework-notifications.<vous>.workers.dev`, puis recompiler.
+
+Sans Worker, les notifications in-app (cloche, écran Notifications) fonctionnent quand même.
+
+## Release (APK signé)
+
+La clé de signature se crée **vous-mêmes** (elle ne doit jamais être dans Git) :
+
+```powershell
+keytool -genkeypair -v -keystore safework-release.jks -keyalg RSA -keysize 2048 -validity 10000 -alias safework
+```
+
+Ensuite : `keystore.properties` (ignoré par Git) + `signingConfigs` dans `app/build.gradle.kts`, puis `.\gradlew assembleRelease`.
