@@ -28,7 +28,7 @@ public final class WorkerConfig {
 
     /**
      * Demande au Worker d'envoyer la notification push.
-     * @param type NOUVEL_INCIDENT ou CHANGEMENT_STATUT
+     * @param type NOUVEL_INCIDENT, CHANGEMENT_STATUT ou ACTION_ASSIGNEE
      */
     public static void notifier(String type, String entrepriseId, String incidentId) {
         FirebaseUser compte = FirebaseConfig.auth().getCurrentUser();

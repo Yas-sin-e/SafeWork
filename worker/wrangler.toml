@@ -1,0 +1,16 @@
+# Cloudflare Worker SafeWork (plan Workers Free : 100 000 requêtes / jour, sans carte bancaire)
+name = "safework-notifications"
+main = "src/index.ts"
+compatibility_date = "2026-11-01"
+
+[vars]
+# Identifiant du projet Firebase (console Firebase > Paramètres du projet)
+FIREBASE_PROJECT_ID = "a-remplacer-par-votre-projet"
+
+# Stockage clé-valeur gratuit (jeton OAuth en cache + anti-abus).
+# Créer avec : npx wrangler kv namespace create CACHE   puis coller l'id ici.
+[[kv_namespaces]]
+binding = "CACHE"
+id = "a-remplacer-par-l-id-du-namespace"
+
+# Secret (jamais dans Git) : npx wrangler secret put FIREBASE_SERVICE_ACCOUNT

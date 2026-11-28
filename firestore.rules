@@ -9,10 +9,9 @@ service cloud.firestore {
   match /databases/{database}/documents {
 
     // ---------- Fonctions utiles ----------
-    function chemin(p) { return /databases/$(database)/documents/$(p); }
     function connecte() { return request.auth != null; }
-    function aUnProfil() { return exists(chemin('utilisateurs/' + request.auth.uid)); }
-    function moi() { return get(chemin('utilisateurs/' + request.auth.uid)).data; }
+    function aUnProfil() { return exists(/databases/$(database)/documents/utilisateurs/$(request.auth.uid)); }
+    function moi() { return get(/databases/$(database)/documents/utilisateurs/$(request.auth.uid)).data; }
     // Membre actif de l'entreprise eid
     function membre(eid) { return connecte() && aUnProfil() && moi().entrepriseId == eid && moi().actif == true; }
     // Responsable ou Admin de l'entreprise eid
@@ -37,17 +36,17 @@ service cloud.firestore {
       function creationAdmin() {
         let eid = request.resource.data.entrepriseId;
         return request.resource.data.role == 'ADMIN'
-          && !exists(chemin('entreprises/' + eid))
-          && getAfter(chemin('entreprises/' + eid)).data.adminId == request.auth.uid;
+          && !exists(/databases/$(database)/documents/entreprises/$(eid))
+          && getAfter(/databases/$(database)/documents/entreprises/$(eid)).data.adminId == request.auth.uid;
       }
       function creationAvecCode() {
         let code = request.resource.data.codeInvitationUtilise;
-        let inv = get(chemin('invitations/' + code)).data;
+        let inv = get(/databases/$(database)/documents/invitations/$(code)).data;
         return inv.entrepriseId == request.resource.data.entrepriseId
           && inv.role == request.resource.data.role
           && inv.dateExpiration > request.time
           && inv.utilisations < inv.utilisationsMax
-          && getAfter(chemin('invitations/' + code)).data.utilisations == inv.utilisations + 1;
+          && getAfter(/databases/$(database)/documents/invitations/$(code)).data.utilisations == inv.utilisations + 1;
       }
 
       // Modifier : soi-même seulement son nom ; l'admin seulement le rôle et l'état actif d'un membre
@@ -74,7 +73,7 @@ service cloud.firestore {
       // Le nouveau membre augmente le compteur de 1, dans le même batch que la création de son profil
       allow update: if connecte() && !aUnProfil() && seulement(['utilisations'])
                     && request.resource.data.utilisations == resource.data.utilisations + 1
-                    && getAfter(chemin('utilisateurs/' + request.auth.uid)).data.codeInvitationUtilise == code;
+                    && getAfter(/databases/$(database)/documents/utilisateurs/$(request.auth.uid)).data.codeInvitationUtilise == code;
       allow delete: if admin(resource.data.entrepriseId);
     }
 
@@ -85,7 +84,7 @@ service cloud.firestore {
       // Un membre peut prévenir un autre membre de LA MÊME entreprise
       allow create: if connecte() && aUnProfil()
                     && request.resource.data.entrepriseId == moi().entrepriseId
-                    && get(chemin('utilisateurs/' + uid)).data.entrepriseId == moi().entrepriseId
+                    && get(/databases/$(database)/documents/utilisateurs/$(uid)).data.entrepriseId == moi().entrepriseId
                     && request.resource.data.lue == false;
     }
 
@@ -96,8 +95,8 @@ service cloud.firestore {
       allow create: if connecte() && !aUnProfil()
                     && request.resource.data.adminId == request.auth.uid
                     && request.resource.data.plan == 'GRATUIT'
-                    && getAfter(chemin('utilisateurs/' + request.auth.uid)).data.entrepriseId == eid
-                    && getAfter(chemin('utilisateurs/' + request.auth.uid)).data.role == 'ADMIN';
+                    && getAfter(/databases/$(database)/documents/utilisateurs/$(request.auth.uid)).data.entrepriseId == eid
+                    && getAfter(/databases/$(database)/documents/utilisateurs/$(request.auth.uid)).data.role == 'ADMIN';
       allow update: if (admin(eid) && seulement(['nom', 'secteur']))
                     || (gestionnaire(eid) && seulement(['resumeIA', 'dateResumeIA']));
 
@@ -129,7 +128,7 @@ service cloud.firestore {
                       && request.resource.data.gravite in ['FAIBLE', 'MOYENNE', 'ELEVEE', 'CRITIQUE']
                       && request.resource.data.description is string
                       && request.resource.data.description.size() <= 1000
-                      && existsAfter(chemin('entreprises/' + eid + '/incidents/' + id + '/historique/OUVERT'));
+                      && existsAfter(/databases/$(database)/documents/entreprises/$(eid)/incidents/$(id)/historique/OUVERT);
 
         // L'ouvrier modifie seulement la description de SON incident tant qu'il est ouvert
         allow update: if (membre(eid) && resource.data.auteurId == request.auth.uid
@@ -144,12 +143,12 @@ service cloud.firestore {
                           && request.resource.data.statut == suivant(resource.data.statut)
                           && seulement(['statut', 'responsableId', 'echeanceAction', 'dateMiseAJour',
                                         'dateCloture', 'dureeResolutionMinutes'])
-                          && existsAfter(chemin('entreprises/' + eid + '/incidents/' + id + '/historique/' + request.resource.data.statut))
+                          && existsAfter(/databases/$(database)/documents/entreprises/$(eid)/incidents/$(id)/historique/$(request.resource.data.statut))
                           && (request.resource.data.statut != 'CLOS' || clotureValide()));
 
         // Clôture : action terminée avec une preuve photo, date et durée obligatoires
         function clotureValide() {
-          let action = get(chemin('entreprises/' + eid + '/incidents/' + id + '/actions/principale')).data;
+          let action = get(/databases/$(database)/documents/entreprises/$(eid)/incidents/$(id)/actions/principale).data;
           return action.statut == 'TERMINEE' && action.preuvePhotoId is string
             && request.resource.data.dateCloture is timestamp
             && request.resource.data.dureeResolutionMinutes is int;
@@ -164,10 +163,10 @@ service cloud.firestore {
                         && request.resource.data.nouveauStatut == statut
                         && request.resource.data.parId == request.auth.uid
                         && ((statut == 'OUVERT'
-                             && !exists(chemin('entreprises/' + eid + '/incidents/' + id))
-                             && getAfter(chemin('entreprises/' + eid + '/incidents/' + id)).data.auteurId == request.auth.uid)
+                             && !exists(/databases/$(database)/documents/entreprises/$(eid)/incidents/$(id))
+                             && getAfter(/databases/$(database)/documents/entreprises/$(eid)/incidents/$(id)).data.auteurId == request.auth.uid)
                             || (gestionnaire(eid)
-                             && getAfter(chemin('entreprises/' + eid + '/incidents/' + id)).data.statut == statut));
+                             && getAfter(/databases/$(database)/documents/entreprises/$(eid)/incidents/$(id)).data.statut == statut));
         }
 
         // Action corrective (une par incident) : Responsable / Admin

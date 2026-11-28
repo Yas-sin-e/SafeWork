@@ -19,3 +19,4 @@ keystore.properties
 # Fichier Firebase propre à chaque projet (debug / release), à télécharger depuis la console
 app/google-services.json
 app/src/*/google-services.json
+*.log

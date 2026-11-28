@@ -470,6 +470,7 @@ public final class FirebaseConfig {
             notifierAuteur(incident, R.string.notif_statut_en_traitement);
             notifierUtilisateur(action.assigneA, appContext.getString(R.string.notif_action_titre),
                     appContext.getString(R.string.notif_action_message, incident.zoneNom), incident.id);
+            WorkerConfig.notifier("ACTION_ASSIGNEE", eid(), incident.id);
             r.succes(null);
         }).addOnFailureListener(e -> r.echec(messageErreur(e)));
     }
