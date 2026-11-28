@@ -1,0 +1,16 @@
+{
+  "name": "safework-tests-regles",
+  "private": true,
+  "description": "Tests des règles de sécurité Firestore de SafeWork sur l'émulateur local (gratuit)",
+  "type": "module",
+  "scripts": {
+    "test": "firebase emulators:exec --only firestore --project demo-safework --config ../firebase.json \"node --test regles.test.js\"",
+    "emulateurs": "firebase emulators:start --only auth,firestore --project demo-safework --config ../firebase.json",
+    "demo": "firebase emulators:start --only auth,firestore --project demo-safework --config ../firebase.json --import ../donnees-demo"
+  },
+  "devDependencies": {
+    "@firebase/rules-unit-testing": "^6.0.0",
+    "firebase": "^13.4.0",
+    "firebase-tools": "^15.37.0"
+  }
+}

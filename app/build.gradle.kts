@@ -2,35 +2,39 @@ plugins {
     alias(libs.plugins.android.application)
 }
 
-// google-services.json est téléchargé depuis la console Firebase (plan Spark gratuit).
-// Tant qu'il est absent, le projet compile quand même : l'app affiche un message de configuration.
+// google-services.json se télécharge depuis la console Firebase (plan Spark gratuit).
+// Sans ce fichier, l'app de debug utilise la Firebase Local Emulator Suite (projet « demo-safework »).
 val hasGoogleServices = file("google-services.json").exists()
 if (hasGoogleServices) {
     apply(plugin = libs.plugins.google.services.get().pluginId)
 }
+
+// Réglages lus dans gradle.properties (ou ~/.gradle/gradle.properties)
+fun reglage(nom: String, defaut: String) = providers.gradleProperty(nom).orNull ?: defaut
 
 android {
     namespace = "com.safework.app"
     compileSdk = 36
 
     defaultConfig {
-        // ⚠️ applicationId à valider avant de l'enregistrer dans Firebase (voir CLAUDE.md §10.1)
         applicationId = "com.safework.app"
         minSdk = 26
         targetSdk = 36
         versionCode = 1
-        versionName = "1.0.0"
+        versionName = "2.0.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
         buildConfigField("boolean", "FIREBASE_CONFIGURED", hasGoogleServices.toString())
-        buildConfigField(
-            "boolean", "USE_EMULATORS",
-            (providers.gradleProperty("safework.useEmulators").orNull ?: "false")
-        )
+        buildConfigField("String", "WORKER_URL", "\"${reglage("safework.workerUrl", "")}\"")
     }
 
     buildTypes {
+        debug {
+            // true : l'app parle à la Firebase Local Emulator Suite (10.0.2.2) au lieu du vrai projet
+            buildConfigField("boolean", "USE_EMULATORS", reglage("safework.useEmulators", (!hasGoogleServices).toString()))
+        }
         release {
+            buildConfigField("boolean", "USE_EMULATORS", "false")
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
@@ -55,18 +59,23 @@ dependencies {
     implementation(libs.androidx.core.splashscreen)
     implementation(libs.androidx.constraintlayout)
     implementation(libs.androidx.recyclerview)
-    implementation(libs.androidx.swiperefreshlayout)
-    implementation(libs.androidx.lifecycle.viewmodel)
-    implementation(libs.androidx.lifecycle.livedata)
+    implementation(libs.androidx.work.runtime)
+    implementation(libs.androidx.exifinterface)
     implementation(libs.material)
 
+    // Firebase (plan Spark) : authentification, base de données, push, IA Gemini
     implementation(platform(libs.firebase.bom))
     implementation(libs.firebase.auth)
     implementation(libs.firebase.firestore)
+    implementation(libs.firebase.messaging)
+    implementation(libs.firebase.ai)
+
+    implementation(libs.mlkit.image.labeling)    // IA sur le téléphone (hors-ligne)
+    implementation(libs.play.services.location) // GPS
+    implementation(libs.mpandroidchart)         // graphiques du tableau de bord
 
     testImplementation(libs.junit)
-    testImplementation(libs.mockito.core)
-    testImplementation(libs.androidx.arch.core.testing)
+    testImplementation(libs.org.json)   // vrai org.json pour tester la lecture des réponses Gemini
     androidTestImplementation(libs.androidx.test.junit)
     androidTestImplementation(libs.androidx.test.runner)
     androidTestImplementation(libs.androidx.espresso.core)

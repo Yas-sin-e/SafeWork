@@ -1,4 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!-- Badge de gravité / statut : texte et couleur posés par ui.common.Badges -->
-<TextView xmlns:android="http://schemas.android.com/apk/res/android"
-    style="@style/Widget.SafeWork.Badge" />

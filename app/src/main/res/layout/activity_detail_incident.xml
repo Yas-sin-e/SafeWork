@@ -1,0 +1,295 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Écran 6 : Détail et action corrective (LinearLayout + RelativeLayout pour les infos). -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/racine"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/sw_bg"
+    android:orientation="vertical"
+    android:paddingStart="@dimen/sw_screen_margin"
+    android:paddingEnd="@dimen/sw_screen_margin">
+
+    <include
+        android:id="@+id/entete"
+        layout="@layout/view_entete" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingBottom="@dimen/sw_space_xl">
+
+            <TextView
+                android:id="@+id/titre"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/sw_space_s"
+                android:text="@string/detail_titre"
+                android:textAppearance="@style/TextAppearance.SafeWork.Headline" />
+
+            <!-- Bandeau vert quand l'incident est clos -->
+            <TextView
+                android:id="@+id/bandeauClos"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/sw_space_m"
+                android:background="@drawable/bg_bandeau_clos"
+                android:drawablePadding="@dimen/sw_space_s"
+                android:gravity="center_vertical"
+                android:padding="@dimen/sw_space_m"
+                android:textColor="@color/sw_navy_900"
+                android:textStyle="bold"
+                android:visibility="gone"
+                app:drawableStartCompat="@drawable/ic_check"
+                app:drawableTint="@color/sw_navy_900" />
+
+            <ImageView
+                android:id="@+id/photo"
+                android:layout_width="match_parent"
+                android:layout_height="220dp"
+                android:layout_marginTop="@dimen/sw_space_m"
+                android:background="@drawable/bg_photo"
+                android:clipToOutline="true"
+                android:contentDescription="@string/cd_photo_incident"
+                android:scaleType="centerCrop"
+                android:visibility="gone" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/sw_space_m"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/type"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:textAppearance="@style/TextAppearance.SafeWork.Title"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/badgeGravite"
+                    style="@style/Widget.SafeWork.Badge" />
+            </LinearLayout>
+
+            <TextView
+                style="@style/SafeWork.Section"
+                android:layout_marginTop="@dimen/sw_space_l"
+                android:text="@string/champ_statut" />
+
+            <include
+                android:id="@+id/stepper"
+                layout="@layout/view_stepper" />
+
+            <!-- Informations -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/sw_space_m">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <include android:id="@+id/infoAuteur" layout="@layout/view_info" />
+                    <include android:id="@+id/infoDate" layout="@layout/view_info" />
+                    <include android:id="@+id/infoZone" layout="@layout/view_info" />
+                    <include android:id="@+id/infoAdresse" layout="@layout/view_info" />
+                    <include android:id="@+id/infoDescription" layout="@layout/view_info" />
+                    <include android:id="@+id/infoAction" layout="@layout/view_info" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Photo de preuve (visible par tous dès qu'elle existe) -->
+            <ImageView
+                android:id="@+id/photoPreuve"
+                android:layout_width="match_parent"
+                android:layout_height="160dp"
+                android:layout_marginTop="@dimen/sw_space_m"
+                android:background="@drawable/bg_photo"
+                android:clipToOutline="true"
+                android:contentDescription="@string/cd_photo_preuve"
+                android:scaleType="centerCrop"
+                android:visibility="gone" />
+
+            <!-- Suggestions IA (Responsable / Admin) -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/carteIA"
+                style="@style/Widget.SafeWork.Card.Accent"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/sw_space_m"
+                android:visibility="gone">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:drawablePadding="@dimen/sw_space_s"
+                        android:gravity="center_vertical"
+                        android:text="@string/detail_ia_titre"
+                        android:textAppearance="@style/TextAppearance.SafeWork.Title"
+                        android:textColor="@color/sw_on_primary"
+                        app:drawableStartCompat="@drawable/ic_auto_awesome"
+                        app:drawableTint="@color/sw_on_primary" />
+
+                    <TextView
+                        android:id="@+id/texteIA"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/sw_space_s"
+                        android:text="@string/signalement_analyse_en_cours"
+                        android:textAppearance="@style/TextAppearance.SafeWork.Body"
+                        android:textColor="@color/sw_on_primary" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/sw_space_s"
+                        android:text="@string/detail_ia_mention"
+                        android:textAppearance="@style/TextAppearance.SafeWork.Caption"
+                        android:textColor="@color/sw_on_primary"
+                        android:textStyle="italic" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnUtiliserIA"
+                            style="@style/Widget.SafeWork.Button.Text"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:visibility="gone"
+                            android:text="@string/detail_ia_utiliser"
+                            android:textColor="@color/sw_on_primary" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnRegenererIA"
+                            style="@style/Widget.SafeWork.Button.Text"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/detail_ia_regenerer"
+                            android:textColor="@color/sw_on_primary" />
+                    </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Action corrective (Responsable / Admin, incident pas clos) -->
+            <LinearLayout
+                android:id="@+id/sectionAction"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <TextView
+                    style="@style/SafeWork.Section"
+                    android:text="@string/detail_action_titre" />
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/champAction"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="@string/champ_action">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/saisieAction"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="textMultiLine|textCapSentences"
+                        android:minLines="2" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <TextView
+                    style="@style/SafeWork.Libelle"
+                    android:labelFor="@id/spinnerAssigne"
+                    android:text="@string/detail_assigne" />
+
+                <Spinner
+                    android:id="@+id/spinnerAssigne"
+                    style="@style/Widget.SafeWork.Spinner"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content" />
+
+                <TextView
+                    style="@style/SafeWork.Libelle"
+                    android:text="@string/detail_echeance" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnEcheance"
+                    style="@style/Widget.SafeWork.Button.Secondary"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/detail_choisir_date"
+                    app:icon="@drawable/ic_calendar" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnEnregistrerAction"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/sw_space_m"
+                    android:text="@string/detail_enregistrer_action" />
+
+                <!-- Preuve et clôture : seulement quand l'incident est « En traitement » -->
+                <LinearLayout
+                    android:id="@+id/sectionCloture"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:visibility="gone">
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnPreuve"
+                        style="@style/Widget.SafeWork.Button.Secondary"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/sw_space_m"
+                        android:text="@string/detail_preuve"
+                        app:icon="@drawable/ic_camera" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnCloturer"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/sw_space_s"
+                        android:text="@string/detail_cloturer" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/lectureSeule"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/sw_space_m"
+                android:text="@string/detail_lecture_seule"
+                android:textAppearance="@style/TextAppearance.SafeWork.Caption"
+                android:visibility="gone" />
+
+            <!-- Historique des statuts (lignes ajoutées par le code) -->
+            <TextView
+                style="@style/SafeWork.Section"
+                android:text="@string/detail_historique" />
+
+            <LinearLayout
+                android:id="@+id/listeHistorique"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

@@ -1,0 +1,189 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Écran 1 : Connexion (ConstraintLayout). Le panneau de présentation s'affiche par-dessus au 1er lancement. -->
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/racine"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/sw_bg">
+
+    <ScrollView
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:fillViewport="true"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_horizontal"
+            android:orientation="vertical"
+            android:padding="@dimen/sw_screen_margin">
+
+            <ImageView
+                android:layout_width="72dp"
+                android:layout_height="87dp"
+                android:layout_marginTop="@dimen/sw_space_xxl"
+                android:contentDescription="@string/cd_logo"
+                android:src="@drawable/ic_logo" />
+
+            <!-- « Safe » en blanc + « Work » en orange -->
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/sw_space_m"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/logo_safe"
+                    android:textColor="@color/sw_text_primary"
+                    android:textSize="40sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/logo_work"
+                    android:textColor="@color/sw_orange_500"
+                    android:textSize="40sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/sw_space_s"
+                android:layout_marginBottom="@dimen/sw_space_xl"
+                android:text="@string/connexion_bienvenue"
+                android:textAppearance="@style/TextAppearance.SafeWork.BodySecondary" />
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/champEmail"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="@string/champ_email">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/saisieEmail"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:autofillHints="emailAddress"
+                    android:inputType="textEmailAddress" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/champMotDePasse"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/sw_space_m"
+                android:hint="@string/champ_mot_de_passe"
+                app:endIconMode="password_toggle"
+                app:endIconTint="@color/sw_text_secondary">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/saisieMotDePasse"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:autofillHints="password"
+                    android:imeOptions="actionDone"
+                    android:inputType="textPassword" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnConnexion"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/sw_space_xl"
+                android:text="@string/connexion_bouton" />
+
+            <com.google.android.material.progressindicator.LinearProgressIndicator
+                android:id="@+id/chargement"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/sw_space_s"
+                android:indeterminate="true"
+                android:visibility="invisible" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnOublie"
+                style="@style/Widget.SafeWork.Button.Text"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/connexion_oublie" />
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/connexion_pas_de_compte"
+                    android:textAppearance="@style/TextAppearance.SafeWork.Body" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnCreerCompte"
+                    style="@style/Widget.SafeWork.Button.Text"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/connexion_creer_compte"
+                    android:textStyle="bold" />
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- Présentation au premier lancement (3 messages courts) -->
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/panneauIntro"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_margin="@dimen/sw_screen_margin"
+        android:visibility="gone"
+        app:cardElevation="@dimen/sw_card_elevation"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="@dimen/sw_space_s">
+
+            <TextView
+                android:id="@+id/introEtape"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textAppearance="@style/TextAppearance.SafeWork.Caption"
+                android:textColor="@color/sw_orange_500" />
+
+            <TextView
+                android:id="@+id/introTitre"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/sw_space_xs"
+                android:textAppearance="@style/TextAppearance.SafeWork.Title" />
+
+            <TextView
+                android:id="@+id/introTexte"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/sw_space_s"
+                android:textAppearance="@style/TextAppearance.SafeWork.BodySecondary" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnIntroSuivant"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/sw_space_l"
+                android:text="@string/action_suivant" />
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+</androidx.constraintlayout.widget.ConstraintLayout>

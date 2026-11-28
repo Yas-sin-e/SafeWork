@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Écran 9 : Profil (LinearLayout) : infos, préférences, liens légaux, déconnexion, suppression du compte. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/racine"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/sw_bg"
+    android:orientation="vertical">
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="@dimen/sw_screen_margin"
+            android:paddingEnd="@dimen/sw_screen_margin"
+            android:paddingBottom="@dimen/sw_space_l">
+
+            <include
+                android:id="@+id/entete"
+                layout="@layout/view_entete" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/profil_titre"
+                android:textAppearance="@style/TextAppearance.SafeWork.Headline" />
+
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/sw_space_m">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_horizontal"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/avatar"
+                        android:layout_width="72dp"
+                        android:layout_height="72dp"
+                        android:background="@drawable/bg_avatar"
+                        android:gravity="center"
+                        android:textColor="@color/sw_on_primary"
+                        android:textSize="32sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/nom"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/sw_space_s"
+                        android:textAppearance="@style/TextAppearance.SafeWork.Title"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/email"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textAppearance="@style/TextAppearance.SafeWork.BodySecondary" />
+
+                    <TextView
+                        android:id="@+id/badgeRole"
+                        style="@style/Widget.SafeWork.Badge"
+                        android:layout_marginTop="@dimen/sw_space_s"
+                        android:backgroundTint="@color/sw_orange_500" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/sw_space_m">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <include android:id="@+id/infoEntreprise" layout="@layout/view_info" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/sw_space_xs"
+                        android:text="@string/profil_offre"
+                        android:textAppearance="@style/TextAppearance.SafeWork.Caption" />
+
+                    <com.google.android.material.materialswitch.MaterialSwitch
+                        android:id="@+id/interrupteurTheme"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/sw_space_m"
+                        android:text="@string/profil_theme_sombre"
+                        android:textAppearance="@style/TextAppearance.SafeWork.Body" />
+
+                    <com.google.android.material.materialswitch.MaterialSwitch
+                        android:id="@+id/interrupteurNotifications"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/profil_notifications"
+                        android:textAppearance="@style/TextAppearance.SafeWork.Body" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnAdmin"
+                style="@style/Widget.SafeWork.Button.Secondary"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/sw_space_m"
+                android:text="@string/profil_admin"
+                android:visibility="gone"
+                app:icon="@drawable/ic_group" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnConfidentialite"
+                style="@style/Widget.SafeWork.Button.Text"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/sw_space_s"
+                android:text="@string/profil_confidentialite" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnCgu"
+                style="@style/Widget.SafeWork.Button.Text"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/profil_cgu" />
+
+            <TextView
+                android:id="@+id/version"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/sw_space_m"
+                android:textAppearance="@style/TextAppearance.SafeWork.Caption" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnDeconnexion"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/sw_space_l"
+                android:text="@string/profil_deconnexion"
+                app:icon="@drawable/ic_logout" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnSupprimer"
+                style="@style/Widget.SafeWork.Button.Destructive"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/sw_space_s"
+                android:text="@string/profil_supprimer" />
+        </LinearLayout>
+    </ScrollView>
+
+    <com.google.android.material.bottomnavigation.BottomNavigationView
+        android:id="@+id/barreDuBas"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" />
+</LinearLayout>

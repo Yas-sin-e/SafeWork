@@ -80,19 +80,6 @@
         <item name="boxStrokeErrorColor">@color/sw_error</item>
     </style>
 
-    <!-- Liste déroulante (ExposedDropdownMenu) -->
-    <style name="Widget.SafeWork.Dropdown" parent="Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu">
-        <item name="boxCornerRadiusTopStart">@dimen/sw_radius_field</item>
-        <item name="boxCornerRadiusTopEnd">@dimen/sw_radius_field</item>
-        <item name="boxCornerRadiusBottomStart">@dimen/sw_radius_field</item>
-        <item name="boxCornerRadiusBottomEnd">@dimen/sw_radius_field</item>
-        <item name="boxBackgroundColor">@color/sw_surface</item>
-        <item name="boxStrokeColor">@color/sw_field_stroke</item>
-        <item name="hintTextColor">@color/sw_orange_500</item>
-        <item name="android:textColorHint">@color/sw_text_secondary</item>
-        <item name="endIconTint">@color/sw_text_secondary</item>
-    </style>
-
     <!-- Chip de filtre -->
     <style name="Widget.SafeWork.Chip.Filter" parent="Widget.Material3.Chip.Filter">
         <item name="chipBackgroundColor">@color/sw_chip_bg</item>
@@ -122,8 +109,35 @@
         <item name="itemIconTint">@color/sw_nav_item</item>
         <item name="itemTextColor">@color/sw_nav_item</item>
         <item name="itemActiveIndicatorStyle">@style/Widget.SafeWork.BottomNav.Indicator</item>
+        <item name="labelVisibilityMode">labeled</item>
     </style>
     <style name="Widget.SafeWork.BottomNav.Indicator" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
         <item name="android:color">@android:color/transparent</item>
+    </style>
+
+    <!-- Liste déroulante (Spinner) aux couleurs du design system -->
+    <style name="Widget.SafeWork.Spinner" parent="Widget.AppCompat.Spinner">
+        <item name="android:background">@drawable/bg_spinner</item>
+        <item name="android:minHeight">52dp</item>
+        <item name="android:paddingEnd">40dp</item>
+        <item name="android:popupBackground">@color/sw_surface</item>
+    </style>
+
+    <!-- Libellé au-dessus d'un champ -->
+    <style name="SafeWork.Libelle" parent="">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">@dimen/sw_space_l</item>
+        <item name="android:layout_marginBottom">@dimen/sw_space_xs</item>
+        <item name="android:textAppearance">@style/TextAppearance.SafeWork.Label</item>
+    </style>
+
+    <!-- Titre de section (orange) -->
+    <style name="SafeWork.Section" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">@dimen/sw_space_xl</item>
+        <item name="android:layout_marginBottom">@dimen/sw_space_s</item>
+        <item name="android:textAppearance">@style/TextAppearance.SafeWork.Title</item>
     </style>
 </resources>
