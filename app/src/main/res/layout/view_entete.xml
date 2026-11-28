@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- En-tête commun (RelativeLayout) : retour à gauche, logo SafeWork, cloche avec badge à droite.
+     Chaque écran affiche ou masque le bouton retour et la cloche. -->
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="56dp">
+
+    <ImageButton
+        android:id="@+id/btnRetour"
+        android:layout_width="@dimen/sw_touch_min"
+        android:layout_height="@dimen/sw_touch_min"
+        android:layout_alignParentStart="true"
+        android:layout_centerVertical="true"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:contentDescription="@string/action_retour"
+        android:src="@drawable/ic_arrow_back"
+        android:visibility="gone"
+        app:tint="@color/sw_text_primary" />
+
+    <ImageView
+        android:id="@+id/logo"
+        android:layout_width="28dp"
+        android:layout_height="34dp"
+        android:layout_centerVertical="true"
+        android:layout_marginStart="@dimen/sw_space_xs"
+        android:layout_toEndOf="@id/btnRetour"
+        android:contentDescription="@string/cd_logo"
+        android:src="@drawable/ic_logo" />
+
+    <TextView
+        android:id="@+id/titreApp"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_centerVertical="true"
+        android:layout_marginStart="@dimen/sw_space_s"
+        android:layout_toEndOf="@id/logo"
+        android:text="@string/app_name"
+        android:textAppearance="@style/TextAppearance.SafeWork.Title"
+        android:textStyle="bold" />
+
+    <FrameLayout
+        android:id="@+id/boiteCloche"
+        android:layout_width="@dimen/sw_touch_min"
+        android:layout_height="@dimen/sw_touch_min"
+        android:layout_alignParentEnd="true"
+        android:layout_centerVertical="true"
+        android:visibility="gone">
+
+        <ImageButton
+            android:id="@+id/btnCloche"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/nav_notifications"
+            android:src="@drawable/ic_notifications"
+            app:tint="@color/sw_orange_500" />
+
+        <TextView
+            android:id="@+id/badgeCloche"
+            android:layout_width="wrap_content"
+            android:layout_height="18dp"
+            android:layout_gravity="top|end"
+            android:layout_marginTop="4dp"
+            android:background="@drawable/bg_badge"
+            android:backgroundTint="@color/sw_error"
+            android:gravity="center"
+            android:minWidth="18dp"
+            android:paddingStart="4dp"
+            android:paddingEnd="4dp"
+            android:textColor="@color/sw_white"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            android:visibility="gone" />
+    </FrameLayout>
+</RelativeLayout>

@@ -5,36 +5,236 @@
     <string name="app_subtitle">Signalement et suivi des incidents de sécurité au travail</string>
     <string name="cd_logo">Logo SafeWork</string>
 
-    <!-- Rôles -->
-    <string name="role_ouvrier">Ouvrier</string>
-    <string name="role_responsable">Responsable sécurité</string>
-    <string name="role_admin">Administrateur</string>
+    <!-- Communs -->
+    <string name="action_annuler">Annuler</string>
+    <string name="action_confirmer">Confirmer</string>
+    <string name="action_enregistrer">Enregistrer</string>
+    <string name="action_suivant">Suivant</string>
+    <string name="action_commencer">Commencer</string>
+    <string name="action_retour">Retour</string>
+    <string name="action_reessayer">Réessayer</string>
+    <string name="action_fermer">Fermer</string>
+    <string name="chargement">Chargement…</string>
+    <string name="hors_ligne">Hors-ligne — les modifications seront synchronisées</string>
+    <string name="zone_par_defaut">Zone principale</string>
+    <string name="sans_zone">Sans zone</string>
 
-    <!-- Types de danger -->
-    <string name="type_chute">Chute de hauteur</string>
-    <string name="type_electrique">Risque électrique</string>
-    <string name="type_incendie">Incendie</string>
-    <string name="type_fuite">Fuite</string>
-    <string name="type_epi_manquant">EPI manquant</string>
-    <string name="type_autre">Autre</string>
+    <!-- Navigation -->
+    <string name="nav_accueil">Accueil</string>
+    <string name="nav_signalements">Signalements</string>
+    <string name="nav_incidents">Incidents</string>
+    <string name="nav_tableau_bord">Tableau de bord</string>
+    <string name="nav_notifications">Notifications</string>
+    <string name="nav_profil">Profil</string>
 
-    <!-- Gravités -->
-    <string name="gravite_faible">Faible</string>
-    <string name="gravite_moyenne">Moyenne</string>
-    <string name="gravite_elevee">Élevée</string>
-    <string name="gravite_critique">Critique</string>
+    <!-- 1. Connexion -->
+    <string name="connexion_bienvenue">Bienvenue sur SafeWork</string>
+    <string name="champ_email">E-mail</string>
+    <string name="champ_mot_de_passe">Mot de passe</string>
+    <string name="connexion_bouton">Se connecter</string>
+    <string name="connexion_oublie">Mot de passe oublié ?</string>
+    <string name="connexion_pas_de_compte">Pas de compte ?</string>
+    <string name="connexion_creer_compte">Créer un compte</string>
+    <string name="connexion_email_reinit">Un e-mail de réinitialisation a été envoyé à %1$s.</string>
+    <string name="connexion_saisir_email">Saisissez d\'abord votre e-mail.</string>
+    <string name="intro_1_titre">Signalez en 30 secondes</string>
+    <string name="intro_1_texte">Une photo, la position GPS, le type et la gravité : le danger est signalé.</string>
+    <string name="intro_2_titre">L\'IA vous aide</string>
+    <string name="intro_2_texte">SafeWork propose le type, la gravité et une description. Vous vérifiez toujours avant d\'envoyer.</string>
+    <string name="intro_3_titre">Suivi jusqu\'à la clôture</string>
+    <string name="intro_3_texte">Le responsable est prévenu, assigne une action corrective et clôture avec une preuve.</string>
 
-    <!-- Statuts d'incident -->
-    <string name="statut_ouvert">Ouvert</string>
-    <string name="statut_en_traitement">En traitement</string>
-    <string name="statut_clos">Clos</string>
+    <!-- 2. Inscription -->
+    <string name="inscription_titre">Créer un compte</string>
+    <string name="champ_nom">Nom complet</string>
+    <string name="champ_confirmation">Confirmer le mot de passe</string>
+    <string name="inscription_bouton">Créer mon compte</string>
+    <string name="inscription_entreprise_titre">Votre entreprise</string>
+    <string name="inscription_entreprise_texte">Rejoignez votre entreprise avec le code reçu de votre administrateur, ou créez votre entreprise.</string>
+    <string name="inscription_rejoindre_titre">Rejoindre mon entreprise</string>
+    <string name="champ_code">Code d\'invitation</string>
+    <string name="inscription_rejoindre_bouton">Rejoindre</string>
+    <string name="inscription_ou">ou</string>
+    <string name="inscription_creer_titre">Créer mon entreprise</string>
+    <string name="champ_nom_entreprise">Nom de l\'entreprise</string>
+    <string name="champ_secteur">Secteur (BTP, industrie…)</string>
+    <string name="inscription_creer_bouton">Créer mon entreprise</string>
+    <string name="inscription_admin_info">Vous serez l\'administrateur : vous inviterez ensuite vos équipes.</string>
+    <string name="erreur_nom_requis">Saisissez votre nom complet.</string>
+    <string name="erreur_mdp_court">6 caractères minimum.</string>
+    <string name="erreur_mdp_different">Les mots de passe ne correspondent pas.</string>
+    <string name="erreur_champ_requis">Champ obligatoire.</string>
 
-    <!-- Statuts d'action corrective -->
-    <string name="statut_action_a_faire">À faire</string>
-    <string name="statut_action_en_cours">En cours</string>
-    <string name="statut_action_terminee">Terminée</string>
+    <!-- 3. Accueil -->
+    <string name="accueil_bonjour">Bonjour, %1$s</string>
+    <string name="accueil_signaler">SIGNALER UN DANGER</string>
+    <string name="accueil_raccourcis">Mes raccourcis</string>
+    <string name="raccourci_mes_signalements">Mes signalements</string>
+    <string name="raccourci_incidents_recents">Incidents récents</string>
+    <string name="raccourci_notifications">Notifications</string>
+    <string name="raccourci_tableau_bord">Tableau de bord</string>
+    <string name="accueil_vue_responsable">Vue Responsable</string>
+    <string name="accueil_ouverts">Ouverts</string>
+    <string name="accueil_critiques">Critiques</string>
+    <string name="accueil_en_retard">En retard</string>
+    <string name="cd_cloche">Notifications : %1$d non lue(s)</string>
+    <string name="permission_notif_titre">Être prévenu des incidents</string>
+    <string name="permission_notif_texte">SafeWork vous envoie une notification quand un incident est signalé ou change de statut.</string>
 
-    <!-- Erreurs (Firebase traduites) -->
+    <!-- 4. Nouveau signalement -->
+    <string name="signalement_titre">Nouveau signalement</string>
+    <string name="signalement_photo">Prendre une photo</string>
+    <string name="signalement_galerie">Galerie</string>
+    <string name="signalement_analyser">Analyser à nouveau</string>
+    <string name="signalement_analyse_en_cours">Analyse en cours…</string>
+    <string name="signalement_ia_badge">Suggéré par l\'IA</string>
+    <string name="signalement_ia_mention">Suggestion de l\'IA — vérifiez avant d\'envoyer</string>
+    <string name="signalement_ia_gravite_suggeree">Gravité suggérée par l\'IA : %1$s (confiance faible, à choisir vous-même)</string>
+    <string name="champ_type">Type de danger</string>
+    <string name="champ_gravite">Gravité</string>
+    <string name="champ_zone">Zone</string>
+    <string name="champ_description">Décrivez le danger en quelques mots…</string>
+    <string name="cd_dicter">Dicter la description</string>
+    <string name="signalement_gps_recherche">Recherche de la position…</string>
+    <string name="signalement_gps_indisponible">Position indisponible</string>
+    <string name="signalement_gps_refuse">Position non autorisée</string>
+    <string name="signalement_carte">Afficher la carte</string>
+    <string name="signalement_envoyer">Envoyer le signalement</string>
+    <string name="signalement_envoye">Signalement envoyé, le responsable a été prévenu</string>
+    <string name="signalement_attente">Hors-ligne : signalement en attente d\'envoi, il partira au retour du réseau</string>
+    <string name="permission_gps_titre">Pourquoi SafeWork a besoin de votre position</string>
+    <string name="permission_gps_texte">La position permet au responsable de trouver le danger rapidement. Elle n\'est utilisée que pendant le signalement, jamais en arrière-plan.</string>
+    <string name="permission_continuer">Continuer</string>
+    <string name="dictee_indisponible">Dictée vocale indisponible sur ce téléphone.</string>
+    <string name="erreur_description">Décrivez le danger.</string>
+    <string name="erreur_photo">Impossible de lire la photo.</string>
+
+    <!-- 5. Liste des incidents -->
+    <string name="liste_titre_tous">Incidents</string>
+    <string name="liste_titre_mes">Mes signalements</string>
+    <string name="liste_recherche">Rechercher (description, zone, auteur)</string>
+    <string name="liste_vide">Aucun incident — tout est sous contrôle</string>
+    <string name="liste_plus">Afficher plus</string>
+    <string name="liste_mes_seulement">Seulement mes signalements</string>
+    <string name="liste_carte_zone">Zone : %1$s</string>
+    <string name="cd_photo_incident">Photo de l\'incident</string>
+
+    <!-- 6. Détail -->
+    <string name="detail_titre">Détail de l\'incident</string>
+    <string name="detail_signale_par">Signalé par</string>
+    <string name="detail_date">Date</string>
+    <string name="detail_zone">Zone</string>
+    <string name="detail_type">Type</string>
+    <string name="detail_gravite">Gravité</string>
+    <string name="detail_adresse">Adresse</string>
+    <string name="detail_description">Description</string>
+    <string name="detail_historique">Historique</string>
+    <string name="detail_historique_ligne">%1$s · %2$s par %3$s</string>
+    <string name="detail_ia_titre">Suggestions IA</string>
+    <string name="detail_ia_mention">Suggestion de l\'IA — à vérifier</string>
+    <string name="detail_ia_utiliser">Utiliser cette suggestion</string>
+    <string name="detail_ia_regenerer">Régénérer</string>
+    <string name="detail_ia_limite">Régénération limitée à 3 fois par incident.</string>
+    <string name="detail_action_titre">Action corrective</string>
+    <string name="champ_action">Action à réaliser</string>
+    <string name="detail_assigne">Assigné à</string>
+    <string name="detail_echeance">Échéance</string>
+    <string name="detail_choisir_date">Choisir une date</string>
+    <string name="detail_preuve">Ajouter la photo de preuve</string>
+    <string name="detail_preuve_ok">Preuve ajoutée ✓ — action terminée</string>
+    <string name="detail_enregistrer_action">Enregistrer l\'action</string>
+    <string name="detail_action_enregistree">Action enregistrée : statut « En traitement »</string>
+    <string name="detail_cloturer">Clôturer l\'incident</string>
+    <string name="detail_cloture_titre">Clôturer l\'incident ?</string>
+    <string name="detail_cloture_message">L\'incident passera au statut « Clos » et l\'ouvrier sera prévenu. Cette action est définitive.</string>
+    <string name="detail_cloture_commentaire">Commentaire (facultatif)</string>
+    <string name="detail_clos_le">Clos le %1$s</string>
+    <string name="detail_clos_ok">Incident clos ✓</string>
+    <string name="detail_preuve_requise">Ajoutez d\'abord la photo de preuve.</string>
+    <string name="detail_action_requise">Renseignez l\'action, la personne assignée et l\'échéance.</string>
+    <string name="detail_lecture_seule">Suivi en lecture seule : le responsable sécurité traite cet incident.</string>
+    <string name="cd_photo_preuve">Photo de preuve</string>
+
+    <!-- 7. Tableau de bord -->
+    <string name="tdb_titre">Tableau de bord</string>
+    <string name="tdb_periode">Période</string>
+    <string name="tdb_temps_moyen">Temps moyen de résolution</string>
+    <string name="tdb_resolus">Incidents résolus</string>
+    <string name="tdb_ouverts">Ouverts</string>
+    <string name="tdb_critiques">Critiques</string>
+    <string name="tdb_par_zone">Par zone</string>
+    <string name="tdb_par_gravite">Par gravité</string>
+    <string name="tdb_evolution">Évolution des signalements</string>
+    <string name="tdb_voir_zone">Voir les incidents de la zone</string>
+    <string name="tdb_resume_titre">Résumé IA</string>
+    <string name="tdb_resume_generer">Générer le résumé</string>
+    <string name="tdb_resume_mention">Résumé automatique — à interpréter avec prudence</string>
+    <string name="tdb_aucune_donnee">Aucun incident sur cette période.</string>
+
+    <!-- 8. Notifications -->
+    <string name="notifications_titre">Notifications</string>
+    <string name="notifications_tout_lu">Tout marquer comme lu</string>
+    <string name="notifications_vide">Aucune notification</string>
+    <string name="notif_nouvel_incident_titre">Nouvel incident signalé</string>
+    <string name="notif_nouvel_incident_message">Un danger a été signalé (%1$s).</string>
+    <string name="notif_statut_titre">Votre signalement a avancé</string>
+    <string name="notif_statut_en_traitement">Votre signalement est « En traitement » : une action corrective est prévue.</string>
+    <string name="notif_statut_clos">Votre signalement est « Clos » : le danger a été traité.</string>
+    <string name="notif_action_titre">Action corrective assignée</string>
+    <string name="notif_action_message">Une action vous a été assignée (%1$s).</string>
+    <string name="canal_critique">Incidents critiques</string>
+    <string name="canal_maj">Mises à jour</string>
+    <string name="canal_rappels">Rappels</string>
+    <string name="rappel_titre">Actions correctives en retard</string>
+    <plurals name="rappel_message">
+        <item quantity="one">%1$d action dépasse son échéance.</item>
+        <item quantity="other">%1$d actions dépassent leur échéance.</item>
+    </plurals>
+
+    <!-- 9. Profil -->
+    <string name="profil_titre">Profil</string>
+    <string name="profil_entreprise">Entreprise</string>
+    <string name="profil_role">Rôle</string>
+    <string name="profil_offre">Offre : Gratuite</string>
+    <string name="profil_theme_sombre">Thème sombre</string>
+    <string name="profil_notifications">Notifications</string>
+    <string name="profil_admin">Gérer l\'équipe et les zones</string>
+    <string name="profil_confidentialite">Politique de confidentialité</string>
+    <string name="profil_cgu">Conditions d\'utilisation</string>
+    <string name="profil_version">Version %1$s</string>
+    <string name="profil_deconnexion">Se déconnecter</string>
+    <string name="profil_supprimer">Supprimer mon compte</string>
+    <string name="profil_supprimer_titre">Supprimer votre compte ?</string>
+    <string name="profil_supprimer_message">Votre profil, vos notifications et vos appareils seront supprimés définitivement. Les incidents signalés restent dans l\'entreprise pour la traçabilité.</string>
+    <string name="profil_supprime">Compte supprimé.</string>
+    <string name="texte_confidentialite">SafeWork enregistre votre nom, votre e-mail, votre rôle et les signalements que vous faites (photo, position, description) dans Google Firebase (Union européenne). Ces données ne sont visibles que par les membres de votre entreprise.\n\nLes photos analysées par l\'IA sont envoyées aux services Google (Firebase AI Logic / Gemini Developer API) pour produire une suggestion. ML Kit fonctionne sur votre téléphone, sans envoi.\n\nLa position n\'est utilisée que pendant un signalement. Les métadonnées des photos (EXIF) sont supprimées.\n\nVous pouvez supprimer votre compte à tout moment depuis le Profil.</string>
+    <string name="texte_cgu">SafeWork est un outil d\'aide au signalement des dangers. Il ne remplace pas les procédures d\'urgence de votre entreprise : en cas de danger grave et immédiat, alertez les secours.\n\nLes suggestions de l\'IA sont des propositions : l\'utilisateur les vérifie et reste responsable des informations envoyées.\n\nService gratuit fourni dans le cadre d\'un mini-projet pédagogique.</string>
+
+    <!-- 10. Admin -->
+    <string name="admin_titre">Équipe et zones</string>
+    <string name="admin_membres">Membres</string>
+    <string name="admin_actif">Actif</string>
+    <string name="admin_inviter">Inviter un membre</string>
+    <string name="admin_role_invite">Rôle du nouveau membre</string>
+    <string name="admin_generer">Générer un code</string>
+    <string name="admin_partager">Partager</string>
+    <string name="admin_code_info">Valable 7 jours, 5 utilisations.</string>
+    <string name="admin_partage_texte">Rejoignez notre entreprise sur SafeWork avec le code %1$s (rôle : %2$s).</string>
+    <string name="admin_zones">Zones</string>
+    <string name="admin_nouvelle_zone">Nom de la nouvelle zone</string>
+    <string name="admin_ajouter_zone">Ajouter</string>
+    <string name="admin_zone_desactiver">Désactiver la zone « %1$s » ?</string>
+    <string name="admin_zone_info">Appui long sur une zone pour la désactiver.</string>
+    <string name="admin_modifie">Membre mis à jour.</string>
+
+    <!-- IA : consignes envoyées à Gemini -->
+    <string name="ia_indisponible">Analyse IA indisponible, remplissez le formulaire manuellement.</string>
+    <string name="ia_limite_jour">Limite d\'analyses IA atteinte pour aujourd\'hui. Remplissez le formulaire manuellement.</string>
+    <string name="ia_consigne_analyse">Tu es un expert en sécurité au travail. Analyse cette photo prise sur un chantier ou dans une usine. Objets détectés sur le téléphone : %1$s. Réponds UNIQUEMENT en JSON valide : {\"type\": \"CHUTE|ELECTRIQUE|INCENDIE|FUITE|EPI_MANQUANT|AUTRE\", \"gravite\": \"FAIBLE|MOYENNE|ELEVEE|CRITIQUE\", \"description\": \"une phrase en français, 200 caractères maximum\", \"confiance\": nombre entre 0 et 1}. Si aucun danger n\'est visible, utilise AUTRE et FAIBLE.</string>
+    <string name="ia_consigne_action">Tu es un expert en sécurité au travail. Incident : type %1$s, gravité %2$s, zone %3$s. Description : %4$s. Propose 1 à 3 actions correctives concrètes, courtes, en français, adaptées à un chantier ou une usine. Réponds par une liste à tirets, sans introduction.</string>
+    <string name="ia_consigne_resume">Rédige en deux phrases, en français, une synthèse de ces statistiques de sécurité au travail : %1$s</string>
+
+    <!-- Erreurs -->
     <string name="erreur_email_invalide">Adresse e-mail invalide.</string>
     <string name="erreur_identifiants">E-mail ou mot de passe incorrect.</string>
     <string name="erreur_email_utilise">Un compte existe déjà avec cet e-mail.</string>
@@ -45,49 +245,25 @@
     <string name="erreur_permission">Vous n\'avez pas les droits pour cette action.</string>
     <string name="erreur_introuvable">Élément introuvable.</string>
     <string name="erreur_quota">Limite gratuite atteinte pour aujourd\'hui. Réessayez demain.</string>
+    <string name="erreur_reconnexion">Par sécurité, déconnectez-vous puis reconnectez-vous avant cette action.</string>
+    <string name="erreur_non_connecte">Vous n\'êtes pas connecté.</string>
+    <string name="erreur_code_invalide">Code d\'invitation invalide, expiré ou déjà utilisé.</string>
     <string name="erreur_inconnue">Une erreur est survenue. Réessayez.</string>
-    <string name="erreur_firebase_non_configure">Firebase n\'est pas encore configuré : ajoutez le fichier google-services.json (voir README).</string>
 
-    <!-- Communs -->
-    <string name="action_reessayer">Réessayer</string>
-    <string name="action_annuler">Annuler</string>
-    <string name="action_confirmer">Confirmer</string>
-    <string name="chargement">Chargement…</string>
-    <string name="hors_ligne">Hors-ligne — les modifications seront synchronisées</string>
-    <string name="ia_suggestion_mention">Suggestion de l\'IA — à vérifier</string>
-
-    <!-- Navigation -->
-    <string name="nav_accueil">Accueil</string>
-    <string name="nav_signalements">Signalements</string>
-    <string name="nav_incidents">Incidents</string>
-    <string name="nav_tableau_bord">Tableau de bord</string>
-    <string name="nav_notifications">Notifications</string>
-    <string name="nav_profil">Profil</string>
-
-    <!-- Écran de démonstration du design system (phase 1) -->
-    <string name="demo_titre">Design system SafeWork</string>
-    <string name="demo_section_boutons">Boutons</string>
-    <string name="demo_section_champs">Champs</string>
-    <string name="demo_section_badges">Badges</string>
-    <string name="demo_section_cartes">Cartes</string>
-    <string name="demo_section_etats">États</string>
-    <string name="demo_bouton_principal">Se connecter</string>
-    <string name="demo_bouton_secondaire">Créer un compte</string>
-    <string name="demo_bouton_lien">Mot de passe oublié ?</string>
-    <string name="demo_bouton_danger">SIGNALER UN DANGER</string>
-    <string name="demo_bouton_destructif">Supprimer mon compte</string>
-    <string name="demo_champ_email">E-mail</string>
-    <string name="demo_champ_zone">Zone</string>
-    <string name="demo_champ_description">Décrivez le danger en quelques mots…</string>
-    <string name="demo_filtres">Filtres</string>
-    <string name="demo_ia_titre">Suggestions IA</string>
-    <string name="demo_ia_texte">Baliser la zone, couper l\'alimentation électrique et faire intervenir un électricien habilité.</string>
-    <string name="demo_kpi_temps">Temps moyen de résolution</string>
-    <string name="demo_kpi_temps_valeur">13,5 h</string>
-    <string name="demo_vide_titre">Aucun incident — tout est sous contrôle</string>
-    <string name="demo_theme">Basculer clair / sombre</string>
-    <string name="demo_firebase_ok">Firebase configuré ✓</string>
-    <string name="demo_snackbar">Signalement envoyé, le responsable a été prévenu</string>
-    <string name="demo_dialogue_titre">Clôturer l\'incident ?</string>
-    <string name="demo_dialogue_message">L\'incident passera au statut « Clos ». Cette action est définitive.</string>
+    <!-- Divers -->
+    <string name="logo_safe" translatable="false">Safe</string>
+    <string name="logo_work" translatable="false">Work</string>
+    <string name="tiret" translatable="false">—</string>
+    <string name="statut_ouvert">Ouvert</string>
+    <string name="statut_en_traitement">En traitement</string>
+    <string name="statut_clos">Clos</string>
+    <string name="intro_etape">%1$d / 3</string>
+    <string name="accueil_role_entreprise">%1$s · %2$s</string>
+    <string name="liste_zone_date">%1$s · %2$s</string>
+    <string name="admin_nom_vous">%1$s (vous)</string>
+    <string name="champ_statut">Statut</string>
+    <string name="champ_tri">Tri</string>
+    <string name="filtre_toutes_zones">Toutes les zones</string>
+    <string name="detail_action_resume">Assigné à %1$s · échéance %2$s</string>
+    <string name="tdb_pourcentage">%1$d %%</string>
 </resources>

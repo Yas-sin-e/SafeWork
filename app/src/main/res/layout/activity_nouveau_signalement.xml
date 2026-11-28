@@ -1,0 +1,235 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Écran 4 : Nouveau signalement (LinearLayout). Photo → analyse IA → formulaire → GPS → envoi. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/racine"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/sw_bg"
+    android:orientation="vertical"
+    android:paddingStart="@dimen/sw_screen_margin"
+    android:paddingEnd="@dimen/sw_screen_margin">
+
+    <include
+        android:id="@+id/entete"
+        layout="@layout/view_entete" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingBottom="@dimen/sw_space_l">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/sw_space_s"
+                android:text="@string/signalement_titre"
+                android:textAppearance="@style/TextAppearance.SafeWork.Headline" />
+
+            <!-- 1. Photo -->
+            <ImageView
+                android:id="@+id/apercu"
+                android:layout_width="match_parent"
+                android:layout_height="200dp"
+                android:layout_marginTop="@dimen/sw_space_l"
+                android:background="@drawable/bg_photo"
+                android:clipToOutline="true"
+                android:contentDescription="@string/cd_photo_incident"
+                android:scaleType="centerCrop"
+                android:visibility="gone" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/sw_space_m"
+                android:orientation="horizontal">
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnPhoto"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="2"
+                    android:text="@string/signalement_photo"
+                    app:icon="@drawable/ic_camera" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnGalerie"
+                    style="@style/Widget.SafeWork.Button.Secondary"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/sw_space_s"
+                    android:layout_weight="1"
+                    android:text="@string/signalement_galerie"
+                    app:icon="@drawable/ic_image" />
+            </LinearLayout>
+
+            <!-- 2. Analyse IA -->
+            <LinearLayout
+                android:id="@+id/boiteIA"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/sw_space_m"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:visibility="gone">
+
+                <com.google.android.material.progressindicator.CircularProgressIndicator
+                    android:id="@+id/progressionIA"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:indeterminate="true"
+                    app:indicatorSize="24dp" />
+
+                <TextView
+                    android:id="@+id/texteIA"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/sw_space_s"
+                    android:layout_weight="1"
+                    android:textAppearance="@style/TextAppearance.SafeWork.BodySecondary" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnAnalyser"
+                    style="@style/Widget.SafeWork.Button.Text"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/signalement_analyser"
+                    android:visibility="gone" />
+            </LinearLayout>
+
+            <!-- 3. Formulaire -->
+            <TextView
+                style="@style/SafeWork.Libelle"
+                android:labelFor="@id/spinnerType"
+                android:text="@string/champ_type" />
+
+            <Spinner
+                android:id="@+id/spinnerType"
+                style="@style/Widget.SafeWork.Spinner"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
+
+            <TextView
+                style="@style/SafeWork.Libelle"
+                android:labelFor="@id/spinnerGravite"
+                android:text="@string/champ_gravite" />
+
+            <Spinner
+                android:id="@+id/spinnerGravite"
+                style="@style/Widget.SafeWork.Spinner"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
+
+            <TextView
+                android:id="@+id/graviteSuggeree"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/sw_space_xs"
+                android:textAppearance="@style/TextAppearance.SafeWork.Caption"
+                android:textColor="@color/sw_orange_500"
+                android:visibility="gone" />
+
+            <TextView
+                style="@style/SafeWork.Libelle"
+                android:labelFor="@id/spinnerZone"
+                android:text="@string/champ_zone" />
+
+            <Spinner
+                android:id="@+id/spinnerZone"
+                style="@style/Widget.SafeWork.Spinner"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/champDescription"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/sw_space_l"
+                android:hint="@string/champ_description"
+                app:endIconContentDescription="@string/cd_dicter"
+                app:endIconDrawable="@drawable/ic_mic"
+                app:endIconMode="custom"
+                app:endIconTint="@color/sw_orange_500">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/saisieDescription"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="top"
+                    android:inputType="textMultiLine|textCapSentences"
+                    android:maxLength="1000"
+                    android:minLines="3" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <TextView
+                android:id="@+id/mentionIA"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/sw_space_s"
+                android:drawablePadding="@dimen/sw_space_xs"
+                android:text="@string/signalement_ia_mention"
+                android:textAppearance="@style/TextAppearance.SafeWork.Caption"
+                android:textColor="@color/sw_orange_500"
+                android:textStyle="italic"
+                android:visibility="gone"
+                app:drawableStartCompat="@drawable/ic_auto_awesome"
+                app:drawableTint="@color/sw_orange_500" />
+
+            <!-- 4. Position GPS -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/sw_space_l">
+
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <ImageView
+                        android:id="@+id/iconeGps"
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:layout_centerVertical="true"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_place"
+                        app:tint="@color/sw_orange_500" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnCarte"
+                        style="@style/Widget.SafeWork.Button.Text"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_alignParentEnd="true"
+                        android:layout_centerVertical="true"
+                        android:enabled="false"
+                        android:text="@string/signalement_carte" />
+
+                    <TextView
+                        android:id="@+id/texteGps"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_centerVertical="true"
+                        android:layout_marginStart="@dimen/sw_space_s"
+                        android:layout_toStartOf="@id/btnCarte"
+                        android:layout_toEndOf="@id/iconeGps"
+                        android:text="@string/signalement_gps_recherche"
+                        android:textAppearance="@style/TextAppearance.SafeWork.Body" />
+                </RelativeLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- 5. Envoi -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnEnvoyer"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/sw_space_xl"
+                android:text="@string/signalement_envoyer" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

@@ -1,8 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
+    <!-- Permissions minimales : réseau, position (pendant l'utilisation seulement), notifications.
+         Pas de permission CAMERA : la photo passe par l'application Appareil photo du téléphone. -->
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <!-- Applications externes appelées par Intent (Android 11+) -->
+    <queries>
+        <intent><action android:name="android.media.action.IMAGE_CAPTURE" /></intent>
+        <intent><action android:name="android.speech.action.RECOGNIZE_SPEECH" /></intent>
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="geo" />
+        </intent>
+    </queries>
 
     <application
         android:name=".SafeWorkApp"
@@ -11,13 +26,14 @@
         android:fullBackupContent="false"
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
+        android:networkSecurityConfig="@xml/network_security_config"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.SafeWork">
 
-        <!-- Phase 1 : écran de démo du design system (remplacé par ConnexionActivity en phase 3) -->
+        <!-- Les 10 Activities (une par écran, navigation par Intent) -->
         <activity
-            android:name=".ui.demo.DesignSystemActivity"
+            android:name=".activities.ConnexionActivity"
             android:exported="true"
             android:theme="@style/Theme.SafeWork.Starting">
             <intent-filter>
@@ -25,5 +41,34 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        <activity android:name=".activities.InscriptionActivity" android:exported="false" />
+        <activity android:name=".activities.AccueilActivity" android:exported="false" android:launchMode="singleTop" />
+        <activity android:name=".activities.NouveauSignalementActivity" android:exported="false" />
+        <activity android:name=".activities.ListeIncidentsActivity" android:exported="false" />
+        <activity android:name=".activities.DetailIncidentActivity" android:exported="false" />
+        <activity android:name=".activities.TableauBordActivity" android:exported="false" />
+        <activity android:name=".activities.NotificationsActivity" android:exported="false" />
+        <activity android:name=".activities.ProfilActivity" android:exported="false" />
+        <activity android:name=".activities.AdminActivity" android:exported="false" />
+
+        <!-- Réception des notifications push (FCM) -->
+        <service
+            android:name=".config.NotificationService"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.google.firebase.MESSAGING_EVENT" />
+            </intent-filter>
+        </service>
+
+        <!-- Partage du fichier photo avec l'appareil photo -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
     </application>
 </manifest>

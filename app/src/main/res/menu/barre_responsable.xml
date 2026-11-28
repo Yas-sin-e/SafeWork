@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Barre du bas du responsable / admin : Accueil · Incidents · Tableau de bord · Profil -->
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@+id/nav_accueil" android:icon="@drawable/ic_home" android:title="@string/nav_accueil" />
+    <item android:id="@+id/nav_incidents" android:icon="@drawable/ic_list" android:title="@string/nav_incidents" />
+    <item android:id="@+id/nav_tableau_bord" android:icon="@drawable/ic_dashboard" android:title="@string/nav_tableau_bord" />
+    <item android:id="@+id/nav_profil" android:icon="@drawable/ic_person" android:title="@string/nav_profil" />
+</menu>

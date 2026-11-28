@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Fond des Spinner : champ arrondi + flèche à droite -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@drawable/bg_champ" />
+    <item android:drawable="@drawable/ic_fleche_bas" android:gravity="end|center_vertical" android:end="8dp" android:width="24dp" android:height="24dp" />
+</layer-list>

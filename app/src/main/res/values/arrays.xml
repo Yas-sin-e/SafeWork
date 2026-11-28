@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Libellés des Spinner. L'ordre est le même que dans utils/Constantes.java. -->
+<resources>
+    <string-array name="roles">
+        <item>Ouvrier</item>
+        <item>Responsable sécurité</item>
+        <item>Administrateur</item>
+    </string-array>
+
+    <string-array name="types">
+        <item>Chute de hauteur</item>
+        <item>Risque électrique</item>
+        <item>Incendie</item>
+        <item>Fuite</item>
+        <item>EPI manquant</item>
+        <item>Autre</item>
+    </string-array>
+
+    <string-array name="gravites">
+        <item>Faible</item>
+        <item>Moyenne</item>
+        <item>Élevée</item>
+        <item>Critique</item>
+    </string-array>
+
+    <string-array name="statuts">
+        <item>Ouvert</item>
+        <item>En traitement</item>
+        <item>Clos</item>
+    </string-array>
+
+    <string-array name="statuts_action">
+        <item>À faire</item>
+        <item>En cours</item>
+        <item>Terminée</item>
+    </string-array>
+
+    <!-- Filtres de la liste : la 1re ligne = « tous » -->
+    <string-array name="filtre_statuts">
+        <item>Tous les statuts</item>
+        <item>Ouvert</item>
+        <item>En traitement</item>
+        <item>Clos</item>
+    </string-array>
+    <string-array name="filtre_gravites">
+        <item>Toutes gravités</item>
+        <item>Faible</item>
+        <item>Moyenne</item>
+        <item>Élevée</item>
+        <item>Critique</item>
+    </string-array>
+    <string-array name="filtre_types">
+        <item>Tous les types</item>
+        <item>Chute de hauteur</item>
+        <item>Risque électrique</item>
+        <item>Incendie</item>
+        <item>Fuite</item>
+        <item>EPI manquant</item>
+        <item>Autre</item>
+    </string-array>
+    <string-array name="filtre_periodes">
+        <item>Toutes les dates</item>
+        <item>7 derniers jours</item>
+        <item>30 derniers jours</item>
+    </string-array>
+    <string-array name="tris">
+        <item>Plus récents</item>
+        <item>Plus graves</item>
+    </string-array>
+</resources>

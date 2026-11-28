@@ -1,0 +1,183 @@
+rules_version = '2';
+
+// =====================================================================================
+// Règles de sécurité SafeWork — c'est notre « serveur » (pas de Cloud Functions sur le plan Spark).
+// Principe : chaque utilisateur ne voit et ne modifie QUE les données de son entreprise,
+// et seulement ce que son rôle autorise. Tout ce qui n'est pas autorisé est refusé.
+// =====================================================================================
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ---------- Fonctions utiles ----------
+    function chemin(p) { return /databases/$(database)/documents/$(p); }
+    function connecte() { return request.auth != null; }
+    function aUnProfil() { return exists(chemin('utilisateurs/' + request.auth.uid)); }
+    function moi() { return get(chemin('utilisateurs/' + request.auth.uid)).data; }
+    // Membre actif de l'entreprise eid
+    function membre(eid) { return connecte() && aUnProfil() && moi().entrepriseId == eid && moi().actif == true; }
+    // Responsable ou Admin de l'entreprise eid
+    function gestionnaire(eid) { return membre(eid) && moi().role in ['RESPONSABLE', 'ADMIN']; }
+    function admin(eid) { return membre(eid) && moi().role == 'ADMIN'; }
+    // La modification ne touche QUE les champs listés
+    function seulement(champs) { return request.resource.data.diff(resource.data).affectedKeys().hasOnly(champs); }
+    function suivant(s) { return s == 'OUVERT' ? 'EN_TRAITEMENT' : (s == 'EN_TRAITEMENT' ? 'CLOS' : 'AUCUN'); }
+
+    // ---------- Utilisateurs ----------
+    match /utilisateurs/{uid} {
+      // Lire : son propre profil, ou les membres de son entreprise
+      allow get: if connecte() && (request.auth.uid == uid
+                  || (aUnProfil() && resource.data.entrepriseId == moi().entrepriseId));
+      allow list: if connecte() && aUnProfil() && resource.data.entrepriseId == moi().entrepriseId;
+
+      // Créer son profil : seulement en créant une entreprise (ADMIN) ou avec un code d'invitation valide
+      allow create: if connecte() && request.auth.uid == uid && !aUnProfil()
+                    && request.resource.data.actif == true
+                    && (creationAdmin() || creationAvecCode());
+
+      function creationAdmin() {
+        let eid = request.resource.data.entrepriseId;
+        return request.resource.data.role == 'ADMIN'
+          && !exists(chemin('entreprises/' + eid))
+          && getAfter(chemin('entreprises/' + eid)).data.adminId == request.auth.uid;
+      }
+      function creationAvecCode() {
+        let code = request.resource.data.codeInvitationUtilise;
+        let inv = get(chemin('invitations/' + code)).data;
+        return inv.entrepriseId == request.resource.data.entrepriseId
+          && inv.role == request.resource.data.role
+          && inv.dateExpiration > request.time
+          && inv.utilisations < inv.utilisationsMax
+          && getAfter(chemin('invitations/' + code)).data.utilisations == inv.utilisations + 1;
+      }
+
+      // Modifier : soi-même seulement son nom ; l'admin seulement le rôle et l'état actif d'un membre
+      allow update: if (connecte() && request.auth.uid == uid && seulement(['nom']))
+                    || (admin(resource.data.entrepriseId) && seulement(['role', 'actif'])
+                        && request.resource.data.role in ['OUVRIER', 'RESPONSABLE', 'ADMIN']);
+      allow delete: if connecte() && request.auth.uid == uid;
+
+      // Jetons FCM des appareils : seulement le propriétaire (le Worker utilise un compte de service)
+      match /tokens/{jeton} {
+        allow read, write: if connecte() && request.auth.uid == uid;
+      }
+    }
+
+    // ---------- Codes d'invitation ----------
+    match /invitations/{code} {
+      // Lecture par le code exact (impossible de lister tous les codes)
+      allow get: if connecte();
+      allow list: if connecte() && aUnProfil() && moi().role == 'ADMIN'
+                  && resource.data.entrepriseId == moi().entrepriseId;
+      allow create: if admin(request.resource.data.entrepriseId)
+                    && request.resource.data.utilisations == 0
+                    && request.resource.data.role in ['OUVRIER', 'RESPONSABLE', 'ADMIN'];
+      // Le nouveau membre augmente le compteur de 1, dans le même batch que la création de son profil
+      allow update: if connecte() && !aUnProfil() && seulement(['utilisations'])
+                    && request.resource.data.utilisations == resource.data.utilisations + 1
+                    && getAfter(chemin('utilisateurs/' + request.auth.uid)).data.codeInvitationUtilise == code;
+      allow delete: if admin(resource.data.entrepriseId);
+    }
+
+    // ---------- Notifications in-app ----------
+    match /notifications/{uid}/items/{id} {
+      allow read, delete: if connecte() && request.auth.uid == uid;
+      allow update: if connecte() && request.auth.uid == uid && seulement(['lue']);
+      // Un membre peut prévenir un autre membre de LA MÊME entreprise
+      allow create: if connecte() && aUnProfil()
+                    && request.resource.data.entrepriseId == moi().entrepriseId
+                    && get(chemin('utilisateurs/' + uid)).data.entrepriseId == moi().entrepriseId
+                    && request.resource.data.lue == false;
+    }
+
+    // ---------- Entreprise et ses données ----------
+    match /entreprises/{eid} {
+      allow read: if membre(eid);
+      // Création par un utilisateur sans entreprise, qui devient ADMIN dans le même batch
+      allow create: if connecte() && !aUnProfil()
+                    && request.resource.data.adminId == request.auth.uid
+                    && request.resource.data.plan == 'GRATUIT'
+                    && getAfter(chemin('utilisateurs/' + request.auth.uid)).data.entrepriseId == eid
+                    && getAfter(chemin('utilisateurs/' + request.auth.uid)).data.role == 'ADMIN';
+      allow update: if (admin(eid) && seulement(['nom', 'secteur']))
+                    || (gestionnaire(eid) && seulement(['resumeIA', 'dateResumeIA']));
+
+      match /zones/{zoneId} {
+        allow read: if membre(eid);
+        allow create, update: if admin(eid) && request.resource.data.nom is string;
+      }
+
+      // Photos en Base64 (pas de Cloud Storage) : jamais modifiées après création
+      match /photos/{photoId} {
+        allow read: if membre(eid);
+        allow create: if membre(eid)
+                      && request.resource.data.auteurId == request.auth.uid
+                      && request.resource.data.base64 is string
+                      && request.resource.data.base64.size() < 280000
+                      && (request.resource.data.type == 'INCIDENT'
+                          || (request.resource.data.type == 'PREUVE' && gestionnaire(eid)));
+      }
+
+      match /incidents/{id} {
+        allow read: if membre(eid);
+
+        // Création : statut forcé à OUVERT, auteur = soi, historique écrit dans le même batch
+        allow create: if membre(eid)
+                      && request.resource.data.auteurId == request.auth.uid
+                      && request.resource.data.entrepriseId == eid
+                      && request.resource.data.statut == 'OUVERT'
+                      && request.resource.data.type in ['CHUTE', 'ELECTRIQUE', 'INCENDIE', 'FUITE', 'EPI_MANQUANT', 'AUTRE']
+                      && request.resource.data.gravite in ['FAIBLE', 'MOYENNE', 'ELEVEE', 'CRITIQUE']
+                      && request.resource.data.description is string
+                      && request.resource.data.description.size() <= 1000
+                      && existsAfter(chemin('entreprises/' + eid + '/incidents/' + id + '/historique/OUVERT'));
+
+        // L'ouvrier modifie seulement la description de SON incident tant qu'il est ouvert
+        allow update: if (membre(eid) && resource.data.auteurId == request.auth.uid
+                          && resource.data.statut == 'OUVERT'
+                          && seulement(['description', 'dateMiseAJour']))
+                      // Responsable / Admin : sans changer le statut…
+                      || (gestionnaire(eid)
+                          && request.resource.data.statut == resource.data.statut
+                          && seulement(['suggestionIA', 'responsableId', 'echeanceAction', 'dateMiseAJour']))
+                      // … ou passage à l'étape SUIVANTE uniquement, avec son historique
+                      || (gestionnaire(eid)
+                          && request.resource.data.statut == suivant(resource.data.statut)
+                          && seulement(['statut', 'responsableId', 'echeanceAction', 'dateMiseAJour',
+                                        'dateCloture', 'dureeResolutionMinutes'])
+                          && existsAfter(chemin('entreprises/' + eid + '/incidents/' + id + '/historique/' + request.resource.data.statut))
+                          && (request.resource.data.statut != 'CLOS' || clotureValide()));
+
+        // Clôture : action terminée avec une preuve photo, date et durée obligatoires
+        function clotureValide() {
+          let action = get(chemin('entreprises/' + eid + '/incidents/' + id + '/actions/principale')).data;
+          return action.statut == 'TERMINEE' && action.preuvePhotoId is string
+            && request.resource.data.dateCloture is timestamp
+            && request.resource.data.dureeResolutionMinutes is int;
+        }
+
+        allow delete: if admin(eid);
+
+        // Historique : l'identifiant du document = le nouveau statut ; jamais modifié
+        match /historique/{statut} {
+          allow read: if membre(eid);
+          allow create: if membre(eid)
+                        && request.resource.data.nouveauStatut == statut
+                        && request.resource.data.parId == request.auth.uid
+                        && ((statut == 'OUVERT'
+                             && !exists(chemin('entreprises/' + eid + '/incidents/' + id))
+                             && getAfter(chemin('entreprises/' + eid + '/incidents/' + id)).data.auteurId == request.auth.uid)
+                            || (gestionnaire(eid)
+                             && getAfter(chemin('entreprises/' + eid + '/incidents/' + id)).data.statut == statut));
+        }
+
+        // Action corrective (une par incident) : Responsable / Admin
+        match /actions/{actionId} {
+          allow read: if membre(eid);
+          allow create, update: if gestionnaire(eid) && actionId == 'principale'
+                                && request.resource.data.statut in ['A_FAIRE', 'EN_COURS', 'TERMINEE']
+                                && (request.resource.data.statut != 'TERMINEE' || request.resource.data.preuvePhotoId is string);
+        }
+      }
+    }
+  }
+}
