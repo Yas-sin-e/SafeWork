@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tous les textes de l'interface (100 % français). Aucun texte en dur dans le code ni les layouts. -->
+<resources>
+    <string name="app_name">SafeWork</string>
+    <string name="app_subtitle">Signalement et suivi des incidents de sécurité au travail</string>
+    <string name="cd_logo">Logo SafeWork</string>
+
+    <!-- Rôles -->
+    <string name="role_ouvrier">Ouvrier</string>
+    <string name="role_responsable">Responsable sécurité</string>
+    <string name="role_admin">Administrateur</string>
+
+    <!-- Types de danger -->
+    <string name="type_chute">Chute de hauteur</string>
+    <string name="type_electrique">Risque électrique</string>
+    <string name="type_incendie">Incendie</string>
+    <string name="type_fuite">Fuite</string>
+    <string name="type_epi_manquant">EPI manquant</string>
+    <string name="type_autre">Autre</string>
+
+    <!-- Gravités -->
+    <string name="gravite_faible">Faible</string>
+    <string name="gravite_moyenne">Moyenne</string>
+    <string name="gravite_elevee">Élevée</string>
+    <string name="gravite_critique">Critique</string>
+
+    <!-- Statuts d'incident -->
+    <string name="statut_ouvert">Ouvert</string>
+    <string name="statut_en_traitement">En traitement</string>
+    <string name="statut_clos">Clos</string>
+
+    <!-- Statuts d'action corrective -->
+    <string name="statut_action_a_faire">À faire</string>
+    <string name="statut_action_en_cours">En cours</string>
+    <string name="statut_action_terminee">Terminée</string>
+
+    <!-- Erreurs (Firebase traduites) -->
+    <string name="erreur_email_invalide">Adresse e-mail invalide.</string>
+    <string name="erreur_identifiants">E-mail ou mot de passe incorrect.</string>
+    <string name="erreur_email_utilise">Un compte existe déjà avec cet e-mail.</string>
+    <string name="erreur_mdp_faible">Le mot de passe doit contenir au moins 6 caractères.</string>
+    <string name="erreur_compte_desactive">Ce compte a été désactivé. Contactez votre administrateur.</string>
+    <string name="erreur_trop_de_tentatives">Trop de tentatives. Réessayez dans quelques minutes.</string>
+    <string name="erreur_reseau">Pas de connexion internet. Réessayez.</string>
+    <string name="erreur_permission">Vous n\'avez pas les droits pour cette action.</string>
+    <string name="erreur_introuvable">Élément introuvable.</string>
+    <string name="erreur_quota">Limite gratuite atteinte pour aujourd\'hui. Réessayez demain.</string>
+    <string name="erreur_inconnue">Une erreur est survenue. Réessayez.</string>
+    <string name="erreur_firebase_non_configure">Firebase n\'est pas encore configuré : ajoutez le fichier google-services.json (voir README).</string>
+
+    <!-- Communs -->
+    <string name="action_reessayer">Réessayer</string>
+    <string name="action_annuler">Annuler</string>
+    <string name="action_confirmer">Confirmer</string>
+    <string name="chargement">Chargement…</string>
+    <string name="hors_ligne">Hors-ligne — les modifications seront synchronisées</string>
+    <string name="ia_suggestion_mention">Suggestion de l\'IA — à vérifier</string>
+
+    <!-- Navigation -->
+    <string name="nav_accueil">Accueil</string>
+    <string name="nav_signalements">Signalements</string>
+    <string name="nav_incidents">Incidents</string>
+    <string name="nav_tableau_bord">Tableau de bord</string>
+    <string name="nav_notifications">Notifications</string>
+    <string name="nav_profil">Profil</string>
+
+    <!-- Écran de démonstration du design system (phase 1) -->
+    <string name="demo_titre">Design system SafeWork</string>
+    <string name="demo_section_boutons">Boutons</string>
+    <string name="demo_section_champs">Champs</string>
+    <string name="demo_section_badges">Badges</string>
+    <string name="demo_section_cartes">Cartes</string>
+    <string name="demo_section_etats">États</string>
+    <string name="demo_bouton_principal">Se connecter</string>
+    <string name="demo_bouton_secondaire">Créer un compte</string>
+    <string name="demo_bouton_lien">Mot de passe oublié ?</string>
+    <string name="demo_bouton_danger">SIGNALER UN DANGER</string>
+    <string name="demo_bouton_destructif">Supprimer mon compte</string>
+    <string name="demo_champ_email">E-mail</string>
+    <string name="demo_champ_zone">Zone</string>
+    <string name="demo_champ_description">Décrivez le danger en quelques mots…</string>
+    <string name="demo_filtres">Filtres</string>
+    <string name="demo_ia_titre">Suggestions IA</string>
+    <string name="demo_ia_texte">Baliser la zone, couper l\'alimentation électrique et faire intervenir un électricien habilité.</string>
+    <string name="demo_kpi_temps">Temps moyen de résolution</string>
+    <string name="demo_kpi_temps_valeur">13,5 h</string>
+    <string name="demo_vide_titre">Aucun incident — tout est sous contrôle</string>
+    <string name="demo_theme">Basculer clair / sombre</string>
+    <string name="demo_firebase_ok">Firebase configuré ✓</string>
+    <string name="demo_snackbar">Signalement envoyé, le responsable a été prévenu</string>
+    <string name="demo_dialogue_titre">Clôturer l\'incident ?</string>
+    <string name="demo_dialogue_message">L\'incident passera au statut « Clos ». Cette action est définitive.</string>
+</resources>

@@ -1,9 +1,38 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Design system SafeWork : tokens bruts (ne pas utiliser directement dans les layouts,
+     passer par les attributs du thème ou les couleurs sémantiques « sw_bg », « sw_surface »...). -->
 <resources>
-    <color name="navy">#0F2340</color>
-    <color name="card">#1B3354</color>
-    <color name="orange">#FF6D00</color>
-    <color name="white">#FFFFFF</color>
-    <color name="muted">#9FB0C8</color>
-    <color name="green">#4ADE80</color>
+    <!-- Palette -->
+    <color name="sw_navy_900">#0F2340</color>
+    <color name="sw_navy_800">#16305A</color>
+    <color name="sw_navy_700">#1F3D6B</color>
+    <color name="sw_orange_500">#FF7A00</color>
+    <color name="sw_orange_600">#E66A00</color>
+    <color name="sw_white">#FFFFFF</color>
+    <color name="sw_grey_300">#A9B6CC</color>
+    <color name="sw_light_bg">#F5F7FB</color>
+    <color name="sw_light_border">#DCE3EE</color>
+    <color name="sw_light_text_secondary">#4A5B78</color>
+    <color name="sw_error">#EF4444</color>
+
+    <!-- Gravité -->
+    <color name="sw_gravite_faible">#22C55E</color>
+    <color name="sw_gravite_moyenne">#FACC15</color>
+    <color name="sw_gravite_elevee">#F97316</color>
+    <color name="sw_gravite_critique">#DC2626</color>
+
+    <!-- Statut d'incident -->
+    <color name="sw_statut_ouvert">#3B82F6</color>
+    <color name="sw_statut_en_traitement">#F59E0B</color>
+    <color name="sw_statut_clos">#22C55E</color>
+
+    <!-- Couleurs sémantiques — thème CLAIR (surchargées dans values-night) -->
+    <color name="sw_bg">@color/sw_light_bg</color>
+    <color name="sw_surface">@color/sw_white</color>
+    <color name="sw_border">@color/sw_light_border</color>
+    <color name="sw_text_primary">@color/sw_navy_900</color>
+    <color name="sw_text_secondary">@color/sw_light_text_secondary</color>
+    <!-- Texte posé sur l'orange : navy pour respecter le contraste WCAG AA -->
+    <color name="sw_on_primary">@color/sw_navy_900</color>
+    <color name="sw_on_badge">@color/sw_navy_900</color>
 </resources>

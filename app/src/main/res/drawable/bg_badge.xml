@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Badge pilule (coins 50 %) ; teinte posée par BadgeUtils selon la gravité/le statut -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <corners android:radius="100dp" />
+    <solid android:color="@color/sw_white" />
+</shape>

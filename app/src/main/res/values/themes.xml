@@ -1,34 +1,44 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="Theme.SafeWork" parent="Theme.Material3.Dark.NoActionBar">
-        <item name="android:windowBackground">@color/navy</item>
-        <item name="colorPrimary">@color/orange</item>
+    <!-- Thème principal : DayNight. Les couleurs sémantiques changent via values-night.
+         Le sombre est appliqué par défaut au démarrage (ThemeManager). -->
+    <style name="Theme.SafeWork" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/sw_orange_500</item>
+        <item name="colorOnPrimary">@color/sw_on_primary</item>
+        <item name="colorPrimaryContainer">@color/sw_orange_600</item>
+        <item name="colorOnPrimaryContainer">@color/sw_on_primary</item>
+        <item name="colorSecondary">@color/sw_orange_500</item>
+        <item name="colorOnSecondary">@color/sw_on_primary</item>
+        <item name="colorError">@color/sw_error</item>
+        <item name="colorOnError">@color/sw_white</item>
+        <item name="android:colorBackground">@color/sw_bg</item>
+        <item name="colorOnBackground">@color/sw_text_primary</item>
+        <item name="colorSurface">@color/sw_surface</item>
+        <item name="colorSurfaceContainer">@color/sw_surface</item>
+        <item name="colorSurfaceContainerLow">@color/sw_surface</item>
+        <item name="colorSurfaceContainerHigh">@color/sw_surface</item>
+        <item name="colorSurfaceContainerHighest">@color/sw_surface</item>
+        <item name="colorSurfaceContainerLowest">@color/sw_surface</item>
+        <item name="colorSurfaceVariant">@color/sw_surface</item>
+        <item name="colorOnSurface">@color/sw_text_primary</item>
+        <item name="colorOnSurfaceVariant">@color/sw_text_secondary</item>
+        <item name="colorOutline">@color/sw_border</item>
+        <item name="colorOutlineVariant">@color/sw_border</item>
+        <item name="android:textColorPrimary">@color/sw_text_primary</item>
+        <item name="android:textColorSecondary">@color/sw_text_secondary</item>
+        <item name="android:windowBackground">@color/sw_bg</item>
+
+        <item name="materialButtonStyle">@style/Widget.SafeWork.Button</item>
+        <item name="materialCardViewStyle">@style/Widget.SafeWork.Card</item>
+        <item name="textInputStyle">@style/Widget.SafeWork.TextField</item>
+        <item name="chipStyle">@style/Widget.SafeWork.Chip.Filter</item>
+        <item name="bottomNavigationStyle">@style/Widget.SafeWork.BottomNav</item>
     </style>
 
-    <style name="Input">
-        <item name="android:background">@drawable/bg_input</item>
-        <item name="android:textColor">@color/white</item>
-        <item name="android:textColorHint">@color/muted</item>
-        <item name="android:padding">16dp</item>
-        <item name="android:textSize">16sp</item>
-        <item name="android:minHeight">52dp</item>
-    </style>
-
-    <style name="Btn">
-        <item name="android:gravity">center</item>
-        <item name="android:background">@drawable/bg_btn</item>
-        <item name="android:textColor">@color/white</item>
-        <item name="android:textStyle">bold</item>
-        <item name="android:textSize">18sp</item>
-        <item name="android:padding">16dp</item>
-        <item name="android:minHeight">56dp</item>
-        <item name="android:clickable">true</item>
-        <item name="android:focusable">true</item>
-    </style>
-
-    <style name="Label">
-        <item name="android:textColor">@color/white</item>
-        <item name="android:textStyle">bold</item>
-        <item name="android:textSize">16sp</item>
+    <!-- Écran de démarrage (SplashScreen API) : même bouclier que l'icône -->
+    <style name="Theme.SafeWork.Starting" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/sw_navy_900</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_launcher_foreground</item>
+        <item name="postSplashScreenTheme">@style/Theme.SafeWork</item>
     </style>
 </resources>

@@ -16,6 +16,8 @@ dependencyResolutionManagement {
     repositories {
         google()
         mavenCentral()
+        // MPAndroidChart (graphiques du tableau de bord) n'est publié que sur JitPack
+        maven("https://jitpack.io") { content { includeGroup("com.github.PhilJay") } }
     }
 }
 

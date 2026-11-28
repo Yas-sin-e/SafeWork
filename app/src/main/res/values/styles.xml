@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Composants réutilisables du design system SafeWork. -->
+<resources>
+    <!-- Bouton principal : plein orange, pilule, texte navy (contraste AA) -->
+    <style name="Widget.SafeWork.Button" parent="Widget.Material3.Button">
+        <item name="android:minHeight">@dimen/sw_button_height</item>
+        <item name="android:textAppearance">@style/TextAppearance.SafeWork.Label</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/sw_on_primary</item>
+        <item name="backgroundTint">@color/sw_button_primary_bg</item>
+        <item name="cornerRadius">@dimen/sw_radius_button</item>
+        <item name="iconTint">@color/sw_on_primary</item>
+    </style>
+
+    <!-- Bouton secondaire : contour orange -->
+    <style name="Widget.SafeWork.Button.Secondary" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="android:minHeight">@dimen/sw_button_height</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/sw_orange_500</item>
+        <item name="strokeColor">@color/sw_orange_500</item>
+        <item name="strokeWidth">2dp</item>
+        <item name="cornerRadius">@dimen/sw_radius_button</item>
+        <item name="iconTint">@color/sw_orange_500</item>
+    </style>
+
+    <!-- Bouton texte (liens « Mot de passe oublié ? ») -->
+    <style name="Widget.SafeWork.Button.Text" parent="Widget.Material3.Button.TextButton">
+        <item name="android:minHeight">@dimen/sw_touch_min</item>
+        <item name="android:textColor">@color/sw_orange_500</item>
+        <item name="android:textSize">14sp</item>
+    </style>
+
+    <!-- Bouton « SIGNALER UN DANGER » géant de l'accueil -->
+    <style name="Widget.SafeWork.Button.Danger" parent="Widget.SafeWork.Button">
+        <item name="android:minHeight">@dimen/sw_danger_button_height</item>
+        <item name="android:textSize">22sp</item>
+        <item name="android:letterSpacing">0.04</item>
+        <item name="cornerRadius">32dp</item>
+        <item name="iconSize">56dp</item>
+        <item name="iconGravity">top</item>
+        <item name="iconPadding">@dimen/sw_space_m</item>
+    </style>
+
+    <!-- Bouton destructif (Supprimer mon compte) -->
+    <style name="Widget.SafeWork.Button.Destructive" parent="Widget.SafeWork.Button.Secondary">
+        <item name="android:textColor">@color/sw_error</item>
+        <item name="strokeColor">@color/sw_error</item>
+        <item name="iconTint">@color/sw_error</item>
+    </style>
+
+    <!-- Carte -->
+    <style name="Widget.SafeWork.Card" parent="Widget.Material3.CardView.Filled">
+        <item name="cardBackgroundColor">@color/sw_surface</item>
+        <item name="cardCornerRadius">@dimen/sw_radius_card</item>
+        <item name="cardElevation">@dimen/sw_card_elevation</item>
+        <item name="strokeColor">@color/sw_border</item>
+        <item name="strokeWidth">1dp</item>
+        <item name="contentPadding">@dimen/sw_space_l</item>
+    </style>
+
+    <!-- Carte « Suggestion IA » / KPI mise en avant : fond orange -->
+    <style name="Widget.SafeWork.Card.Accent" parent="Widget.SafeWork.Card">
+        <item name="cardBackgroundColor">@color/sw_orange_500</item>
+        <item name="strokeWidth">0dp</item>
+    </style>
+
+    <!-- Champ texte -->
+    <style name="Widget.SafeWork.TextField" parent="Widget.Material3.TextInputLayout.OutlinedBox">
+        <item name="boxCornerRadiusTopStart">@dimen/sw_radius_field</item>
+        <item name="boxCornerRadiusTopEnd">@dimen/sw_radius_field</item>
+        <item name="boxCornerRadiusBottomStart">@dimen/sw_radius_field</item>
+        <item name="boxCornerRadiusBottomEnd">@dimen/sw_radius_field</item>
+        <item name="boxBackgroundColor">@color/sw_surface</item>
+        <item name="boxStrokeColor">@color/sw_field_stroke</item>
+        <item name="hintTextColor">@color/sw_orange_500</item>
+        <item name="android:textColorHint">@color/sw_text_secondary</item>
+        <item name="errorTextColor">@color/sw_error</item>
+        <item name="boxStrokeErrorColor">@color/sw_error</item>
+    </style>
+
+    <!-- Liste déroulante (ExposedDropdownMenu) -->
+    <style name="Widget.SafeWork.Dropdown" parent="Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu">
+        <item name="boxCornerRadiusTopStart">@dimen/sw_radius_field</item>
+        <item name="boxCornerRadiusTopEnd">@dimen/sw_radius_field</item>
+        <item name="boxCornerRadiusBottomStart">@dimen/sw_radius_field</item>
+        <item name="boxCornerRadiusBottomEnd">@dimen/sw_radius_field</item>
+        <item name="boxBackgroundColor">@color/sw_surface</item>
+        <item name="boxStrokeColor">@color/sw_field_stroke</item>
+        <item name="hintTextColor">@color/sw_orange_500</item>
+        <item name="android:textColorHint">@color/sw_text_secondary</item>
+        <item name="endIconTint">@color/sw_text_secondary</item>
+    </style>
+
+    <!-- Chip de filtre -->
+    <style name="Widget.SafeWork.Chip.Filter" parent="Widget.Material3.Chip.Filter">
+        <item name="chipBackgroundColor">@color/sw_chip_bg</item>
+        <item name="chipStrokeColor">@color/sw_border</item>
+        <item name="android:textColor">@color/sw_chip_text</item>
+        <item name="checkedIconTint">@color/sw_on_primary</item>
+        <item name="chipMinHeight">@dimen/sw_touch_min</item>
+    </style>
+
+    <!-- Badge (gravité / statut) : la couleur de fond est posée dans le code -->
+    <style name="Widget.SafeWork.Badge" parent="">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:background">@drawable/bg_badge</item>
+        <item name="android:paddingStart">@dimen/sw_space_m</item>
+        <item name="android:paddingEnd">@dimen/sw_space_m</item>
+        <item name="android:paddingTop">@dimen/sw_space_xs</item>
+        <item name="android:paddingBottom">@dimen/sw_space_xs</item>
+        <item name="android:textAppearance">@style/TextAppearance.SafeWork.Label</item>
+        <item name="android:textColor">@color/sw_on_badge</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <!-- Barre de navigation inférieure -->
+    <style name="Widget.SafeWork.BottomNav" parent="Widget.Material3.BottomNavigationView">
+        <item name="backgroundTint">@color/sw_surface</item>
+        <item name="itemIconTint">@color/sw_nav_item</item>
+        <item name="itemTextColor">@color/sw_nav_item</item>
+        <item name="itemActiveIndicatorStyle">@style/Widget.SafeWork.BottomNav.Indicator</item>
+    </style>
+    <style name="Widget.SafeWork.BottomNav.Indicator" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
+        <item name="android:color">@android:color/transparent</item>
+    </style>
+</resources>

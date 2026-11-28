@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Grille de 8 dp, formes et tailles minimales. -->
+<resources>
+    <dimen name="sw_space_xs">4dp</dimen>
+    <dimen name="sw_space_s">8dp</dimen>
+    <dimen name="sw_space_m">12dp</dimen>
+    <dimen name="sw_space_l">16dp</dimen>
+    <dimen name="sw_space_xl">24dp</dimen>
+    <dimen name="sw_space_xxl">32dp</dimen>
+    <dimen name="sw_screen_margin">20dp</dimen>
+
+    <dimen name="sw_radius_card">16dp</dimen>
+    <dimen name="sw_radius_button">28dp</dimen>
+    <dimen name="sw_radius_field">12dp</dimen>
+
+    <dimen name="sw_touch_min">48dp</dimen>
+    <dimen name="sw_button_height">56dp</dimen>
+    <dimen name="sw_danger_button_height">180dp</dimen>
+    <dimen name="sw_avatar">48dp</dimen>
+    <dimen name="sw_stepper_dot">16dp</dimen>
+    <dimen name="sw_card_elevation">2dp</dimen>
+</resources>

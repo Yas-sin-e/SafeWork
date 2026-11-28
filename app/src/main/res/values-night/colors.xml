@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Couleurs sémantiques — thème SOMBRE (thème par défaut de SafeWork). -->
+<resources>
+    <color name="sw_bg">@color/sw_navy_900</color>
+    <color name="sw_surface">@color/sw_navy_800</color>
+    <color name="sw_border">@color/sw_navy_700</color>
+    <color name="sw_text_primary">@color/sw_white</color>
+    <color name="sw_text_secondary">@color/sw_grey_300</color>
+</resources>

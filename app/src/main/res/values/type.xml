@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Échelle typographique Material 3 adaptée à SafeWork (jamais en dessous de 12sp). -->
+<resources>
+    <style name="TextAppearance.SafeWork.Headline" parent="TextAppearance.Material3.HeadlineMedium">
+        <item name="android:textSize">28sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/sw_text_primary</item>
+    </style>
+    <style name="TextAppearance.SafeWork.Title" parent="TextAppearance.Material3.TitleLarge">
+        <item name="android:textSize">20sp</item>
+        <item name="fontFamily">sans-serif-medium</item>
+        <item name="android:textColor">@color/sw_text_primary</item>
+    </style>
+    <style name="TextAppearance.SafeWork.Body" parent="TextAppearance.Material3.BodyLarge">
+        <item name="android:textSize">16sp</item>
+        <item name="android:textColor">@color/sw_text_primary</item>
+    </style>
+    <style name="TextAppearance.SafeWork.BodySecondary" parent="TextAppearance.SafeWork.Body">
+        <item name="android:textColor">@color/sw_text_secondary</item>
+    </style>
+    <style name="TextAppearance.SafeWork.Label" parent="TextAppearance.Material3.LabelLarge">
+        <item name="android:textSize">14sp</item>
+        <item name="fontFamily">sans-serif-medium</item>
+        <item name="android:textColor">@color/sw_text_primary</item>
+    </style>
+    <style name="TextAppearance.SafeWork.Caption" parent="TextAppearance.Material3.BodySmall">
+        <item name="android:textSize">12sp</item>
+        <item name="android:textColor">@color/sw_text_secondary</item>
+    </style>
+</resources>

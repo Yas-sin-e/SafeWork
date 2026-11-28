@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Logo unique de l'application (même dessin que l'icône), recadré sur le bouclier. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp" android:height="58dp"
+    android:viewportWidth="48" android:viewportHeight="58">
+    <group android:translateX="-30" android:translateY="-26">
+        <path android:fillColor="#FF7A00" android:pathData="M54,26 L78,35 L78,54 C78,68.5 67.5,79 54,84 C40.5,79 30,68.5 30,54 L30,35 Z" />
+        <path android:fillColor="#0F2340" android:pathData="M51.5,40 L56.5,40 L56,62 L52,62 Z M54,66.5 A3.2,3.2 0 1,1 54,72.9 A3.2,3.2 0 1,1 54,66.5 Z" />
+    </group>
+</vector>

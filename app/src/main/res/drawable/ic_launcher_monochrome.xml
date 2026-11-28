@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Version monochrome (icônes à thème Android 13+) : le signe d'alerte est évidé. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="#FFFFFF" android:fillType="evenOdd" android:pathData="M54,26 L78,35 L78,54 C78,68.5 67.5,79 54,84 C40.5,79 30,68.5 30,54 L30,35 Z M51.5,40 L56.5,40 L56,62 L52,62 Z M54,66.5 A3.2,3.2 0 1,1 54,72.9 A3.2,3.2 0 1,1 54,66.5 Z" />
+</vector>
