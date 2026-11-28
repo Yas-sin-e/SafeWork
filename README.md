@@ -49,3 +49,8 @@ Application de signalement d'incidents de sécurité, 6 écrans identiques aux m
 - La clé API est dans l'APK (acceptable pour un mini-projet, pas en production).
 - Pas de permission caméra à demander : la photo passe par l'appli Appareil photo du téléphone.
 - Dans l'émulateur : Extended controls > Location pour simuler le GPS.
+
+## Tests
+
+- Tests unitaires (sans téléphone) : `.\gradlew testDebugUnitTest`
+- Tests sur émulateur/téléphone branché (base de données + parcours des écrans) : `.\gradlew connectedDebugAndroidTest`

@@ -90,7 +90,10 @@ class IncidentDetailActivity : BaseActivity() {
         if (bmp != null) { b.imgMain.setImageBitmap(bmp); b.imgMain.visibility = View.VISIBLE } else b.imgMain.visibility = View.GONE
 
         val sb = StringBuilder("Type : ${t.label}\nGravité : ${g.label}\nZone : ${inc.zone}\nCréé le : ${fmt(inc.dateCreation)}")
-        if (inc.assigneA.isNotBlank()) sb.append("\nAssigné à : ${inc.assigneA} (échéance ${inc.echeance})")
+        if (inc.assigneA.isNotBlank()) {
+            sb.append("\nAssigné à : ${inc.assigneA}")
+            if (inc.echeance.isNotBlank()) sb.append(" (échéance ${inc.echeance})")
+        }
         if (s == Statut.CLOS) sb.append("\nClos le : ${fmt(inc.dateCloture)}")
         sb.append("\n\n${inc.description}")
         b.tvInfo.text = sb.toString()

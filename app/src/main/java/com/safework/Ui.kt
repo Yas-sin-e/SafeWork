@@ -24,8 +24,8 @@ const val WHITE = 0xFFFFFFFF.toInt()
 
 fun fmt(ts: Long): String = SimpleDateFormat("dd/MM/yyyy", Locale.FRANCE).format(Date(ts))
 
-fun Context.spinnerAdapter(items: List<String>): ArrayAdapter<String> =
-    ArrayAdapter(this, R.layout.spinner_item, items).apply { setDropDownViewResource(R.layout.spinner_item) }
+fun Context.spinnerAdapter(items: List<String>, layout: Int = R.layout.spinner_item): ArrayAdapter<String> =
+    ArrayAdapter(this, layout, items).apply { setDropDownViewResource(R.layout.spinner_item) }
 
 /** "Statut : " en blanc + valeur colorée. */
 fun colored(prefix: String, value: String, color: Int): CharSequence =

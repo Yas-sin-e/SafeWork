@@ -9,7 +9,7 @@ import android.database.sqlite.SQLiteOpenHelper
 import java.security.MessageDigest
 
 /** Toute la base SQLite de l'application (utilisateurs + incidents). */
-class SafeWorkDb(ctx: Context) : SQLiteOpenHelper(ctx, "safework.db", null, 1) {
+class SafeWorkDb(ctx: Context, name: String? = "safework.db") : SQLiteOpenHelper(ctx, name, null, 1) {
 
     companion object {
         @Volatile private var inst: SafeWorkDb? = null

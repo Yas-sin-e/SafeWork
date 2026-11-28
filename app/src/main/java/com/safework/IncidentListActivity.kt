@@ -33,7 +33,9 @@ class IncidentAdapter(private val onClick: (Incident) -> Unit) : RecyclerView.Ad
         h.b.tvGravite.backgroundTintList = ColorStateList.valueOf(g.color)
         h.b.tvStatut.text = colored("Statut : ", s.label, s.color)
         h.b.tvDate.text = "Date : ${fmt(i.dateCreation)}"
-        h.b.thumb.setImageBitmap(ImageUtils.load(i.photoPath, 220))
+        val bmp = ImageUtils.load(i.photoPath, 220)
+        h.b.thumb.setImageBitmap(bmp)
+        h.b.thumb.visibility = if (bmp != null) View.VISIBLE else View.GONE
         h.b.root.setOnClickListener { onClick(i) }
     }
 }
@@ -51,9 +53,9 @@ class IncidentListActivity : BaseActivity() {
         b.header.bellBox.visibility = View.GONE
         b.tvTitle.text = if (mine) "Mes signalements" else "Incidents"
 
-        b.spStatut.adapter = spinnerAdapter(listOf("Statut : tous") + Statut.values().map { it.label })
-        b.spGravite.adapter = spinnerAdapter(listOf("Gravité : toutes") + Gravite.values().map { it.label })
-        b.spZone.adapter = spinnerAdapter(listOf("Zone : toutes") + ZONES)
+        b.spStatut.adapter = spinnerAdapter(listOf("Statut") + Statut.values().map { it.label }, R.layout.spinner_filter)
+        b.spGravite.adapter = spinnerAdapter(listOf("Gravité") + Gravite.values().map { it.label }, R.layout.spinner_filter)
+        b.spZone.adapter = spinnerAdapter(listOf("Zone") + ZONES, R.layout.spinner_filter)
 
         val listener = object : AdapterView.OnItemSelectedListener {
             override fun onItemSelected(p: AdapterView<*>?, v: View?, pos: Int, id: Long) = load()
