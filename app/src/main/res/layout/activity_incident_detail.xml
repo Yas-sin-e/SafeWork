@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@color/navy" android:fillViewport="true">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="20dp">
+
+        <include android:id="@+id/header" layout="@layout/header" />
+
+        <TextView android:id="@+id/tvTitle" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:textColor="@color/white" android:textSize="24sp" android:textStyle="bold" />
+
+        <ImageView android:id="@+id/imgMain" android:layout_width="match_parent" android:layout_height="200dp"
+            android:layout_marginTop="12dp" android:background="@drawable/bg_thumb" android:clipToOutline="true"
+            android:scaleType="centerCrop" android:visibility="gone" />
+
+        <TextView android:id="@+id/tvInfo" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="12dp" android:background="@drawable/bg_card" android:lineSpacingExtra="2dp"
+            android:padding="14dp" android:textColor="@color/white" android:textSize="15sp" />
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginTop="18dp" android:text="Historique" android:textColor="@color/white"
+            android:textSize="22sp" android:textStyle="bold" />
+        <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:orientation="horizontal">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="Statut : " android:textColor="@color/white" android:textSize="17sp" />
+            <TextView android:id="@+id/tvStatut" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:textSize="17sp" android:textStyle="bold" />
+        </LinearLayout>
+        <com.safework.StepperView android:id="@+id/stepper" android:layout_width="match_parent"
+            android:layout_height="64dp" android:layout_marginTop="8dp" />
+
+        <LinearLayout android:id="@+id/boxIa" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="8dp" android:background="@drawable/bg_ia" android:orientation="vertical"
+            android:padding="16dp" android:visibility="gone">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="✨ Suggestions IA :" android:textColor="@color/white" android:textSize="18sp"
+                android:textStyle="bold" />
+            <TextView android:id="@+id/tvIa" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_marginTop="4dp" android:textColor="@color/white" android:textSize="17sp" />
+        </LinearLayout>
+
+        <ImageView android:id="@+id/imgDone" android:layout_width="match_parent" android:layout_height="150dp"
+            android:layout_marginTop="12dp" android:background="@drawable/bg_thumb" android:clipToOutline="true"
+            android:scaleType="centerCrop" android:visibility="gone" />
+
+        <LinearLayout android:id="@+id/groupAction" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:layout_marginTop="14dp" android:orientation="vertical"
+            android:visibility="gone">
+
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:gravity="center_vertical" android:orientation="horizontal">
+                <TextView style="@style/Label" android:layout_width="110dp" android:layout_height="wrap_content"
+                    android:text="Assigné à :" />
+                <FrameLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                    android:background="@drawable/bg_input">
+                    <Spinner android:id="@+id/spAssign" android:layout_width="match_parent" android:layout_height="48dp"
+                        android:popupBackground="@color/card" />
+                </FrameLayout>
+            </LinearLayout>
+
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="10dp" android:gravity="center_vertical" android:orientation="horizontal">
+                <TextView style="@style/Label" android:layout_width="110dp" android:layout_height="wrap_content"
+                    android:text="Échéance :" />
+                <TextView android:id="@+id/tvEcheance" style="@style/Input" android:layout_width="0dp"
+                    android:layout_height="wrap_content" android:layout_weight="1" android:text="Choisir une date 📅"
+                    android:textColor="@color/muted" />
+            </LinearLayout>
+
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="10dp" android:gravity="center_vertical" android:orientation="horizontal">
+                <TextView style="@style/Label" android:layout_width="110dp" android:layout_height="wrap_content"
+                    android:text="Preuve :" />
+                <TextView android:id="@+id/btnProof" style="@style/Input" android:layout_width="0dp"
+                    android:layout_height="wrap_content" android:layout_weight="1" android:text="Charger une photo 📷"
+                    android:textColor="@color/muted" />
+            </LinearLayout>
+            <ImageView android:id="@+id/imgProof" android:layout_width="match_parent" android:layout_height="120dp"
+                android:layout_marginTop="8dp" android:background="@drawable/bg_thumb" android:clipToOutline="true"
+                android:scaleType="centerCrop" android:visibility="gone" />
+
+            <TextView android:id="@+id/btnSave" style="@style/Btn" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:layout_marginTop="18dp"
+                android:text="Enregistrer l'action (→ En cours)" android:textSize="16sp" />
+            <TextView android:id="@+id/btnClose" style="@style/Btn" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:layout_marginTop="10dp"
+                android:background="@drawable/bg_btn_close" android:text="Clôturer l'incident" />
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>

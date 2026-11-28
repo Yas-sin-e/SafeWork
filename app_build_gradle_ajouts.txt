@@ -1,0 +1,34 @@
+=== À AJOUTER dans app/build.gradle.kts (fichier généré par Android Studio) ===
+
+1) TOUT EN HAUT du fichier (avant "plugins {") :
+
+import java.util.Properties
+
+
+2) Dans android { ... defaultConfig { ... } } ajoutez (minSdk doit être 26) :
+
+        val props = Properties().apply {
+            val f = rootProject.file("local.properties")
+            if (f.exists()) f.inputStream().use { load(it) }
+        }
+        buildConfigField("String", "GEMINI_API_KEY", "\"${props.getProperty("GEMINI_API_KEY", "")}\"")
+
+
+3) Dans android { ... } ajoutez :
+
+    buildFeatures {
+        viewBinding = true
+        buildConfig = true
+    }
+
+
+4) Dans dependencies { ... } ajoutez (le reste vient déjà avec le projet) :
+
+    implementation("androidx.recyclerview:recyclerview:1.3.2")
+
+
+5) Dans local.properties (racine du projet, déjà présent, jamais versionné) ajoutez une ligne :
+
+GEMINI_API_KEY=VOTRE_CLE_ICI
+
+Puis : File > Sync Project with Gradle Files.

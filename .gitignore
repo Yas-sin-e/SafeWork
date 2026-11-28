@@ -1,0 +1,17 @@
+# Android / Gradle
+.gradle/
+.kotlin/
+build/
+/app/build/
+captures/
+*.apk
+*.aab
+*.iml
+.idea/
+.externalNativeBuild/
+.cxx/
+
+# Secrets : contient la clé GEMINI_API_KEY et le chemin du SDK
+local.properties
+*.jks
+*.keystore
