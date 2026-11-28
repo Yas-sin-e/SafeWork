@@ -54,17 +54,16 @@
                     android:id="@+id/btnPhoto"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_weight="2"
+                    android:layout_weight="1"
                     android:text="@string/signalement_photo"
                     app:icon="@drawable/ic_camera" />
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnGalerie"
                     style="@style/Widget.SafeWork.Button.Secondary"
-                    android:layout_width="0dp"
+                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="@dimen/sw_space_s"
-                    android:layout_weight="1"
                     android:text="@string/signalement_galerie"
                     app:icon="@drawable/ic_image" />
             </LinearLayout>

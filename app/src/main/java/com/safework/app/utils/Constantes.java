@@ -28,7 +28,7 @@ public final class Constantes {
     public static final String STATUT_CLOS = "CLOS";
     public static final String[] STATUTS = {STATUT_OUVERT, STATUT_EN_TRAITEMENT, STATUT_CLOS};
 
-    // Statuts d'une action corrective (R.array.statuts_action)
+    // Statuts d'une action corrective
     public static final String ACTION_A_FAIRE = "A_FAIRE";
     public static final String ACTION_EN_COURS = "EN_COURS";
     public static final String ACTION_TERMINEE = "TERMINEE";

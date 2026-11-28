@@ -29,12 +29,6 @@
         <item>Clos</item>
     </string-array>
 
-    <string-array name="statuts_action">
-        <item>À faire</item>
-        <item>En cours</item>
-        <item>Terminée</item>
-    </string-array>
-
     <!-- Filtres de la liste : la 1re ligne = « tous » -->
     <string-array name="filtre_statuts">
         <item>Tous les statuts</item>

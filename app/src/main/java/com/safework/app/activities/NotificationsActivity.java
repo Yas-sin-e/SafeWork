@@ -45,6 +45,7 @@ public class NotificationsActivity extends AppCompatActivity {
         if (FirebaseConfig.utilisateur.estGestionnaire()) {
             vue.entete.btnRetour.setVisibility(View.VISIBLE);
             vue.entete.btnRetour.setOnClickListener(v -> finish());
+            vue.barreDuBas.setVisibility(View.GONE);
         }
         vue.etatVide.texteVide.setText(R.string.notifications_vide);
         vue.etatVide.iconeVide.setImageResource(R.drawable.ic_notifications);
@@ -65,7 +66,9 @@ public class NotificationsActivity extends AppCompatActivity {
     protected void onStart() {
         super.onStart();
         if (vue == null) return;
-        UiUtils.configurerBarreDuBas(this, vue.barreDuBas, R.id.nav_notifications);
+        if (!FirebaseConfig.utilisateur.estGestionnaire()) {
+            UiUtils.configurerBarreDuBas(this, vue.barreDuBas, R.id.nav_notifications);
+        }
         ecoute = FirebaseConfig.ecouterNotifications(new FirebaseConfig.Resultat<List<Notification>>() {
             @Override public void succes(List<Notification> liste) {
                 notifications.clear();

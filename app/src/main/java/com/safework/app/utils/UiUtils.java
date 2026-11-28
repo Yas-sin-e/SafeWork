@@ -157,6 +157,7 @@ public final class UiUtils {
     public static boolean verifierSession(Activity activity) {
         if (FirebaseConfig.utilisateur != null && FirebaseConfig.uid() != null) return true;
         activity.startActivity(new Intent(activity, com.safework.app.activities.ConnexionActivity.class)
+                .putExtra(Constantes.EXTRA_INCIDENT_ID, activity.getIntent().getStringExtra(Constantes.EXTRA_INCIDENT_ID))
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK));
         activity.finish();
         return false;

@@ -2,20 +2,15 @@
 <!-- Tous les textes de l'interface (100 % français). Aucun texte en dur dans le code ni les layouts. -->
 <resources>
     <string name="app_name">SafeWork</string>
-    <string name="app_subtitle">Signalement et suivi des incidents de sécurité au travail</string>
     <string name="cd_logo">Logo SafeWork</string>
 
     <!-- Communs -->
     <string name="action_annuler">Annuler</string>
     <string name="action_confirmer">Confirmer</string>
-    <string name="action_enregistrer">Enregistrer</string>
     <string name="action_suivant">Suivant</string>
     <string name="action_commencer">Commencer</string>
     <string name="action_retour">Retour</string>
-    <string name="action_reessayer">Réessayer</string>
     <string name="action_fermer">Fermer</string>
-    <string name="chargement">Chargement…</string>
-    <string name="hors_ligne">Hors-ligne — les modifications seront synchronisées</string>
     <string name="zone_par_defaut">Zone principale</string>
     <string name="sans_zone">Sans zone</string>
 
@@ -116,7 +111,6 @@
     <string name="liste_vide">Aucun incident — tout est sous contrôle</string>
     <string name="liste_plus">Afficher plus</string>
     <string name="liste_mes_seulement">Seulement mes signalements</string>
-    <string name="liste_carte_zone">Zone : %1$s</string>
     <string name="cd_photo_incident">Photo de l\'incident</string>
 
     <!-- 6. Détail -->
@@ -124,8 +118,6 @@
     <string name="detail_signale_par">Signalé par</string>
     <string name="detail_date">Date</string>
     <string name="detail_zone">Zone</string>
-    <string name="detail_type">Type</string>
-    <string name="detail_gravite">Gravité</string>
     <string name="detail_adresse">Adresse</string>
     <string name="detail_description">Description</string>
     <string name="detail_historique">Historique</string>
@@ -206,7 +198,6 @@
     <string name="profil_supprimer">Supprimer mon compte</string>
     <string name="profil_supprimer_titre">Supprimer votre compte ?</string>
     <string name="profil_supprimer_message">Votre profil, vos notifications et vos appareils seront supprimés définitivement. Les incidents signalés restent dans l\'entreprise pour la traçabilité.</string>
-    <string name="profil_supprime">Compte supprimé.</string>
     <string name="texte_confidentialite">SafeWork enregistre votre nom, votre e-mail, votre rôle et les signalements que vous faites (photo, position, description) dans Google Firebase (Union européenne). Ces données ne sont visibles que par les membres de votre entreprise.\n\nLes photos analysées par l\'IA sont envoyées aux services Google (Firebase AI Logic / Gemini Developer API) pour produire une suggestion. ML Kit fonctionne sur votre téléphone, sans envoi.\n\nLa position n\'est utilisée que pendant un signalement. Les métadonnées des photos (EXIF) sont supprimées.\n\nVous pouvez supprimer votre compte à tout moment depuis le Profil.</string>
     <string name="texte_cgu">SafeWork est un outil d\'aide au signalement des dangers. Il ne remplace pas les procédures d\'urgence de votre entreprise : en cas de danger grave et immédiat, alertez les secours.\n\nLes suggestions de l\'IA sont des propositions : l\'utilisateur les vérifie et reste responsable des informations envoyées.\n\nService gratuit fourni dans le cadre d\'un mini-projet pédagogique.</string>
 

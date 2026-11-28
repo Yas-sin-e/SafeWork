@@ -109,6 +109,18 @@
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
+            <!-- Photo de preuve (visible par tous dès qu'elle existe) -->
+            <ImageView
+                android:id="@+id/photoPreuve"
+                android:layout_width="match_parent"
+                android:layout_height="160dp"
+                android:layout_marginTop="@dimen/sw_space_m"
+                android:background="@drawable/bg_photo"
+                android:clipToOutline="true"
+                android:contentDescription="@string/cd_photo_preuve"
+                android:scaleType="centerCrop"
+                android:visibility="gone" />
+
             <!-- Suggestions IA (Responsable / Admin) -->
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/carteIA"
@@ -162,6 +174,7 @@
                             style="@style/Widget.SafeWork.Button.Text"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
+                            android:visibility="gone"
                             android:text="@string/detail_ia_utiliser"
                             android:textColor="@color/sw_on_primary" />
 
@@ -239,17 +252,6 @@
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
                     android:visibility="gone">
-
-                    <ImageView
-                        android:id="@+id/photoPreuve"
-                        android:layout_width="match_parent"
-                        android:layout_height="160dp"
-                        android:layout_marginTop="@dimen/sw_space_l"
-                        android:background="@drawable/bg_photo"
-                        android:clipToOutline="true"
-                        android:contentDescription="@string/cd_photo_preuve"
-                        android:scaleType="centerCrop"
-                        android:visibility="gone" />
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/btnPreuve"

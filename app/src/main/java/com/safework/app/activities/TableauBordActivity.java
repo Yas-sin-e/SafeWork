@@ -18,6 +18,7 @@ import com.github.mikephil.charting.data.PieData;
 import com.github.mikephil.charting.data.PieDataSet;
 import com.github.mikephil.charting.data.PieEntry;
 import com.github.mikephil.charting.formatter.IndexAxisValueFormatter;
+import com.github.mikephil.charting.formatter.ValueFormatter;
 import com.google.firebase.firestore.ListenerRegistration;
 import com.safework.app.R;
 import com.safework.app.config.FirebaseConfig;
@@ -50,6 +51,11 @@ public class TableauBordActivity extends AppCompatActivity {
     private static List<Incident> cacheIncidents;
     private static int cachePeriode = -1;
     private static long cacheHeure;
+
+    /** Affiche « 3 » au lieu de « 3.00 » sur les graphiques. */
+    private static final ValueFormatter ENTIER = new ValueFormatter() {
+        @Override public String getFormattedValue(float valeur) { return String.valueOf(Math.round(valeur)); }
+    };
 
     private ActivityTableauBordBinding vue;
     private ListenerRegistration ecouteZones;
@@ -180,6 +186,7 @@ public class TableauBordActivity extends AppCompatActivity {
         PieDataSet donnees = new PieDataSet(parts, "");
         donnees.setColors(couleurs);
         donnees.setValueTextSize(14f);
+        donnees.setValueFormatter(ENTIER);
         donnees.setValueTextColor(ContextCompat.getColor(this, R.color.sw_navy_900));
         int texte = ContextCompat.getColor(this, R.color.sw_text_primary);
         vue.graphiqueGravites.setData(new PieData(donnees));
@@ -220,6 +227,7 @@ public class TableauBordActivity extends AppCompatActivity {
         int texte = ContextCompat.getColor(this, R.color.sw_text_primary);
         donnees.setValueTextColor(texte);
         donnees.setValueTextSize(12f);
+        donnees.setValueFormatter(ENTIER);
         donnees.setBarWidth(0.6f);
         graphique.setData(donnees);
         graphique.getDescription().setEnabled(false);

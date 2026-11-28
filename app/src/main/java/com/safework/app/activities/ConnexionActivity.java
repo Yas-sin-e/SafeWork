@@ -73,11 +73,20 @@ public class ConnexionActivity extends AppCompatActivity {
     private void ouvrirApplication() {
         FirebaseConfig.chargerProfil(new FirebaseConfig.Resultat<Utilisateur>() {
             @Override public void succes(Utilisateur u) {
-                Intent intent = u == null
-                        ? new Intent(ConnexionActivity.this, InscriptionActivity.class)
-                                .putExtra(Constantes.EXTRA_ETAPE, Constantes.ETAPE_ENTREPRISE)
-                        : new Intent(ConnexionActivity.this, AccueilActivity.class);
-                startActivity(intent);
+                if (u == null) {
+                    startActivity(new Intent(ConnexionActivity.this, InscriptionActivity.class)
+                            .putExtra(Constantes.EXTRA_ETAPE, Constantes.ETAPE_ENTREPRISE));
+                } else {
+                    Intent accueil = new Intent(ConnexionActivity.this, AccueilActivity.class);
+                    String incidentId = getIntent().getStringExtra(Constantes.EXTRA_INCIDENT_ID);
+                    if (incidentId == null) {
+                        startActivity(accueil);
+                    } else {
+                        // Ouvert depuis une notification : accueil puis détail de l'incident
+                        startActivities(new Intent[]{accueil, new Intent(ConnexionActivity.this, DetailIncidentActivity.class)
+                                .putExtra(Constantes.EXTRA_INCIDENT_ID, incidentId)});
+                    }
+                }
                 finish();
             }
             @Override public void echec(String message) {

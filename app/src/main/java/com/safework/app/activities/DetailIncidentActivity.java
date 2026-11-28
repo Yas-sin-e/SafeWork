@@ -147,7 +147,9 @@ public class DetailIncidentActivity extends AppCompatActivity {
         vue.sectionAction.setVisibility(moi.estGestionnaire() && !clos ? View.VISIBLE : View.GONE);
         vue.sectionCloture.setVisibility(Constantes.STATUT_EN_TRAITEMENT.equals(incident.statut) ? View.VISIBLE : View.GONE);
         vue.lectureSeule.setVisibility(moi.estGestionnaire() ? View.GONE : View.VISIBLE);
-        vue.carteIA.setVisibility(moi.estGestionnaire() ? View.VISIBLE : View.GONE);
+        boolean suggestionEnregistree = incident.suggestionIA != null && !incident.suggestionIA.isEmpty();
+        vue.carteIA.setVisibility(moi.estGestionnaire() && (!clos || suggestionEnregistree) ? View.VISIBLE : View.GONE);
+        vue.btnRegenererIA.setVisibility(clos ? View.GONE : View.VISIBLE);
 
         // La photo n'est chargée qu'une fois (elle ne change jamais)
         if (incident.photoId != null && !photoDemandee) {
@@ -242,6 +244,7 @@ public class DetailIncidentActivity extends AppCompatActivity {
         if (!moi.estGestionnaire() || incident == null) return;
         if (incident.suggestionIA != null && !incident.suggestionIA.isEmpty()) {
             vue.texteIA.setText(incident.suggestionIA);
+            vue.btnUtiliserIA.setVisibility(View.VISIBLE);
         } else if (!suggestionDemandee && !incident.estClos()) {
             suggestionDemandee = true;
             demanderSuggestion();
@@ -250,9 +253,11 @@ public class DetailIncidentActivity extends AppCompatActivity {
 
     private void demanderSuggestion() {
         vue.texteIA.setText(R.string.signalement_analyse_en_cours);
+        vue.btnUtiliserIA.setVisibility(View.GONE);
         new AIService(this).suggererAction(incident, photo, new FirebaseConfig.Resultat<String>() {
             @Override public void succes(String texte) {
                 vue.texteIA.setText(texte);
+                vue.btnUtiliserIA.setVisibility(View.VISIBLE);
                 FirebaseConfig.enregistrerSuggestionIA(incidentId, texte);   // pour ne pas rappeler Gemini
             }
             @Override public void echec(String message) { vue.texteIA.setText(message); }
