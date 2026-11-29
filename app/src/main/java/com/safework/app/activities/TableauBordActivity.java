@@ -83,7 +83,6 @@ public class TableauBordActivity extends AppCompatActivity {
         });
         vue.btnVoirZone.setOnClickListener(v -> voirZone());
         vue.btnResume.setOnClickListener(v -> genererResume());
-        afficherResumeEnCache();
     }
 
     @Override
@@ -162,6 +161,7 @@ public class TableauBordActivity extends AppCompatActivity {
         chiffresPourIA = total + " incidents, " + ouverts + " ouverts, " + critiques + " critiques non clos, "
                 + pourcentage + " % résolus, temps moyen de résolution " + DateUtils.duree(moyenne)
                 + ", incidents par zone " + parZone;
+        afficherResumeEnCache(incidents, periode);
     }
 
     private void dessinerZones(Map<String, Integer> parZone) {
@@ -255,13 +255,38 @@ public class TableauBordActivity extends AppCompatActivity {
         startActivity(new Intent(this, ListeIncidentsActivity.class).putExtra(Constantes.EXTRA_ZONE_ID, zone.id));
     }
 
-    /** Affiche le résumé IA s'il a moins de 24 h (enregistré dans le document de l'entreprise). */
-    private void afficherResumeEnCache() {
-        if (FirebaseConfig.entreprise == null || FirebaseConfig.entreprise.resumeIA == null
-                || FirebaseConfig.entreprise.dateResumeIA == null) return;
-        if (System.currentTimeMillis() - FirebaseConfig.entreprise.dateResumeIA.getTime() < JOUR) {
-            afficherResume(FirebaseConfig.entreprise.resumeIA);
+    /**
+     * Affiche le résumé IA enregistré seulement s'il est encore vrai : moins de 24 h, période
+     * « Toutes les dates », et AUCUN incident créé ou modifié depuis. Sinon on le cache : un résumé
+     * qui parle d'« un seul incident » alors qu'il y en a quatre induirait le responsable en erreur.
+     */
+    private void afficherResumeEnCache(List<Incident> incidents, int periode) {
+        Date date = FirebaseConfig.entreprise == null ? null : FirebaseConfig.entreprise.dateResumeIA;
+        String resume = FirebaseConfig.entreprise == null ? null : FirebaseConfig.entreprise.resumeIA;
+        if (resumeEncoreValable(resume, date, derniereModification(incidents), periode, System.currentTimeMillis())) {
+            afficherResume(resume);
+        } else {
+            vue.texteResume.setVisibility(View.GONE);
+            vue.mentionResume.setVisibility(View.GONE);
         }
+    }
+
+    /** Date du dernier incident créé ou modifié (null s'il n'y en a aucun). */
+    public static Date derniereModification(List<Incident> incidents) {
+        Date max = null;
+        for (Incident i : incidents) {
+            for (Date d : new Date[]{i.dateCreation, i.dateMiseAJour}) {
+                if (d != null && (max == null || d.after(max))) max = d;
+            }
+        }
+        return max;
+    }
+
+    /** Règle testée unitairement : le résumé en cache décrit-il encore les chiffres affichés ? */
+    public static boolean resumeEncoreValable(String resume, Date dateResume, Date derniereModif, int periode, long maintenant) {
+        if (resume == null || dateResume == null || periode != 0) return false;
+        if (maintenant - dateResume.getTime() >= JOUR) return false;
+        return derniereModif == null || !derniereModif.after(dateResume);
     }
 
     private void genererResume() {

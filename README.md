@@ -7,6 +7,8 @@ Binôme : Yassine Aounallah et Yassine Laribi. Mini-projet de développement mob
 
 | Document | Contenu |
 |---|---|
+| [`docs/05_GUIDE_COMPLET.md`](docs/05_GUIDE_COMPLET.md) | **Guide complet, à lire en premier** : toute l'application de la création aux tests, la base de données et comment la voir, les décisions de l'IA vérifiées |
+| [`docs/04_EVAL_IA.md`](docs/04_EVAL_IA.md) | Évaluation de l'IA sur 16 vraies photos et architecture de l'IA (quota, apprentissage par corrections) |
 | [`docs/SOUTENANCE_V2.md`](docs/SOUTENANCE_V2.md) | **Dossier de soutenance** : fichiers et relations, schémas, scénario de démo, questions du professeur |
 | [`docs/03_TESTS_V2.md`](docs/03_TESTS_V2.md) | Résultats des tests (parcours A à E, règles, IA, hors-ligne) + [captures](docs/captures/) |
 | [`docs/02_PLAN_V2.md`](docs/02_PLAN_V2.md) · [`docs/01_ANALYSE_V1.md`](docs/01_ANALYSE_V1.md) | Plan de la v2 et analyse de la v1 |

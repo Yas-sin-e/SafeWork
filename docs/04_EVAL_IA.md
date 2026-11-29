@@ -135,17 +135,28 @@ Toutes les 43 réponses étaient du JSON valide.
   - la mention « Suggestion de l'IA — vérifiez avant d'envoyer » est affichée ;
   - sous 0,5 de confiance, la gravité n'est pas pré-remplie ;
   - le champ `valideParUtilisateur` trace la validation.
-- Ce qui est testé par des tests unitaires seulement (19 tests, tous verts), sans essai réel :
+- Ce qui est testé par des tests unitaires seulement (23 tests, tous verts), sans essai réel :
   - le **modèle de secours**, qui ne se déclenche que si le 1ᵉʳ modèle est saturé ;
-  - la **boucle de corrections**, qui demande de vrais incidents corrigés, non créés pour ne pas
-    salir la base.
 - Gemini 3.5 Flash-Lite a été retenu pour ces raisons :
   - gratuit ;
   - rapide (environ 6 s) ;
   - moins saturé que gemini-3.8-flash ;
   - 15 bonnes réponses sur 16.
 
-## 6. Refaire le test
+## 6. Les autres décisions de l'IA, vérifiées en vrai
+
+Le 29/11/2026, sur 3 vrais incidents créés dans « Chantier Test » (détail dans
+[05_GUIDE_COMPLET.md](05_GUIDE_COMPLET.md#6-lintelligence-artificielle--ses-3-décisions-vérifiées)) :
+- **Actions correctives** : 3 propositions sur 3 sont justes et adaptées à la photo. À la
+  réouverture d'un incident, la suggestion enregistrée est réutilisée : 0 nouvel appel à Gemini.
+- **Résumé du tableau de bord** : tous les chiffres correspondent à la base, sans invention.
+  - Bug trouvé : un résumé gardé en cache restait affiché après l'arrivée de nouveaux incidents.
+  - Correction : il n'est plus montré si un incident a été créé ou modifié depuis (4 tests unitaires).
+- **Apprentissage par correction**, désormais vérifié en vrai et non plus seulement en test unitaire :
+  - photo des étincelles corrigée de AUTRE/FAIBLE en INCENDIE/MOYENNE par l'ouvrier ;
+  - nouvelle analyse de la même photo : l'IA répond INCENDIE/MOYENNE.
+
+## 7. Refaire le test
 
 1. Mettre des photos dans la galerie du téléphone ou de l'émulateur.
 2. Ouvrir Signaler → Galerie, choisir une photo et lire les champs pré-remplis.

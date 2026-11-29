@@ -155,7 +155,6 @@ public class AIService {
         Content requete = new Content.Builder().addText(consigne.toString()).addImage(reduite).build();
         appeler(requete, true, new Resultat<String>() {
             @Override public void succes(String texte) {
-                Log.d(TAG, "Réponse Gemini : " + texte);   // utile pour évaluer le modèle (aucune donnée perso)
                 Suggestion s = lireSuggestion(texte);
                 if (s == null) {
                     Log.w(TAG, "Réponse Gemini illisible : " + texte.substring(0, Math.min(200, texte.length())));
@@ -214,6 +213,7 @@ public class AIService {
 
     /** Gemini résume les statistiques en 2 phrases. On n'envoie QUE des chiffres (aucun nom, aucune photo). */
     public void resumerStatistiques(String chiffres, Resultat<String> r) {
+        Log.d(TAG, "Chiffres envoyés pour le résumé : " + chiffres);
         appeler(new Content.Builder().addText(context.getString(R.string.ia_consigne_resume, chiffres)).build(), false, r);
     }
 
@@ -252,6 +252,7 @@ public class AIService {
                     String texte = reponse.get().getText();
                     if (!termine.compareAndSet(false, true)) return;
                     Log.d(TAG, "Gemini (" + nom + ") a répondu en " + (System.currentTimeMillis() - debut) + " ms");
+                    Log.d(TAG, "Réponse Gemini : " + texte);   // pour vérifier les réponses (aucune donnée perso)
                     if (texte == null || texte.trim().isEmpty()) r.echec(context.getString(R.string.ia_indisponible));
                     else r.succes(texte.trim());
                 } catch (Exception e) {
