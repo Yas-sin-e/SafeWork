@@ -121,6 +121,7 @@ public class AIService {
                 .build();
         appeler(requete, true, new Resultat<String>() {
             @Override public void succes(String texte) {
+                Log.d(TAG, "Réponse Gemini : " + texte);   // utile pour évaluer le modèle (aucune donnée perso)
                 Suggestion s = lireSuggestion(texte);
                 if (s == null) {
                     Log.w(TAG, "Réponse Gemini illisible : " + texte.substring(0, Math.min(200, texte.length())));

@@ -53,6 +53,7 @@ public class NouveauSignalementActivity extends AppCompatActivity {
     private List<String> etiquettesIA = new ArrayList<>();
     private String reponseIA;
     private boolean geminiDejaAppele;
+    private String derniereDescriptionIA = "";   // dernier texte proposé par Gemini
     private Double latitude, longitude;
     private String adresse;
     private final List<Zone> zones = new ArrayList<>();
@@ -179,9 +180,15 @@ public class NouveauSignalementActivity extends AppCompatActivity {
                     vue.graviteSuggeree.setText(getString(R.string.signalement_ia_gravite_suggeree,
                             gravites[Constantes.position(Constantes.GRAVITES, s.gravite)]));
                     vue.graviteSuggeree.setVisibility(View.VISIBLE);
+                } else {
+                    vue.graviteSuggeree.setVisibility(View.GONE);   // pas de reste de la photo précédente
                 }
-                if (!s.description.isEmpty() && UiUtils.texte(vue.saisieDescription.getText()).isEmpty()) {
+                // On remplit la description si le champ est vide OU s'il contient encore la proposition
+                // précédente de l'IA (nouvelle photo). Un texte tapé par l'utilisateur n'est jamais écrasé.
+                String actuelle = UiUtils.texte(vue.saisieDescription.getText());
+                if (!s.description.isEmpty() && (actuelle.isEmpty() || actuelle.equals(derniereDescriptionIA))) {
                     vue.saisieDescription.setText(s.description);
+                    derniereDescriptionIA = s.description;
                 }
                 vue.mentionIA.setVisibility(View.VISIBLE);
                 etatIA(false, getString(R.string.signalement_ia_badge));
