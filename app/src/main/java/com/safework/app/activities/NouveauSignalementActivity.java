@@ -54,6 +54,7 @@ public class NouveauSignalementActivity extends AppCompatActivity {
     private String reponseIA;
     private boolean geminiDejaAppele;
     private String derniereDescriptionIA = "";   // dernier texte proposé par Gemini
+    private List<String> correctionsEquipe = new ArrayList<>();   // désaccords IA / humain récents
     private Double latitude, longitude;
     private String adresse;
     private final List<Zone> zones = new ArrayList<>();
@@ -102,12 +103,18 @@ public class NouveauSignalementActivity extends AppCompatActivity {
         });
         vue.btnGalerie.setOnClickListener(v -> galerie.launch(new PickVisualMediaRequest.Builder()
                 .setMediaType(ActivityResultContracts.PickVisualMedia.ImageOnly.INSTANCE).build()));
-        vue.btnAnalyser.setOnClickListener(v -> analyserAvecGemini());
+        vue.btnAnalyser.setOnClickListener(v -> analyserAvecGemini(true));
         vue.champDescription.setEndIconOnClickListener(v -> lancerDictee());
         vue.btnCarte.setOnClickListener(v -> ouvrirCarte());
         vue.btnEnvoyer.setOnClickListener(v -> envoyer());
 
         demanderPosition();
+
+        // Corrections récentes de l'équipe, pour que Gemini apprenne de ses erreurs (sans bloquer l'écran)
+        FirebaseConfig.chargerIncidentsRecents(20, new FirebaseConfig.Resultat<List<Incident>>() {
+            @Override public void succes(List<Incident> liste) { correctionsEquipe = AIService.correctionsDepuis(liste); }
+            @Override public void echec(String message) { /* pas grave : Gemini analysera sans ces exemples */ }
+        });
     }
 
     @Override
@@ -154,20 +161,23 @@ public class NouveauSignalementActivity extends AppCompatActivity {
                 etiquettesIA = etiquettes;
                 String type = AIService.typeDepuisEtiquettes(etiquettes);
                 if (!"AUTRE".equals(type)) vue.spinnerType.setSelection(Constantes.position(Constantes.TYPES, type));
-                if (!geminiDejaAppele) analyserAvecGemini();
+                if (!geminiDejaAppele) analyserAvecGemini(false);
             }
             @Override public void echec(String message) {
-                if (!geminiDejaAppele) analyserAvecGemini();
+                if (!geminiDejaAppele) analyserAvecGemini(false);
             }
         });
     }
 
-    /** Gemini comprend la scène : il pré-remplit les champs, que l'utilisateur peut modifier. */
-    private void analyserAvecGemini() {
+    /**
+     * Gemini comprend la scène : il pré-remplit les champs, que l'utilisateur peut modifier.
+     * @param forcer true = « Analyser à nouveau » (nouvel appel même si la photo est dans le cache)
+     */
+    private void analyserAvecGemini(boolean forcer) {
         if (photo == null) return;
         geminiDejaAppele = true;
         etatIA(true, getString(R.string.signalement_analyse_en_cours));
-        ia.analyserPhoto(photo, etiquettesIA, new FirebaseConfig.Resultat<AIService.Suggestion>() {
+        ia.analyserPhoto(photo, etiquettesIA, correctionsEquipe, forcer, new FirebaseConfig.Resultat<AIService.Suggestion>() {
             @Override public void succes(AIService.Suggestion s) {
                 reponseIA = s.json;
                 if (s.type != null) vue.spinnerType.setSelection(Constantes.position(Constantes.TYPES, s.type));

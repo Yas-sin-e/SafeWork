@@ -410,6 +410,16 @@ public final class FirebaseConfig {
                 .addOnFailureListener(e -> r.echec(messageErreur(e)));
     }
 
+    /**
+     * Lit les derniers incidents de l'entreprise une seule fois (pas d'écoute) : sert à l'IA
+     * pour retrouver les corrections faites par l'équipe. 20 lectures au plus par formulaire ouvert.
+     */
+    public static void chargerIncidentsRecents(int limite, Resultat<List<Incident>> r) {
+        incidents(eid()).orderBy("dateCreation", Query.Direction.DESCENDING).limit(limite).get()
+                .addOnSuccessListener(s -> r.succes(s.toObjects(Incident.class)))
+                .addOnFailureListener(e -> r.echec(messageErreur(e)));
+    }
+
     /** Écoute un incident (écran Détail). */
     public static ListenerRegistration ecouterIncident(String id, Resultat<Incident> r) {
         return incidents(eid()).document(id).addSnapshotListener((d, e) -> {

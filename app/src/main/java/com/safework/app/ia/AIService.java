@@ -32,9 +32,12 @@ import org.json.JSONObject;
 
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Date;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 import java.util.concurrent.atomic.AtomicBoolean;
 
 /**
@@ -47,11 +50,22 @@ import java.util.concurrent.atomic.AtomicBoolean;
  */
 public class AIService {
     private static final String TAG = "AIService";
-    /** Modèle Gemini de la famille « Flash », disponible dans le niveau gratuit. */
-    // Modèle « Flash-Lite » du niveau gratuit de la Gemini Developer API : rapide (réflexion minimale)
-    // et moins saturé que gemini-3.8-flash. gemini-2.5-flash est retiré pour les nouveaux projets.
-    // Liste à jour : https://firebase.google.com/docs/ai-logic/models
-    public static final String MODELE = "gemini-3.5-flash-lite";
+    /**
+     * Modèles Gemini du niveau gratuit, essayés dans l'ordre. Chaque modèle a SON PROPRE quota
+     * gratuit : si le 1er est saturé ou a épuisé son quota (erreur 429 / 503), on essaie le 2e.
+     * Si les deux échouent, il reste la proposition de ML Kit (sur le téléphone) et la saisie manuelle.
+     * Liste à jour : https://firebase.google.com/docs/ai-logic/models
+     */
+    public static final String[] MODELES = {
+            "gemini-3.5-flash-lite",   // rapide (≈ 6 s mesurées), réflexion minimale
+            "gemini-3.8-flash"         // secours : plus lent, quota séparé
+    };
+    /** Nombre maximum de corrections de l'équipe ajoutées à la consigne (garde la requête légère). */
+    public static final int MAX_CORRECTIONS = 5;
+    /** Cache des analyses déjà faites (même photo choisie deux fois = pas de nouvel appel). */
+    private static final Map<String, Suggestion> CACHE = new LinkedHashMap<String, Suggestion>() {
+        @Override protected boolean removeEldestEntry(Map.Entry<String, Suggestion> e) { return size() > 20; }
+    };
     /** Délai maximum d'une réponse. */
     // 30 s : les modèles Gemini 3 « réfléchissent » avant de répondre (5 à 11 s mesurés en test)
     private static final long DELAI_MS = 30_000;
@@ -112,13 +126,33 @@ public class AIService {
     // 2. Gemini via Firebase AI Logic (niveau gratuit)
     // =====================================================================================
 
-    /** Gemini analyse la photo et répond en JSON : type, gravité, description, confiance. */
-    public void analyserPhoto(Bitmap photo, List<String> etiquettes, Resultat<Suggestion> r) {
-        String consigne = context.getString(R.string.ia_consigne_analyse, String.join(", ", etiquettes));
-        Content requete = new Content.Builder()
-                .addText(consigne)
-                .addImage(ImageUtils.redimensionner(photo, ImageUtils.TAILLE_PHOTO))   // jamais l'original
-                .build();
+    /**
+     * Gemini analyse la photo et répond en JSON : type, gravité, description, confiance.
+     * Pour être plus précis SANS entraînement payant, la consigne contient :
+     *  - des exemples de référence fixes (cas difficiles : EPI manquant, EPI bien portés…) ;
+     *  - les dernières corrections faites par l'équipe (voir {@link #correctionsDepuis}).
+     * @param corrections lignes produites par correctionsDepuis (peut être vide)
+     * @param forcer      true = bouton « Analyser à nouveau » : on ignore le cache
+     */
+    public void analyserPhoto(Bitmap photo, List<String> etiquettes, List<String> corrections,
+                              boolean forcer, Resultat<Suggestion> r) {
+        Bitmap reduite = ImageUtils.redimensionner(photo, ImageUtils.TAILLE_PHOTO);   // jamais l'original
+        String cle = empreinte(reduite);
+        Suggestion dejaFaite;
+        synchronized (CACHE) { dejaFaite = CACHE.get(cle); }
+        if (!forcer && dejaFaite != null) {          // même photo : aucun appel, aucun quota consommé
+            Log.d(TAG, "Analyse trouvée dans le cache");
+            r.succes(dejaFaite);
+            return;
+        }
+        StringBuilder consigne = new StringBuilder(
+                context.getString(R.string.ia_consigne_analyse, String.join(", ", etiquettes)));
+        consigne.append("\n\n").append(context.getString(R.string.ia_exemples_reference));
+        if (corrections != null && !corrections.isEmpty()) {
+            consigne.append("\n\n").append(context.getString(R.string.ia_corrections_equipe,
+                    String.join("\n", corrections)));
+        }
+        Content requete = new Content.Builder().addText(consigne.toString()).addImage(reduite).build();
         appeler(requete, true, new Resultat<String>() {
             @Override public void succes(String texte) {
                 Log.d(TAG, "Réponse Gemini : " + texte);   // utile pour évaluer le modèle (aucune donnée perso)
@@ -126,11 +160,43 @@ public class AIService {
                 if (s == null) {
                     Log.w(TAG, "Réponse Gemini illisible : " + texte.substring(0, Math.min(200, texte.length())));
                     r.echec(context.getString(R.string.ia_indisponible));
+                    return;
                 }
-                else r.succes(s);
+                synchronized (CACHE) { CACHE.put(cle, s); }
+                r.succes(s);
             }
             @Override public void echec(String message) { r.echec(message); }
         });
+    }
+
+    /**
+     * « Apprentissage » gratuit : on compare, pour les derniers incidents, ce que Gemini avait proposé
+     * (champ analyseIA) avec ce que l'humain a finalement envoyé (type, gravité). Chaque désaccord
+     * devient un exemple ajouté à la consigne : Gemini s'aligne ainsi sur les choix de l'équipe.
+     * Aucun nom n'est envoyé : seulement la description, le type et la gravité.
+     */
+    public static List<String> correctionsDepuis(List<Incident> incidents) {
+        List<String> lignes = new ArrayList<>();
+        if (incidents == null) return lignes;
+        for (Incident i : incidents) {
+            if (lignes.size() >= MAX_CORRECTIONS) break;
+            Suggestion ia = lireSuggestion(i.analyseIA);
+            if (ia == null || ia.type == null || ia.gravite == null) continue;
+            if (ia.type.equals(i.type) && ia.gravite.equals(i.gravite)) continue;   // l'IA avait raison
+            String d = i.description == null ? "" : i.description.replace('"', '\'').trim();
+            if (d.length() > 120) d = d.substring(0, 120);
+            lignes.add("- \"" + d + "\" : proposé " + ia.type + "/" + ia.gravite
+                    + ", corrigé par l'équipe en " + i.type + "/" + i.gravite);
+        }
+        return lignes;
+    }
+
+    /** Empreinte simple d'une image (miniature 16×16) pour reconnaître une photo déjà analysée. */
+    private static String empreinte(Bitmap b) {
+        Bitmap mini = Bitmap.createScaledBitmap(b, 16, 16, true);
+        int[] pixels = new int[256];
+        mini.getPixels(pixels, 0, 16, 0, 0, 16, 16);
+        return b.getWidth() + "x" + b.getHeight() + ":" + Arrays.hashCode(pixels);
     }
 
     /** Gemini propose 1 à 3 actions correctives courtes pour un incident. */
@@ -151,7 +217,7 @@ public class AIService {
         appeler(new Content.Builder().addText(context.getString(R.string.ia_consigne_resume, chiffres)).build(), false, r);
     }
 
-    /** Appel commun : limite quotidienne, délai de 30 s, réponse sur le fil principal. */
+    /** Appel commun : limite quotidienne, délai total de 30 s, modèle de secours, réponse sur le fil principal. */
     private void appeler(Content requete, boolean json, Resultat<String> r) {
         if (!compterAppel()) { r.echec(context.getString(R.string.ia_limite_jour)); return; }
         AtomicBoolean termine = new AtomicBoolean(false);
@@ -163,32 +229,62 @@ public class AIService {
                 r.echec(context.getString(R.string.ia_indisponible));
             }
         }, DELAI_MS);
+        essayerModele(0, requete, json, termine, debut, r);
+    }
+
+    /** Essaie MODELES[index] ; en cas de saturation ou de quota épuisé, passe au modèle suivant. */
+    private void essayerModele(int index, Content requete, boolean json, AtomicBoolean termine,
+                               long debut, Resultat<String> r) {
+        String nom = MODELES[index];
         try {
             GenerationConfig.Builder config = new GenerationConfig.Builder();
             if (json) config.setResponseMimeType("application/json");
             GenerativeModel modele = FirebaseAI.getInstance(GenerativeBackend.googleAI())
-                    .generativeModel(MODELE, config.build());
+                    .generativeModel(nom, config.build());
             ListenableFuture<GenerateContentResponse> reponse =
                     GenerativeModelFutures.from(modele).generateContent(requete);
             reponse.addListener(() -> {
-                if (!termine.compareAndSet(false, true)) {          // délai déjà dépassé
+                if (termine.get()) {          // délai déjà dépassé
                     Log.w(TAG, "Gemini a répondu trop tard : " + (System.currentTimeMillis() - debut) + " ms");
                     return;
                 }
                 try {
                     String texte = reponse.get().getText();
-                    Log.d(TAG, "Gemini a répondu en " + (System.currentTimeMillis() - debut) + " ms");
+                    if (!termine.compareAndSet(false, true)) return;
+                    Log.d(TAG, "Gemini (" + nom + ") a répondu en " + (System.currentTimeMillis() - debut) + " ms");
                     if (texte == null || texte.trim().isEmpty()) r.echec(context.getString(R.string.ia_indisponible));
                     else r.succes(texte.trim());
                 } catch (Exception e) {
+                    String message = messageComplet(e);
+                    if (estErreurTemporaire(message) && index + 1 < MODELES.length) {
+                        Log.w(TAG, nom + " indisponible (" + message + "), essai avec " + MODELES[index + 1]);
+                        essayerModele(index + 1, requete, json, termine, debut, r);
+                        return;
+                    }
                     Log.w(TAG, "Gemini indisponible", e);
-                    r.echec(context.getString(estQuota(e) ? R.string.erreur_quota : R.string.ia_indisponible));
+                    if (termine.compareAndSet(false, true)) {
+                        r.echec(context.getString(estQuota(message) ? R.string.erreur_quota : R.string.ia_indisponible));
+                    }
                 }
             }, ContextCompat.getMainExecutor(context));
         } catch (Exception e) {
             Log.w(TAG, "Firebase AI Logic non configuré", e);
             if (termine.compareAndSet(false, true)) r.echec(context.getString(R.string.ia_indisponible));
         }
+    }
+
+    /** Message de l'erreur et de ses causes (le code HTTP est souvent dans la cause). */
+    private static String messageComplet(Throwable e) {
+        StringBuilder m = new StringBuilder();
+        for (Throwable t = e; t != null && m.length() < 1000; t = t.getCause()) m.append(t.getMessage()).append(' ');
+        return m.toString();
+    }
+
+    /** Erreur passagère liée au modèle (quota, saturation, modèle retiré) : un autre modèle peut répondre. */
+    public static boolean estErreurTemporaire(String message) {
+        String m = String.valueOf(message).toLowerCase(Locale.ROOT);
+        return estQuota(m) || m.contains("503") || m.contains("unavailable") || m.contains("overloaded")
+                || m.contains("high demand") || m.contains("no longer available") || m.contains("not found");
     }
 
     /** Lit la réponse JSON de Gemini ; valeurs inconnues → null (on garde alors la proposition ML Kit). */
@@ -212,9 +308,9 @@ public class AIService {
         }
     }
 
-    private static boolean estQuota(Exception e) {
-        String m = String.valueOf(e.getMessage()) + (e.getCause() != null ? e.getCause().getMessage() : "");
-        return m.contains("429") || m.toLowerCase(Locale.ROOT).contains("quota") || m.contains("RESOURCE_EXHAUSTED");
+    private static boolean estQuota(String message) {
+        String m = String.valueOf(message).toLowerCase(Locale.ROOT);
+        return m.contains("429") || m.contains("quota") || m.contains("resource_exhausted");
     }
 
     /** Compteur local d'appels du jour ; false si la limite est atteinte. */
