@@ -1,10 +1,7 @@
 # Règles R8 pour la version release de SafeWork.
 
-# Modèles Firestore : lus/écrits par réflexion (constructeur vide + getters/setters)
--keep class com.safework.app.data.model.** { *; }
--keep class com.safework.app.data.enums.** { *; }
--keepattributes Signature,*Annotation*
-
-# Glide
--keep public class * implements com.bumptech.glide.module.GlideModule
--keep class * extends com.bumptech.glide.module.AppGlideModule { <init>(...); }
+# Modèles Firestore : lus/écrits par réflexion (constructeur vide + champs publics / getters).
+# Sans cette règle, R8 renomme les champs (nom -> a) : Firestore reçoit de mauvais noms
+# de champs et les règles de sécurité refusent l'écriture (PERMISSION_DENIED).
+-keep class com.safework.app.models.** { *; }
+-keepattributes Signature,*Annotation*,InnerClasses,EnclosingMethod

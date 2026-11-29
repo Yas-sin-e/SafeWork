@@ -48,9 +48,13 @@ import java.util.concurrent.atomic.AtomicBoolean;
 public class AIService {
     private static final String TAG = "AIService";
     /** Modèle Gemini de la famille « Flash », disponible dans le niveau gratuit. */
-    public static final String MODELE = "gemini-2.5-flash";
+    // Modèle « Flash-Lite » du niveau gratuit de la Gemini Developer API : rapide (réflexion minimale)
+    // et moins saturé que gemini-3.8-flash. gemini-2.5-flash est retiré pour les nouveaux projets.
+    // Liste à jour : https://firebase.google.com/docs/ai-logic/models
+    public static final String MODELE = "gemini-3.5-flash-lite";
     /** Délai maximum d'une réponse. */
-    private static final long DELAI_MS = 15_000;
+    // 30 s : les modèles Gemini 3 « réfléchissent » avant de répondre (5 à 11 s mesurés en test)
+    private static final long DELAI_MS = 30_000;
     /** Limite d'analyses par jour et par téléphone, pour rester dans le quota gratuit. */
     public static final int MAX_APPELS_PAR_JOUR = 20;
 
@@ -118,7 +122,10 @@ public class AIService {
         appeler(requete, true, new Resultat<String>() {
             @Override public void succes(String texte) {
                 Suggestion s = lireSuggestion(texte);
-                if (s == null) r.echec(context.getString(R.string.ia_indisponible));
+                if (s == null) {
+                    Log.w(TAG, "Réponse Gemini illisible : " + texte.substring(0, Math.min(200, texte.length())));
+                    r.echec(context.getString(R.string.ia_indisponible));
+                }
                 else r.succes(s);
             }
             @Override public void echec(String message) { r.echec(message); }
@@ -143,13 +150,17 @@ public class AIService {
         appeler(new Content.Builder().addText(context.getString(R.string.ia_consigne_resume, chiffres)).build(), false, r);
     }
 
-    /** Appel commun : limite quotidienne, délai de 15 s, réponse sur le fil principal. */
+    /** Appel commun : limite quotidienne, délai de 30 s, réponse sur le fil principal. */
     private void appeler(Content requete, boolean json, Resultat<String> r) {
         if (!compterAppel()) { r.echec(context.getString(R.string.ia_limite_jour)); return; }
         AtomicBoolean termine = new AtomicBoolean(false);
         Handler principal = new Handler(Looper.getMainLooper());
+        long debut = System.currentTimeMillis();
         principal.postDelayed(() -> {
-            if (termine.compareAndSet(false, true)) r.echec(context.getString(R.string.ia_indisponible));
+            if (termine.compareAndSet(false, true)) {
+                Log.w(TAG, "Gemini : délai de " + DELAI_MS / 1000 + " s dépassé");
+                r.echec(context.getString(R.string.ia_indisponible));
+            }
         }, DELAI_MS);
         try {
             GenerationConfig.Builder config = new GenerationConfig.Builder();
@@ -159,9 +170,13 @@ public class AIService {
             ListenableFuture<GenerateContentResponse> reponse =
                     GenerativeModelFutures.from(modele).generateContent(requete);
             reponse.addListener(() -> {
-                if (!termine.compareAndSet(false, true)) return;   // délai déjà dépassé
+                if (!termine.compareAndSet(false, true)) {          // délai déjà dépassé
+                    Log.w(TAG, "Gemini a répondu trop tard : " + (System.currentTimeMillis() - debut) + " ms");
+                    return;
+                }
                 try {
                     String texte = reponse.get().getText();
+                    Log.d(TAG, "Gemini a répondu en " + (System.currentTimeMillis() - debut) + " ms");
                     if (texte == null || texte.trim().isEmpty()) r.echec(context.getString(R.string.ia_indisponible));
                     else r.succes(texte.trim());
                 } catch (Exception e) {

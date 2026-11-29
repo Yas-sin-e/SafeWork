@@ -133,7 +133,7 @@ public class NouveauSignalementActivity extends AppCompatActivity {
     // Photo et IA
     // =====================================================================================
 
-    /** Photo reçue : on l'affiche, puis ML Kit (immédiat, hors-ligne) puis Gemini (une seule fois). */
+    /** Photo reçue : on l'affiche, puis ML Kit (immédiat, hors-ligne) puis Gemini (une fois par photo). */
     private void photoChoisie(Uri uri) {
         try {
             photo = ImageUtils.charger(this, uri, ImageUtils.TAILLE_PHOTO);
@@ -141,6 +141,9 @@ public class NouveauSignalementActivity extends AppCompatActivity {
             UiUtils.message(this, R.string.erreur_photo);
             return;
         }
+        // Nouvelle photo = nouvelle analyse automatique (sinon le chargement restait affiché
+        // indéfiniment quand on changeait de photo). La limite de 20 analyses par jour s'applique.
+        geminiDejaAppele = false;
         vue.apercu.setImageBitmap(photo);
         vue.apercu.setVisibility(View.VISIBLE);
         etatIA(true, getString(R.string.signalement_analyse_en_cours));

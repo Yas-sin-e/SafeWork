@@ -92,7 +92,7 @@ Code Java : `app/src/main/java/com/safework/app/`.
 
 | Fichier | Rôle | Relations |
 |---|---|---|
-| `AIService` | ML Kit (étiquettes → type de danger, hors-ligne) ; Gemini via Firebase AI Logic : analyse de photo en JSON, actions correctives, résumé des statistiques. Limite de 20 appels / jour, délai de 15 s, aucun clé API dans l'APK. | Utilisé par `NouveauSignalementActivity`, `DetailIncidentActivity`, `TableauBordActivity`. Testé par `AIServiceTest`. |
+| `AIService` | ML Kit (étiquettes → type de danger, hors-ligne) ; Gemini via Firebase AI Logic : analyse de photo en JSON, actions correctives, résumé des statistiques. Limite de 20 appels / jour, délai de 30 s, aucune clé API dans l'APK. | Utilisé par `NouveauSignalementActivity`, `DetailIncidentActivity`, `TableauBordActivity`. Testé par `AIServiceTest`. |
 
 ### 2.7 `utils/` — code partagé
 
