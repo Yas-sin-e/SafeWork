@@ -69,7 +69,9 @@ export default {
       }
       return json({ envoyes });
     } catch (e) {
-      return json({ erreur: "Erreur interne", detail: String(e) }, 500);
+      // Le détail reste dans les journaux du Worker, jamais dans la réponse
+      console.error("notifier", e);
+      return json({ erreur: "Erreur interne" }, 500);
     }
   },
 };
@@ -114,12 +116,19 @@ const URL_CLES = "https://www.googleapis.com/service_accounts/v1/jwk/securetoken
 async function verifierJetonFirebase(jeton: string, projet: string): Promise<string | null> {
   const morceaux = jeton.split(".");
   if (morceaux.length !== 3) return null;
-  const entete = JSON.parse(texteBase64Url(morceaux[0]));
-  const contenu = JSON.parse(texteBase64Url(morceaux[1]));
+  // Jeton mal formé (base64 ou JSON illisible) = jeton invalide, pas une erreur serveur
+  let entete: { alg?: string; kid?: string };
+  let contenu: { aud?: string; iss?: string; exp?: number; sub?: string };
+  try {
+    entete = JSON.parse(texteBase64Url(morceaux[0]));
+    contenu = JSON.parse(texteBase64Url(morceaux[1]));
+  } catch {
+    return null;
+  }
   const maintenant = Math.floor(Date.now() / 1000);
   if (entete.alg !== "RS256" || contenu.aud !== projet
       || contenu.iss !== `https://securetoken.google.com/${projet}`
-      || contenu.exp < maintenant || !contenu.sub) return null;
+      || !contenu.exp || contenu.exp < maintenant || !contenu.sub) return null;
 
   const cles = (await (await fetch(URL_CLES, { cf: { cacheTtl: 3600 } } as RequestInit)).json()) as { keys: JsonWebKey[] };
   const jwk = cles.keys.find((k) => (k as { kid?: string }).kid === entete.kid);

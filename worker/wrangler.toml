@@ -5,12 +5,12 @@ compatibility_date = "2026-11-01"
 
 [vars]
 # Identifiant du projet Firebase (console Firebase > Paramètres du projet)
-FIREBASE_PROJECT_ID = "a-remplacer-par-votre-projet"
+FIREBASE_PROJECT_ID = "safework-2500e"
 
 # Stockage clé-valeur gratuit (jeton OAuth en cache + anti-abus).
 # Créer avec : npx wrangler kv namespace create CACHE   puis coller l'id ici.
 [[kv_namespaces]]
 binding = "CACHE"
-id = "a-remplacer-par-l-id-du-namespace"
+id = "97195a93ed7049b1af0d872468bf8665"
 
 # Secret (jamais dans Git) : npx wrangler secret put FIREBASE_SERVICE_ACCOUNT

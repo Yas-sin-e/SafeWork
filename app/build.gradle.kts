@@ -1,3 +1,5 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
 }
@@ -28,6 +30,20 @@ android {
         buildConfigField("String", "WORKER_URL", "\"${reglage("safework.workerUrl", "")}\"")
     }
 
+    // Clé de signature : keystore.properties et le .jks restent hors de Git (voir .gitignore)
+    val fichierCle = rootProject.file("keystore.properties")
+    if (fichierCle.exists()) {
+        val cle = Properties().apply { fichierCle.inputStream().use { load(it) } }
+        signingConfigs {
+            create("release") {
+                storeFile = file(cle.getProperty("storeFile"))
+                storePassword = cle.getProperty("storePassword")
+                keyAlias = cle.getProperty("keyAlias")
+                keyPassword = cle.getProperty("keyPassword")
+            }
+        }
+    }
+
     buildTypes {
         debug {
             // true : l'app parle à la Firebase Local Emulator Suite (10.0.2.2) au lieu du vrai projet
@@ -37,6 +53,7 @@ android {
             buildConfigField("boolean", "USE_EMULATORS", "false")
             isMinifyEnabled = true
             isShrinkResources = true
+            if (fichierCle.exists()) signingConfig = signingConfigs.getByName("release")
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
         }
     }
