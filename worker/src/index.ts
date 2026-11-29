@@ -99,7 +99,7 @@ async function choisirDestinataires(fs: Firestore, d: Demande, incident: Record<
     };
   }
   // CHANGEMENT_STATUT : on prévient l'ouvrier qui a signalé
-  const libelles: Record<string, string> = { OUVERT: "Ouvert", EN_TRAITEMENT: "En traitement", CLOS: "Clos" };
+  const libelles: Record<string, string> = { OUVERT: "Ouvert", EN_TRAITEMENT: "En traitement", CLOS: "Résolu" };
   return {
     destinataires: incident.auteurId ? [String(incident.auteurId)] : [],
     titre: "Votre signalement a avancé",

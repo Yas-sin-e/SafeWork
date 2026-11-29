@@ -11,7 +11,7 @@ résultats détaillés de l'IA, voir [04_EVAL_IA.md](04_EVAL_IA.md).*
 1. [L'idée en une minute](#1-lidée-en-une-minute)
 2. [Les outils choisis (tous gratuits)](#2-les-outils-choisis-tous-gratuits)
 3. [La construction, étape par étape](#3-la-construction-étape-par-étape)
-4. [Le voyage d'un signalement, de la photo à la clôture](#4-le-voyage-dun-signalement-de-la-photo-à-la-clôture)
+4. [Le voyage d'un signalement, de la photo à la résolution](#4-le-voyage-dun-signalement-de-la-photo-à-la-résolution)
 5. [La base de données : ce qu'elle contient et comment la voir](#5-la-base-de-données--ce-quelle-contient-et-comment-la-voir)
 6. [L'intelligence artificielle : ses 3 décisions, vérifiées](#6-lintelligence-artificielle--ses-3-décisions-vérifiées)
 7. [La sécurité](#7-la-sécurité)
@@ -26,7 +26,8 @@ résultats détaillés de l'IA, voir [04_EVAL_IA.md](04_EVAL_IA.md).*
 | | |
 |---|---|
 | **Le problème** | Sur un chantier ou dans une usine, un danger (câble à nu, fuite, issue bloquée…) est signalé à l'oral ou pas du tout. Le responsable sécurité l'apprend trop tard, et rien n'est tracé. |
-| **La solution** | L'ouvrier prend une photo et signale le danger en moins de 30 secondes. Le responsable est prévenu tout de suite, assigne une action corrective avec une date limite et clôture le dossier avec une photo de preuve. |
+| **La solution** | L'ouvrier prend une photo et signale le danger en moins de 30 secondes. Le responsable est prévenu tout de suite, assigne une action corrective avec une date limite et marque le danger comme résolu, avec une photo de preuve. |
+| **Les 3 statuts** | **Ouvert** : danger signalé, personne ne s'en occupe encore. **En traitement** : une action corrective est assignée. **Résolu** : le danger est corrigé, la preuve est ajoutée et le dossier est fermé (on ne peut plus le modifier). Le sujet appelle ce dernier statut « Clos » ; l'application affiche « Résolu », plus clair. Le code enregistré dans la base reste `CLOS`. |
 | **Les 3 rôles** | **Ouvrier** : signale et suit ses signalements. **Responsable** : traite les incidents. **Admin** : gère l'équipe, les zones et les codes d'invitation, et peut aussi traiter les incidents. |
 | **SaaS** | Plusieurs entreprises utilisent la même application, chacune ne voit **que ses propres** données. |
 
@@ -146,7 +147,7 @@ Voir [section 8](#8-les-tests--ce-qui-est-vérifié-et-comment-le-refaire).
 
 ---
 
-## 4. Le voyage d'un signalement, de la photo à la clôture
+## 4. Le voyage d'un signalement, de la photo à la résolution
 
 Exemple réel, testé le 29/11/2026 : la photo d'une gerbe d'étincelles.
 
@@ -161,8 +162,61 @@ Exemple réel, testé le 29/11/2026 : la photo d'une gerbe d'étincelles.
 | 7 | Responsable | Reçoit la notification : la cloche passe à 3 non lues. | `notifications/…` + Worker |
 | 8 | Gemini | Dans le détail, propose 3 actions : écrans pare-étincelles, dégager les matériaux inflammables sur 10 m avec un extincteur proche, permis de feu. | `AIService.suggererAction` |
 | 9 | Responsable | Assigne l'action à un membre avec une échéance : le statut passe à « En traitement » et l'historique est écrit. | `DetailIncidentActivity`, `FirebaseConfig.enregistrerAction` |
-| 10 | Responsable | Ajoute la photo de preuve et clôture : le statut passe à « Clos » et la durée de résolution est calculée. | `FirebaseConfig.ajouterPreuve`, `cloturer` |
+| 10 | Responsable | Ajoute la photo de preuve (appareil photo ou galerie) et marque l'incident comme résolu : le statut passe à « Résolu » et la durée de résolution est calculée. | `FirebaseConfig.ajouterPreuve`, `cloturer` |
 | 11 | Plus tard | La correction de l'étape 5 sert d'exemple : refaite, l'analyse de la même photo donne INCENDIE, MOYENNE. | `AIService.correctionsDepuis` |
+
+### Exemple réel complet : de la photo du danger à la photo de la correction
+
+Testé de bout en bout le 29/11/2026 dans l'application, sur le vrai Firebase, avec de vraies photos.
+
+**Le danger.** Marc (Ouvrier) photographie un soudeur qui travaille **sans masque de soudure ni
+gants**. L'IA propose « EPI manquant, Élevée » et une description, puis Marc envoie le signalement.
+
+**La décision.** Chef Test (Responsable) ouvre l'incident. Gemini propose 3 actions correctives.
+Le Responsable appuie sur « Utiliser cette suggestion », assigne l'action à Marc avec une échéance au
+30/11/2026, puis enregistre. L'incident passe à **« En traitement »**.
+
+| ① Action remplie avec la suggestion de l'IA | ② Statut « En traitement » |
+|---|---|
+| ![](captures/guide/exemple_2_action.jpg) | ![](captures/guide/exemple_3_en_traitement.jpg) |
+
+**La correction et sa preuve.** Une fois le soudeur équipé, le Responsable ajoute la **photo de
+preuve** : le soudeur porte un masque de soudure intégral, des gants et une veste de protection.
+L'action passe à « Terminée ». Il marque ensuite l'incident comme résolu, avec le commentaire « Masque de soudure, gants et
+veste fournis au soudeur ».
+
+| ③ Photo de preuve de la correction | ④ Incident résolu (bandeau vert) | ⑤ Historique complet |
+|---|---|---|
+| ![](captures/guide/exemple_4_preuve.jpg) | ![](captures/guide/exemple_5_clos.jpg) | ![](captures/guide/exemple_6_historique.jpg) |
+
+**Avant / après :**
+
+| Avant : le danger signalé | Après : la preuve de la correction |
+|---|---|
+| ![](captures/eval-ia/P14.jpg) | ![](captures/guide/exemple_4_preuve.jpg) |
+
+**Ce que la base de données a enregistré** (vérifié dans la console Firebase) :
+
+| Où | Ce qu'on y lit |
+|---|---|
+| `incidents/{id}` | `statut` = CLOS, `dateCloture`, `dureeResolutionMinutes` = 295, `responsableId`, `echeanceAction` ; `analyseIA` garde la proposition de départ de l'IA. |
+| `incidents/{id}/actions/principale` | Texte de l'action (suggestion de l'IA), `assigneNom` = Marc Ouvrier, `echeance`, `statut` = TERMINEE, `dateRealisation`, `preuvePhotoId` (lien vers la photo de preuve). |
+| `incidents/{id}/historique` | 3 étapes : Ouvert (Marc), En traitement (Chef Test), Résolu (Chef Test, avec le commentaire). |
+| `photos/{preuvePhotoId}` | La photo de preuve, lisible seulement par les membres de l'entreprise. |
+| `notifications/{Marc}/items` | 3 notifications pour Marc : « Action corrective assignée », « En traitement », « Résolu : le danger a été traité ». |
+
+![L'action corrective dans la console Firestore](captures/guide/exemple_7_base_action.jpg)
+
+> **Photo de preuve : appareil photo OU galerie.** Au départ, la preuve ne pouvait être prise
+> qu'avec l'appareil photo. On peut maintenant aussi la **choisir dans la galerie**. C'est utile sur
+> le terrain : l'ouvrier qui a fait la correction prend la photo, et le responsable l'ajoute ensuite.
+> Pour ce test, c'est la méthode utilisée, car l'appareil photo de l'émulateur ne filme qu'un décor
+> de synthèse.
+>
+> *Les heures affichées par l'émulateur sont en heure UTC (une heure de moins qu'en France). Les
+> dates enregistrées dans la base sont justes.*
+>
+> *Photo de preuve : « Shielded Metal Arc Welding », Wikimedia Commons, CC BY-SA 4.0.*
 
 ---
 
@@ -280,8 +334,8 @@ l'envoi.
 |---|---|
 | Un ouvrier se donne le rôle Admin | Le rôle vient du **code d'invitation**. Ensuite, seul un Admin peut changer un rôle : les règles le vérifient. |
 | Une entreprise lit les données d'une autre | Chaque règle vérifie que `entrepriseId` de la personne = entreprise du document. |
-| Un ouvrier clôture un incident | Seuls Responsable et Admin changent le statut, et uniquement dans l'ordre OUVERT → EN_TRAITEMENT → CLOS. |
-| Clôture sans preuve | Refusée par les règles : il faut une action terminée avec une photo de preuve, et la durée de résolution. |
+| Un ouvrier marque un incident comme résolu | Seuls Responsable et Admin changent le statut, et uniquement dans l'ordre OUVERT → EN_TRAITEMENT → CLOS. |
+| Résolution sans preuve | Refusée par les règles : il faut une action terminée avec une photo de preuve, et la durée de résolution. |
 | Clé secrète volée dans l'APK | Il n'y en a aucune : Gemini passe par Firebase AI Logic, et la clé FCM est dans les secrets du Worker. |
 | Fichiers secrets publiés sur GitHub | `google-services.json`, le `.jks` et `keystore.properties` sont dans `.gitignore`. |
 | Photo qui révèle la position | Les données EXIF sont supprimées ; la position est enregistrée à part, uniquement si l'utilisateur l'autorise. |
@@ -295,7 +349,7 @@ l'envoi.
 | Tests unitaires Java | Correspondance ML Kit → type, lecture du JSON de Gemini, corrections de l'équipe, modèle de secours, validité du résumé en cache, constantes et modèles | **23 / 23** ✅ | `./gradlew testDebugUnitTest` |
 | Tests des règles de sécurité | Qui peut lire et écrire quoi, sur l'émulateur Firestore local | **37 / 37** ✅ | `cd tests-regles` puis `npm test` |
 | Lint (qualité du code Android) | Erreurs Android courantes | 0 erreur | `./gradlew lintDebug` |
-| Parcours A à E sur l'APK signé | Ouvrier, Responsable, clôture, pilotage, SaaS | ✅ (voir `03_TESTS_V2.md`) | à la main |
+| Parcours A à E sur l'APK signé | Ouvrier, Responsable, résolution, pilotage, SaaS | ✅ (voir `03_TESTS_V2.md`) | à la main |
 | IA sur 16 vraies photos | Type, gravité, description | 15 ✅, 1 discutable | voir `04_EVAL_IA.md` |
 | Décisions de l'IA en vrai | Actions correctives (3 incidents), résumé, apprentissage par correction, cache | ✅ ; 1 bug trouvé et corrigé | ci-dessus |
 

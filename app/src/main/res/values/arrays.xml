@@ -26,7 +26,7 @@
     <string-array name="statuts">
         <item>Ouvert</item>
         <item>En traitement</item>
-        <item>Clos</item>
+        <item>Résolu</item>
     </string-array>
 
     <!-- Filtres de la liste : la 1re ligne = « tous » -->
@@ -34,7 +34,7 @@
         <item>Tous les statuts</item>
         <item>Ouvert</item>
         <item>En traitement</item>
-        <item>Clos</item>
+        <item>Résolu</item>
     </string-array>
     <string-array name="filtre_gravites">
         <item>Toutes gravités</item>

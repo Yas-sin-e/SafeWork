@@ -158,7 +158,7 @@ public class TableauBordActivity extends AppCompatActivity {
         dessinerEvolution(incidents, periode == 1 ? 7 : 30);
 
         // Seuls des chiffres sont envoyés à l'IA (aucun nom, aucune photo)
-        chiffresPourIA = total + " incidents, " + ouverts + " ouverts, " + critiques + " critiques non clos, "
+        chiffresPourIA = total + " incidents, " + ouverts + " ouverts, " + critiques + " critiques non résolus, "
                 + pourcentage + " % résolus, temps moyen de résolution " + DateUtils.duree(moyenne)
                 + ", incidents par zone " + parZone;
         afficherResumeEnCache(incidents, periode);

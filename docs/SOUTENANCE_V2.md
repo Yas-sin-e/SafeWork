@@ -228,12 +228,12 @@ flowchart LR
 
 **Étape 6 — Clôture avec preuve (45 s)**
 - Action : « Ajouter la photo de preuve » → « Clôturer l'incident » → confirmer.
-- Ce qui se passe : sans preuve, la clôture est refusée ; avec la preuve, l'incident passe « Clos » avec la durée de résolution ; l'ouvrier est notifié.
+- Ce qui se passe : sans preuve, la résolution est refusée ; avec la preuve, l'incident passe « Résolu » avec la durée de résolution ; l'ouvrier est notifié.
 - Fichiers appelés : `DetailIncidentActivity` → `ImageUtils` → `FirebaseConfig.ajouterPreuve()` → `FirebaseConfig.cloturer()` → `HistoriqueStatut` (model) → Firestore → `UiUtils.afficherStepper()`.
 
 **Étape 7 — Notification de l'ouvrier (20 s)**
 - Action : sur le téléphone de l'ouvrier, ouvrir Notifications.
-- Ce qui se passe : 3 notifications (En traitement, Action assignée, Clos) en temps réel, la non lue est en gras.
+- Ce qui se passe : 3 notifications (En traitement, Action assignée, Résolu) en temps réel, la non lue est en gras.
 - Fichiers appelés : `NotificationsActivity` + `activity_notifications.xml` → `FirebaseConfig.ecouterNotifications()` → `NotificationAdapter` + `item_notification.xml` → `Notification` (model). En push : `NotificationService.onMessageReceived()`.
 
 **Étape 8 — Tableau de bord et résumé IA (45 s)**
@@ -279,3 +279,6 @@ flowchart LR
 
 10. **Qu'avez-vous simplifié entre la version 1 et la version 2 ?**
     Nous avons supprimé les couches ViewModel / Repository / LiveData / `Resource<T>` et regroupé tout Firebase dans `FirebaseConfig`. Une Activity appelle directement une méthode comme `FirebaseConfig.ajouterIncident()` et reçoit le résultat dans `succes` ou `echec`. Le code est plus court à lire et à expliquer, sans retirer de fonctionnalité.
+
+11. **Le sujet dit « Clos ». Pourquoi l'application affiche-t-elle « Résolu » ?**
+    C'est le même statut : le danger est corrigé, la preuve est ajoutée et le dossier est fermé, on ne peut plus le modifier. « Résolu » est plus clair pour un ouvrier que « Clos ». Seul le texte affiché change (`strings.xml`, `arrays.xml`) ; le code enregistré dans Firestore et vérifié par les règles de sécurité reste `CLOS`. Le cycle exigé, Ouvert → En traitement → Clos, est donc bien respecté.

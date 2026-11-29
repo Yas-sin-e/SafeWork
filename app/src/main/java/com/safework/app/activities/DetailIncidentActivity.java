@@ -14,6 +14,7 @@ import android.widget.TextView;
 
 import androidx.activity.EdgeToEdge;
 import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.PickVisualMediaRequest;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
 
@@ -62,6 +63,12 @@ public class DetailIncidentActivity extends AppCompatActivity {
 
     private final ActivityResultLauncher<Uri> appareilPhoto =
             registerForActivityResult(new ActivityResultContracts.TakePicture(), ok -> { if (ok) envoyerPreuve(); });
+
+    /** Preuve choisie dans la galerie (ex. photo prise par l'ouvrier qui a fait la réparation). */
+    private final ActivityResultLauncher<PickVisualMediaRequest> galeriePreuve =
+            registerForActivityResult(new ActivityResultContracts.PickVisualMedia(), uri -> {
+                if (uri != null) { uriPreuve = uri; envoyerPreuve(); }
+            });
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -319,8 +326,20 @@ public class DetailIncidentActivity extends AppCompatActivity {
 
     private void prendrePreuve() {
         if (action == null) { UiUtils.message(this, R.string.detail_action_requise); return; }
-        uriPreuve = ImageUtils.nouvelleUriPhoto(this);
-        appareilPhoto.launch(uriPreuve);
+        // Appareil photo (sur place) ou galerie (photo déjà prise par la personne qui a corrigé)
+        new MaterialAlertDialogBuilder(this)
+                .setTitle(R.string.detail_preuve)
+                .setItems(new CharSequence[]{getString(R.string.preuve_appareil_photo), getString(R.string.preuve_galerie)},
+                        (d, choix) -> {
+                            if (choix == 0) {
+                                uriPreuve = ImageUtils.nouvelleUriPhoto(this);
+                                appareilPhoto.launch(uriPreuve);
+                            } else {
+                                galeriePreuve.launch(new PickVisualMediaRequest.Builder()
+                                        .setMediaType(ActivityResultContracts.PickVisualMedia.ImageOnly.INSTANCE).build());
+                            }
+                        })
+                .show();
     }
 
     /** Compresse la photo de preuve et l'enregistre : l'action passe « Terminée ». */

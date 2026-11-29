@@ -36,8 +36,8 @@
     <string name="intro_1_texte">Une photo, la position GPS, le type et la gravité : le danger est signalé.</string>
     <string name="intro_2_titre">L\'IA vous aide</string>
     <string name="intro_2_texte">SafeWork propose le type, la gravité et une description. Vous vérifiez toujours avant d\'envoyer.</string>
-    <string name="intro_3_titre">Suivi jusqu\'à la clôture</string>
-    <string name="intro_3_texte">Le responsable est prévenu, assigne une action corrective et clôture avec une preuve.</string>
+    <string name="intro_3_titre">Suivi jusqu\'à la résolution</string>
+    <string name="intro_3_texte">Le responsable est prévenu, assigne une action corrective et marque le danger comme résolu, avec une preuve.</string>
 
     <!-- 2. Inscription -->
     <string name="inscription_titre">Créer un compte</string>
@@ -133,15 +133,17 @@
     <string name="detail_echeance">Échéance</string>
     <string name="detail_choisir_date">Choisir une date</string>
     <string name="detail_preuve">Ajouter la photo de preuve</string>
+    <string name="preuve_appareil_photo">Prendre une photo</string>
+    <string name="preuve_galerie">Choisir dans la galerie</string>
     <string name="detail_preuve_ok">Preuve ajoutée ✓ — action terminée</string>
     <string name="detail_enregistrer_action">Enregistrer l\'action</string>
     <string name="detail_action_enregistree">Action enregistrée : statut « En traitement »</string>
-    <string name="detail_cloturer">Clôturer l\'incident</string>
-    <string name="detail_cloture_titre">Clôturer l\'incident ?</string>
-    <string name="detail_cloture_message">L\'incident passera au statut « Clos » et l\'ouvrier sera prévenu. Cette action est définitive.</string>
+    <string name="detail_cloturer">Marquer comme résolu</string>
+    <string name="detail_cloture_titre">Marquer l\'incident comme résolu ?</string>
+    <string name="detail_cloture_message">L\'incident passera au statut « Résolu » (dossier fermé) et l\'ouvrier sera prévenu. Cette action est définitive.</string>
     <string name="detail_cloture_commentaire">Commentaire (facultatif)</string>
-    <string name="detail_clos_le">Clos le %1$s</string>
-    <string name="detail_clos_ok">Incident clos ✓</string>
+    <string name="detail_clos_le">Résolu le %1$s</string>
+    <string name="detail_clos_ok">Incident résolu ✓</string>
     <string name="detail_preuve_requise">Ajoutez d\'abord la photo de preuve.</string>
     <string name="detail_action_requise">Renseignez l\'action, la personne assignée et l\'échéance.</string>
     <string name="detail_lecture_seule">Suivi en lecture seule : le responsable sécurité traite cet incident.</string>
@@ -171,7 +173,7 @@
     <string name="notif_nouvel_incident_message">Un danger a été signalé (%1$s).</string>
     <string name="notif_statut_titre">Votre signalement a avancé</string>
     <string name="notif_statut_en_traitement">Votre signalement est « En traitement » : une action corrective est prévue.</string>
-    <string name="notif_statut_clos">Votre signalement est « Clos » : le danger a été traité.</string>
+    <string name="notif_statut_clos">Votre signalement est « Résolu » : le danger a été traité.</string>
     <string name="notif_action_titre">Action corrective assignée</string>
     <string name="notif_action_message">Une action vous a été assignée (%1$s).</string>
     <string name="canal_critique">Incidents critiques</string>
@@ -251,7 +253,7 @@
     <string name="tiret" translatable="false">—</string>
     <string name="statut_ouvert">Ouvert</string>
     <string name="statut_en_traitement">En traitement</string>
-    <string name="statut_clos">Clos</string>
+    <string name="statut_clos">Résolu</string>
     <string name="intro_etape">%1$d / 3</string>
     <string name="accueil_role_entreprise">%1$s · %2$s</string>
     <string name="liste_zone_date">%1$s · %2$s</string>
