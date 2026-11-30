@@ -114,6 +114,12 @@ service cloud.firestore {
                       && request.resource.data.base64.size() < 280000
                       && (request.resource.data.type == 'INCIDENT'
                           || (request.resource.data.type == 'PREUVE' && gestionnaire(eid)));
+        // Remplacer une preuve : l'ancienne photo de PREUVE peut être supprimée par un responsable,
+        // seulement si l'action ne la référence plus après l'écriture (la preuve actuelle reste protégée).
+        // Les photos d'incident, elles, ne sont jamais supprimées.
+        allow delete: if gestionnaire(eid)
+                      && resource.data.type == 'PREUVE'
+                      && getAfter(/databases/$(database)/documents/entreprises/$(eid)/incidents/$(resource.data.incidentId)/actions/principale).data.preuvePhotoId != photoId;
       }
 
       match /incidents/{id} {

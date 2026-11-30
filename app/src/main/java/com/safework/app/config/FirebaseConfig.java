@@ -485,11 +485,17 @@ public final class FirebaseConfig {
         }).addOnFailureListener(e -> r.echec(messageErreur(e)));
     }
 
-    /** Ajoute la photo de preuve et marque l'action « Terminée ». */
-    public static void ajouterPreuve(Incident incident, String base64, Resultat<Void> r) {
+    /**
+     * Ajoute la photo de preuve et marque l'action « Terminée ».
+     * Si une preuve existait déjà, elle est supprimée dans le même batch : pas de photo inutile
+     * qui resterait dans la base (les règles n'autorisent que la suppression d'une preuve remplacée).
+     * @param anciennePreuveId identifiant de la preuve précédente, ou null s'il n'y en a pas
+     */
+    public static void ajouterPreuve(Incident incident, String anciennePreuveId, String base64, Resultat<Void> r) {
         DocumentReference refPhoto = photos(eid()).document();
         WriteBatch batch = db().batch();
         batch.set(refPhoto, photo(base64, incident.id, "PREUVE"));
+        if (anciennePreuveId != null) batch.delete(photos(eid()).document(anciennePreuveId));
         Map<String, Object> a = new HashMap<>();
         a.put("preuvePhotoId", refPhoto.getId());
         a.put("statut", Constantes.ACTION_TERMINEE);

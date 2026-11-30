@@ -348,7 +348,9 @@ public class DetailIncidentActivity extends AppCompatActivity {
             Bitmap preuve = ImageUtils.charger(this, uriPreuve, ImageUtils.TAILLE_PHOTO);
             vue.photoPreuve.setImageBitmap(preuve);
             vue.photoPreuve.setVisibility(View.VISIBLE);
-            FirebaseConfig.ajouterPreuve(incident, ImageUtils.versBase64(preuve), new FirebaseConfig.Resultat<Void>() {
+            // Une nouvelle preuve remplace l'ancienne (supprimée dans la même écriture)
+            String anciennePreuve = action == null ? null : action.preuvePhotoId;
+            FirebaseConfig.ajouterPreuve(incident, anciennePreuve, ImageUtils.versBase64(preuve), new FirebaseConfig.Resultat<Void>() {
                 @Override public void succes(Void v) { vue.btnPreuve.setText(R.string.detail_preuve_ok); }
                 @Override public void echec(String message) { UiUtils.message(DetailIncidentActivity.this, message); }
             });

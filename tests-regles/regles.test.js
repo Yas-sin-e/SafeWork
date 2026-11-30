@@ -151,6 +151,30 @@ describe("Photos, zones, invitations, notifications", () => {
     assertFails(setDoc(doc(db("ouvrier1"), `entreprises/${E1}/photos/p2`), { base64: "a".repeat(300000), auteurId: "ouvrier1", type: "INCIDENT" })));
   test("un ouvrier n'ajoute pas de photo de preuve", () =>
     assertFails(setDoc(doc(db("ouvrier1"), `entreprises/${E1}/photos/p3`), { base64: "a", auteurId: "ouvrier1", type: "PREUVE" })));
+  describe("Remplacement d'une photo de preuve", () => {
+    const P = (id) => `entreprises/${E1}/photos/${id}`;
+    const ACTION = `entreprises/${E1}/incidents/inc1/actions/principale`;
+    beforeEach(() => env.withSecurityRulesDisabled(async (c) => {
+      const d = c.firestore();
+      await setDoc(doc(d, ACTION), { statut: "TERMINEE", preuvePhotoId: "ancienne" });
+      await setDoc(doc(d, P("ancienne")), { base64: "a", auteurId: "resp1", type: "PREUVE", incidentId: "inc1" });
+      await setDoc(doc(d, P("orpheline")), { base64: "a", auteurId: "resp1", type: "PREUVE", incidentId: "inc1" });
+      await setDoc(doc(d, P("photoIncident")), { base64: "a", auteurId: "ouvrier1", type: "INCIDENT", incidentId: "inc1" });
+    }));
+    test("nouvelle preuve + suppression de l'ancienne dans le même batch", () => {
+      const d = db("resp1");
+      const b = writeBatch(d);
+      b.set(doc(d, P("nouvelle")), { base64: "b", auteurId: "resp1", type: "PREUVE", incidentId: "inc1" });
+      b.set(doc(d, ACTION), { preuvePhotoId: "nouvelle", statut: "TERMINEE" }, { merge: true });
+      b.delete(doc(d, P("ancienne")));
+      return assertSucceeds(b.commit());
+    });
+    test("la preuve actuelle ne peut pas être supprimée", () => assertFails(deleteDoc(doc(db("resp1"), P("ancienne")))));
+    test("une ancienne preuve sans lien peut être nettoyée par un responsable", () =>
+      assertSucceeds(deleteDoc(doc(db("resp1"), P("orpheline")))));
+    test("un ouvrier ne supprime pas de preuve", () => assertFails(deleteDoc(doc(db("ouvrier1"), P("orpheline")))));
+    test("une photo d'incident n'est jamais supprimée", () => assertFails(deleteDoc(doc(db("admin1"), P("photoIncident")))));
+  });
   test("seul l'admin ajoute une zone", async () => {
     await assertSucceeds(setDoc(doc(db("admin1"), `entreprises/${E1}/zones/z1`), { nom: "Quai", actif: true }));
     await assertFails(setDoc(doc(db("resp1"), `entreprises/${E1}/zones/z2`), { nom: "Quai", actif: true }));
