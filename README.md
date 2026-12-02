@@ -12,6 +12,7 @@ Binôme : Yassine Aounallah et Yassine Laribi. Mini-projet de développement mob
 | [`docs/08_PROTECTION_ANTI_COPIE.md`](docs/08_PROTECTION_ANTI_COPIE.md) | Protection contre la copie (droit d'auteur, R8, secrets côté serveur), audit de sécurité du Worker, comment lancer Strix |
 | [`docs/marketing/ETUDE_MARCHE.md`](docs/marketing/ETUDE_MARCHE.md) | Étude de marché sourcée : chiffres OIT et Assurance Maladie, DUERP, concurrents, segments, plan de validation client |
 | [`docs/identite/README.md`](docs/identite/README.md) | Identité visuelle : symbole « Parole » (triangle de danger qui parle), couleurs, fichiers, règles d'usage |
+| [`docs/marketing/GUIDE_PUBLICATION.md`](docs/marketing/GUIDE_PUBLICATION.md) | **Prêt à publier** : carrousel LinkedIn en PDF, plaquette A4, où publier (France, pays francophones, international), textes FR/EN |
 | [`docs/marketing/KIT_MARKETING.md`](docs/marketing/KIT_MARKETING.md) | Kit marketing : positionnement, slogans, textes LinkedIn / Facebook / e-mail, script vidéo, [5 visuels](docs/marketing/visuels/) |
 | [`docs/PROMPT_MAITRE_V3.md`](docs/PROMPT_MAITRE_V3.md) | Prompt complet pour continuer le projet dans une nouvelle session Claude |
 | [`docs/04_EVAL_IA.md`](docs/04_EVAL_IA.md) | Évaluation de l'IA sur 16 vraies photos et architecture de l'IA (quota, apprentissage par corrections) |

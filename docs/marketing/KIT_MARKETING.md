@@ -50,6 +50,8 @@
 
 ---
 
+> **Pour publier :** les PDF prêts (carrousel LinkedIn, plaquette A4) et la liste des endroits où publier sont dans le [guide de publication](GUIDE_PUBLICATION.md).
+
 ## 5. Visuels prêts à publier (`visuels/`)
 
 | Fichier | Format | Où le publier |
