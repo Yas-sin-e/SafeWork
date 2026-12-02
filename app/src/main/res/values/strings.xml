@@ -88,6 +88,7 @@
     <string name="champ_type">Type de danger</string>
     <string name="champ_gravite">Gravité</string>
     <string name="champ_zone">Zone</string>
+    <string name="champ_description_titre">Description</string>
     <string name="champ_description">Décrivez le danger en quelques mots…</string>
     <string name="cd_dicter">Dicter la description</string>
     <string name="signalement_gps_recherche">Recherche de la position…</string>

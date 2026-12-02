@@ -14,7 +14,6 @@
             android:id="@+id/libelle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:maxLines="2"
             android:textAppearance="@style/TextAppearance.SafeWork.BodySecondary" />
 
         <TextView

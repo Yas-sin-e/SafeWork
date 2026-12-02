@@ -19,4 +19,7 @@
     <dimen name="sw_avatar">48dp</dimen>
     <dimen name="sw_stepper_dot">16dp</dimen>
     <dimen name="sw_card_elevation">2dp</dimen>
+    <!-- Raccourcis de l'accueil : case de grille (2 colonnes) ou ligne (1 colonne, très grande police) -->
+    <dimen name="sw_raccourci_case">112dp</dimen>
+    <dimen name="sw_raccourci_ligne">72dp</dimen>
 </resources>

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tablette (largeur ≥ 600 dp) : les 4 raccourcis sur une seule ligne. -->
+<resources>
+    <integer name="sw_colonnes_raccourcis">4</integer>
+</resources>

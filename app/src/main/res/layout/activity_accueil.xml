@@ -80,13 +80,14 @@
                 style="@style/SafeWork.Section"
                 android:text="@string/accueil_raccourcis" />
 
-            <!-- Raccourcis : GridView de 2 colonnes (2 lignes de 112 dp, pas de défilement interne) -->
+            <!-- Raccourcis : GridView (2 colonnes sur téléphone, 4 sur tablette ou en paysage).
+                 Sa hauteur est calculée par RaccourciAdapter.ajusterHauteur() selon la taille du texte. -->
             <GridView
                 android:id="@+id/grilleRaccourcis"
                 android:layout_width="match_parent"
                 android:layout_height="236dp"
                 android:horizontalSpacing="@dimen/sw_space_m"
-                android:numColumns="2"
+                android:numColumns="@integer/sw_colonnes_raccourcis"
                 android:scrollbars="none"
                 android:stretchMode="columnWidth"
                 android:verticalSpacing="@dimen/sw_space_m" />

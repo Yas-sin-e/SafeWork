@@ -150,8 +150,9 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/sw_space_l"
-                android:hint="@string/champ_description"
+                android:hint="@string/champ_description_titre"
                 app:endIconContentDescription="@string/cd_dicter"
+                app:placeholderText="@string/champ_description"
                 app:endIconDrawable="@drawable/ic_mic"
                 app:endIconMode="custom"
                 app:endIconTint="@color/sw_orange_500">
@@ -180,7 +181,8 @@
                 app:drawableStartCompat="@drawable/ic_auto_awesome"
                 app:drawableTint="@color/sw_orange_500" />
 
-            <!-- 4. Position GPS -->
+            <!-- 4. Position GPS : l'adresse prend toute la largeur, le bouton « Afficher la carte » est dessous
+                 (sinon, avec une grande police, l'adresse est écrasée dans une colonne étroite). -->
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -194,7 +196,7 @@
                         android:id="@+id/iconeGps"
                         android:layout_width="24dp"
                         android:layout_height="24dp"
-                        android:layout_centerVertical="true"
+                        android:layout_alignTop="@id/texteGps"
                         android:importantForAccessibility="no"
                         android:src="@drawable/ic_place"
                         app:tint="@color/sw_orange_500" />
@@ -204,18 +206,16 @@
                         style="@style/Widget.SafeWork.Button.Text"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_alignParentEnd="true"
-                        android:layout_centerVertical="true"
+                        android:layout_below="@id/texteGps"
+                        android:layout_alignStart="@id/texteGps"
                         android:enabled="false"
                         android:text="@string/signalement_carte" />
 
                     <TextView
                         android:id="@+id/texteGps"
-                        android:layout_width="wrap_content"
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_centerVertical="true"
                         android:layout_marginStart="@dimen/sw_space_s"
-                        android:layout_toStartOf="@id/btnCarte"
                         android:layout_toEndOf="@id/iconeGps"
                         android:text="@string/signalement_gps_recherche"
                         android:textAppearance="@style/TextAppearance.SafeWork.Body" />

@@ -115,7 +115,9 @@ public class AccueilActivity extends AppCompatActivity {
                 gestionnaire ? R.drawable.ic_dashboard : R.drawable.ic_notifications, R.drawable.ic_person};
         int[] titres = {R.string.raccourci_mes_signalements, R.string.raccourci_incidents_recents,
                 gestionnaire ? R.string.raccourci_tableau_bord : R.string.raccourci_notifications, R.string.nav_profil};
-        vue.grilleRaccourcis.setAdapter(new RaccourciAdapter(icones, titres));
+        RaccourciAdapter adapter = new RaccourciAdapter(icones, titres);
+        vue.grilleRaccourcis.setAdapter(adapter);
+        adapter.ajusterHauteur(vue.grilleRaccourcis); // hauteur selon la police du téléphone
         vue.grilleRaccourcis.setOnItemClickListener((parent, v, position, id) -> {
             Intent intent;
             if (position == 0) {

@@ -40,17 +40,28 @@
 
         <TextView
             android:id="@+id/badgeGravite"
-            style="@style/Widget.SafeWork.Badge"
-            android:layout_marginTop="@dimen/sw_space_xs"
-            app:layout_constraintStart_toStartOf="@id/type"
-            app:layout_constraintTop_toBottomOf="@id/type" />
+            style="@style/Widget.SafeWork.Badge" />
 
         <TextView
             android:id="@+id/badgeStatut"
-            style="@style/Widget.SafeWork.Badge"
-            android:layout_marginStart="@dimen/sw_space_s"
-            app:layout_constraintStart_toEndOf="@id/badgeGravite"
-            app:layout_constraintTop_toTopOf="@id/badgeGravite" />
+            style="@style/Widget.SafeWork.Badge" />
+
+        <!-- Les 2 badges côte à côte ; s'ils ne tiennent pas (grande police, petit écran),
+             le 2e passe à la ligne au lieu de sortir de la carte. -->
+        <androidx.constraintlayout.helper.widget.Flow
+            android:id="@+id/badges"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/sw_space_xs"
+            app:constraint_referenced_ids="badgeGravite,badgeStatut"
+            app:flow_horizontalBias="0"
+            app:flow_horizontalGap="@dimen/sw_space_s"
+            app:flow_horizontalStyle="packed"
+            app:flow_verticalGap="@dimen/sw_space_xs"
+            app:flow_wrapMode="chain"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="@id/type"
+            app:layout_constraintTop_toBottomOf="@id/type" />
 
         <TextView
             android:id="@+id/zoneDate"
@@ -61,6 +72,6 @@
             android:textAppearance="@style/TextAppearance.SafeWork.Caption"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="@id/type"
-            app:layout_constraintTop_toBottomOf="@id/badgeGravite" />
+            app:layout_constraintTop_toBottomOf="@id/badges" />
     </androidx.constraintlayout.widget.ConstraintLayout>
 </com.google.android.material.card.MaterialCardView>

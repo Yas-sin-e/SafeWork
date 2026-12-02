@@ -1,13 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Case de la grille des raccourcis (GridView de l'accueil) -->
+<!-- Case de la grille des raccourcis (GridView de l'accueil).
+     Hauteur minimale (pas fixe) : avec une grande police, la case s'agrandit au lieu de couper le texte. -->
 <com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
-    android:layout_height="112dp"
+    android:layout_height="wrap_content"
+    android:minHeight="@dimen/sw_raccourci_case"
     android:clickable="false"
     android:focusable="false">
 
     <LinearLayout
+        android:id="@+id/contenu"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:gravity="center_vertical"
@@ -25,7 +28,8 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/sw_space_s"
-            android:maxLines="2"
+            android:breakStrategy="balanced"
+            android:hyphenationFrequency="none"
             android:textAppearance="@style/TextAppearance.SafeWork.Body"
             android:textStyle="bold" />
     </LinearLayout>
