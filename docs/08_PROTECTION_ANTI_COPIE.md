@@ -60,7 +60,7 @@ Aucune donnée ne pouvait être lue ni modifiée, mais l'isolation entre entrepr
 |---|---|
 | **Correction** | [`worker/src/validation.ts`](../worker/src/validation.ts) : seuls les identifiants faits de lettres, chiffres, `_` et `-` sont acceptés, et seulement les 3 types de notification connus |
 | **Tests** | [`worker/test/validation.test.mts`](../worker/test/validation.test.mts) : 4 tests, lancés avec `cd worker; npm test` |
-| **État** | ✅ **Déployé le 02/12/2026** (version Cloudflare `d54e7c45`). Vérifié en ligne : 401 sans jeton valide, 404 hors de `/notifier`, secret du compte de service toujours présent. L'envoi d'une vraie notification n'a pas encore été retesté de bout en bout |
+| **État** | ✅ **Déployé le 02/12/2026** (version Cloudflare `d54e7c45`). Vérifié en ligne : 401 sans jeton valide, 404 hors de `/notifier`, secret du compte de service toujours présent. **Test réel le 02/12/2026** : incident de test créé depuis l'appli par l'ouvrier (« TEST notification Worker - a ignorer », Autre, Faible, sans photo) → l'appli reçoit `200` et le Worker l'enregistre (`POST /notifier → 200`, aucune erreur). Une demande anonyme reste refusée (`401`). Reste à voir la notification arriver sur un téléphone connecté en responsable |
 
 Ce qui était déjà bien fait : la signature du jeton Firebase est vérifiée avec les clés publiques de Google, l'appelant doit être membre actif de l'entreprise, il y a une limite de 30 appels par minute, et les erreurs ne renvoient aucun détail interne.
 
