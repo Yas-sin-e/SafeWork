@@ -19,9 +19,11 @@ _bg = LOGO.getpixel((2, 2))
 LOGO.putdata([(r, g, b, 0) if abs(r - _bg[0]) + abs(g - _bg[1]) + abs(b - _bg[2]) < 40 else (r, g, b, 255)
               for (r, g, b, a) in LOGO.getdata()])
 
-def telephone(capture, hauteur):
-    """Capture dans un cadre de téléphone arrondi avec ombre."""
+def telephone(capture, hauteur, rogner_haut=0.0):
+    """Capture dans un cadre de téléphone arrondi avec ombre (rogner_haut : part du haut de l'écran à enlever)."""
     img = Image.open(capture).convert("RGB")
+    if rogner_haut:
+        img = img.crop((0, int(img.height * rogner_haut), img.width, img.height))
     l = int(img.width * hauteur / img.height)
     img = img.resize((l, hauteur), Image.LANCZOS)
     bord, r = 14, 48
@@ -53,7 +55,7 @@ def fond(l, h):
         d.line((i, h, i + h, 0), fill=(18, 41, 74), width=28)
     return img
 
-def post(nom, accroche, sous_titre, puces, capture, badge=None):
+def post(nom, accroche, sous_titre, puces, capture, badge=None, rogner_haut=0.0):
     img = fond(1080, 1080)
     d = ImageDraw.Draw(img)
     l = LOGO.resize((264, 86)); img.paste(l, (60, 52), l)
@@ -64,7 +66,7 @@ def post(nom, accroche, sous_titre, puces, capture, badge=None):
     for p in puces:
         d.ellipse((62, y + 9, 84, y + 31), fill=ORANGE)
         y = texte_lignes(d, (102, y), [p], police(30), BLANC, 1.55)
-    tel = telephone(capture, 880)
+    tel = telephone(capture, 880, rogner_haut)
     img.paste(tel, (1080 - tel.width + 30, 1080 - tel.height + 230), tel)
     if badge:
         bp = police(30)
@@ -84,7 +86,8 @@ post("02_ia_propose_humain_decide.png",
      ["L'IA propose.", "L'humain", "décide."],
      ["L'IA lit la photo et suggère", "le type, la gravité et des", "actions correctives."],
      ["Suggestions modifiables", "Apprend des corrections", "de l'équipe"],
-     os.path.join(P, "docs", "captures", "guide", "ia_actions_incendie.jpg"), "Suggestion à vérifier")
+     os.path.join(P, "docs", "captures", "guide", "ia_actions_incendie.jpg"), "Suggestion à vérifier",
+     rogner_haut=0.115)  # capture plus ancienne : on enlève son en-tête (ancien logo)
 
 post("03_du_signalement_a_la_preuve.png",
      ["Du signalement", "à la preuve", "de résolution."],
