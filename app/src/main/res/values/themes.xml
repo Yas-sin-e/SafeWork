@@ -35,7 +35,7 @@
         <item name="bottomNavigationStyle">@style/Widget.SafeWork.BottomNav</item>
     </style>
 
-    <!-- Écran de démarrage (SplashScreen API) : même bouclier que l'icône -->
+    <!-- Écran de démarrage (SplashScreen API) : même symbole « Parole » que l'icône -->
     <style name="Theme.SafeWork.Starting" parent="Theme.SplashScreen">
         <item name="windowSplashScreenBackground">@color/sw_navy_900</item>
         <item name="windowSplashScreenAnimatedIcon">@drawable/ic_launcher_foreground</item>

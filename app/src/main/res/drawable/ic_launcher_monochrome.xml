@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Version monochrome (icônes à thème Android 13+) : le signe d'alerte est évidé. -->
+<!-- Icône monochrome (Android 13+ : le système la colore avec le thème de l'utilisateur).
+     Généré par docs/identite/generer_logo.py : ne pas modifier à la main. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp" android:height="108dp"
     android:viewportWidth="108" android:viewportHeight="108">
-    <path android:fillColor="#FFFFFF" android:fillType="evenOdd" android:pathData="M54,26 L78,35 L78,54 C78,68.5 67.5,79 54,84 C40.5,79 30,68.5 30,54 L30,35 Z M51.5,40 L56.5,40 L56,62 L52,62 Z M54,66.5 A3.2,3.2 0 1,1 54,72.9 A3.2,3.2 0 1,1 54,66.5 Z" />
+    <path android:fillColor="#FFFFFFFF" android:fillType="evenOdd"
+        android:pathData="M51.68,26.65 A2.68,2.68 0 0,1 56.32,26.65 L80.16,67.94 A2.68,2.68 0 0,1 77.84,71.97 L53.86,71.97 L42.36,81.04 A2.68,2.68 0 0,1 38.11,78.25 L39.78,71.97 L30.16,71.97 A2.68,2.68 0 0,1 27.84,67.94 Z M40.6,59.63 A3.75,3.75 0 1,0 48.1,59.63 A3.75,3.75 0 1,0 40.6,59.63 Z M50.25,59.63 A3.75,3.75 0 1,0 57.75,59.63 A3.75,3.75 0 1,0 50.25,59.63 Z M59.9,59.63 A3.75,3.75 0 1,0 67.4,59.63 A3.75,3.75 0 1,0 59.9,59.63 Z" />
 </vector>

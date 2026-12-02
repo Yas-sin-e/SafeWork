@@ -5,6 +5,7 @@ import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.os.Build;
 import android.os.Bundle;
+import android.view.HapticFeedbackConstants;
 import android.view.View;
 
 import androidx.activity.EdgeToEdge;
@@ -55,7 +56,10 @@ public class AccueilActivity extends AppCompatActivity {
 
         afficherEnTete();
         configurerRaccourcis();
-        vue.btnSignaler.setOnClickListener(v -> startActivity(new Intent(this, NouveauSignalementActivity.class)));
+        vue.btnSignaler.setOnClickListener(v -> {
+            v.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY); // petite vibration : l'appui est bien pris en compte
+            startActivity(new Intent(this, NouveauSignalementActivity.class));
+        });
         vue.entete.boiteCloche.setVisibility(View.VISIBLE);
         vue.entete.btnCloche.setOnClickListener(v -> startActivity(new Intent(this, NotificationsActivity.class)));
         vue.carteResponsable.setVisibility(moi.estGestionnaire() ? View.VISIBLE : View.GONE);

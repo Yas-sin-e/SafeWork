@@ -72,8 +72,9 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/sw_space_l"
+                android:stateListAnimator="@animator/appui_doux"
                 android:text="@string/accueil_signaler"
-                app:icon="@drawable/ic_warning" />
+                app:icon="@drawable/ic_signaler" />
 
             <TextView
                 style="@style/SafeWork.Section"

@@ -10,8 +10,10 @@ import android.location.Address;
 import android.location.Geocoder;
 import android.net.ConnectivityManager;
 import android.net.Uri;
+import android.os.Build;
 import android.os.Bundle;
 import android.speech.RecognizerIntent;
+import android.view.HapticFeedbackConstants;
 import android.view.View;
 
 import androidx.activity.EdgeToEdge;
@@ -321,6 +323,9 @@ public class NouveauSignalementActivity extends AppCompatActivity {
         }
 
         FirebaseConfig.ajouterIncident(incident, photoBase64);
+        // Vibration de confirmation : l'ouvrier sent que c'est envoyé, sans avoir à regarder l'écran
+        vue.btnEnvoyer.performHapticFeedback(Build.VERSION.SDK_INT >= Build.VERSION_CODES.R
+                ? HapticFeedbackConstants.CONFIRM : HapticFeedbackConstants.LONG_PRESS);
         ConnectivityManager reseau = getSystemService(ConnectivityManager.class);
         boolean horsLigne = reseau.getActiveNetwork() == null;
         startActivity(new Intent(this, ListeIncidentsActivity.class)

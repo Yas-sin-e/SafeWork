@@ -227,6 +227,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/sw_space_xl"
+                android:stateListAnimator="@animator/appui_doux"
                 android:text="@string/signalement_envoyer" />
         </LinearLayout>
     </ScrollView>
