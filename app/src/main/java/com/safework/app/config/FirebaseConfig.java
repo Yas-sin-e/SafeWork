@@ -15,6 +15,7 @@ import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.auth.UserProfileChangeRequest;
 import com.google.firebase.firestore.CollectionReference;
 import com.google.firebase.firestore.DocumentReference;
+import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FieldValue;
 import com.google.firebase.firestore.FirebaseFirestore;
 import com.google.firebase.firestore.FirebaseFirestoreException;
@@ -22,6 +23,7 @@ import com.google.firebase.firestore.ListenerRegistration;
 import com.google.firebase.firestore.Query;
 import com.google.firebase.firestore.QueryDocumentSnapshot;
 import com.google.firebase.firestore.SetOptions;
+import com.google.firebase.firestore.Source;
 import com.google.firebase.firestore.WriteBatch;
 import com.safework.app.BuildConfig;
 import com.safework.app.R;
@@ -169,17 +171,66 @@ public final class FirebaseConfig {
      */
     public static void chargerProfil(Resultat<Utilisateur> r) {
         String uid = uid();
-        if (uid == null) { r.echec(appContext.getString(R.string.erreur_non_connecte)); return; }
-        docUtilisateur(uid).get().addOnSuccessListener(doc -> {
-            Utilisateur u = doc.exists() ? doc.toObject(Utilisateur.class) : null;
-            if (u == null) { r.succes(null); return; }
-            if (!u.actif) { r.echec(appContext.getString(R.string.erreur_compte_desactive)); return; }
-            utilisateur = u;
-            docEntreprise(u.entrepriseId).get().addOnSuccessListener(e -> {
-                entreprise = e.toObject(Entreprise.class);
-                r.succes(u);
-            }).addOnFailureListener(e -> r.echec(messageErreur(e)));
-        }).addOnFailureListener(e -> r.echec(messageErreur(e)));
+        if (uid == null) {
+            r.echec(appContext.getString(R.string.erreur_non_connecte));
+            return;
+        }
+
+        // Démarrage rapide (comme Instagram) : d'abord le profil déjà gardé sur le téléphone
+        // (instantané, et ça marche sans réseau), puis le serveur en arrière-plan pour avoir le rôle
+        // et l'entreprise à jour. La sécurité ne change pas : les règles Firestore vérifient toujours
+        // le rôle et le compte actif côté serveur.
+        docUtilisateur(uid).get(Source.CACHE).addOnCompleteListener(cache -> {
+            if (cache.isSuccessful() && cache.getResult() != null && cache.getResult().exists()) {
+                lireProfil(cache.getResult(), Source.CACHE, r);
+                lireProfilServeur(uid, SILENCIEUX); // rafraîchissement discret
+            } else {
+                lireProfilServeur(uid, r);          // premier lancement : rien en cache
+            }
+        });
+    }
+
+    /** Ne fait rien : pour le rafraîchissement en arrière-plan du profil. */
+    private static final Resultat<Utilisateur> SILENCIEUX = new Resultat<Utilisateur>() {
+        @Override public void succes(Utilisateur u) { }
+        @Override public void echec(String message) { }
+    };
+
+    /** Lit le profil sur le serveur (ou dans le cache si le téléphone est hors-ligne). */
+    private static void lireProfilServeur(String uid, Resultat<Utilisateur> r) {
+        docUtilisateur(uid).get()
+                .addOnSuccessListener(doc -> lireProfil(doc, Source.DEFAULT, r))
+                .addOnFailureListener(e -> r.echec(messageErreur(e)));
+    }
+
+    /** Transforme le document en Utilisateur, puis charge son entreprise depuis la même source. */
+    private static void lireProfil(DocumentSnapshot doc, Source source, Resultat<Utilisateur> r) {
+        Utilisateur u = doc.exists() ? doc.toObject(Utilisateur.class) : null;
+        if (u == null) {
+            r.succes(null);
+            return;
+        }
+
+        if (!u.actif) {
+            r.echec(appContext.getString(R.string.erreur_compte_desactive));
+            return;
+        }
+        utilisateur = u;
+
+        docEntreprise(u.entrepriseId).get(source).addOnSuccessListener(e -> {
+            entreprise = e.toObject(Entreprise.class);
+            r.succes(u);
+        }).addOnFailureListener(e -> {
+            // Entreprise absente du cache : on la demande au serveur
+            if (source == Source.CACHE) {
+                docEntreprise(u.entrepriseId).get().addOnSuccessListener(d -> {
+                    entreprise = d.toObject(Entreprise.class);
+                    r.succes(u);
+                }).addOnFailureListener(e2 -> r.echec(messageErreur(e2)));
+            } else {
+                r.echec(messageErreur(e));
+            }
+        });
     }
 
     /** Suppression du compte (RGPD) : profil, jetons et notifications, puis le compte Firebase Auth. */

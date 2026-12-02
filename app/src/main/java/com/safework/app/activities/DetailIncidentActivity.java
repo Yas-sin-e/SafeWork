@@ -158,23 +158,48 @@ public class DetailIncidentActivity extends AppCompatActivity {
         vue.carteIA.setVisibility(moi.estGestionnaire() && (!clos || suggestionEnregistree) ? View.VISIBLE : View.GONE);
         vue.btnRegenererIA.setVisibility(clos ? View.GONE : View.VISIBLE);
 
-        // La photo n'est chargée qu'une fois (elle ne change jamais)
+        // La photo n'est chargée qu'une fois (elle ne change jamais).
+        // Fluidité : si elle a déjà été vue, elle vient du cache mémoire (aucune lecture Firestore) ;
+        // sinon on montre tout de suite la miniature, puis la vraie photo décodée en arrière-plan.
         if (incident.photoId != null && !photoDemandee) {
             photoDemandee = true;
-            FirebaseConfig.chargerPhoto(incident.photoId, new FirebaseConfig.Resultat<String>() {
-                @Override public void succes(String base64) {
-                    photo = ImageUtils.depuisBase64(base64);
-                    if (photo != null) {
-                        vue.photo.setImageBitmap(photo);
+            Bitmap dejaVue = ImageUtils.enCache(incident.photoId);
+            if (dejaVue != null) {
+                montrerPhoto(dejaVue);
+                afficherSuggestion();
+            } else {
+                ImageUtils.decoder("mini_" + incident.id, incident.miniatureBase64, mini -> {
+                    if (mini != null && photo == null) {
+                        vue.photo.setImageBitmap(mini);
                         vue.photo.setVisibility(View.VISIBLE);
                     }
-                    afficherSuggestion();
-                }
-                @Override public void echec(String message) { afficherSuggestion(); }
-            });
+                });
+                FirebaseConfig.chargerPhoto(incident.photoId, new FirebaseConfig.Resultat<String>() {
+                    @Override public void succes(String base64) {
+                        ImageUtils.decoder(incident.photoId, base64, image -> {
+                            if (image != null) montrerPhoto(image);
+                            afficherSuggestion();
+                        });
+                    }
+                    @Override public void echec(String message) { afficherSuggestion(); }
+                });
+            }
         } else if (incident.photoId == null) {
             afficherSuggestion();
         }
+    }
+
+    /** Affiche la photo de preuve de l'action corrective. */
+    private void montrerPreuve(Bitmap image) {
+        vue.photoPreuve.setImageBitmap(image);
+        vue.photoPreuve.setVisibility(View.VISIBLE);
+    }
+
+    /** Affiche la photo en pleine qualité (gardée aussi pour l'analyse IA). */
+    private void montrerPhoto(Bitmap image) {
+        photo = image;
+        vue.photo.setImageBitmap(image);
+        vue.photo.setVisibility(View.VISIBLE);
     }
 
     /** Ligne d'information : masquée si la valeur est vide. */
@@ -207,16 +232,18 @@ public class DetailIncidentActivity extends AppCompatActivity {
                 action.assigneNom, DateUtils.date(action.echeance)));
         if (action.preuvePhotoId != null) {
             vue.btnPreuve.setText(R.string.detail_preuve_ok);
-            FirebaseConfig.chargerPhoto(action.preuvePhotoId, new FirebaseConfig.Resultat<String>() {
-                @Override public void succes(String base64) {
-                    Bitmap preuve = ImageUtils.depuisBase64(base64);
-                    if (preuve != null) {
-                        vue.photoPreuve.setImageBitmap(preuve);
-                        vue.photoPreuve.setVisibility(View.VISIBLE);
+            String preuveId = action.preuvePhotoId;
+            Bitmap dejaVue = ImageUtils.enCache(preuveId);
+            if (dejaVue != null) {
+                montrerPreuve(dejaVue);   // pas de nouvelle lecture Firestore à chaque mise à jour de l'action
+            } else {
+                FirebaseConfig.chargerPhoto(preuveId, new FirebaseConfig.Resultat<String>() {
+                    @Override public void succes(String base64) {
+                        ImageUtils.decoder(preuveId, base64, image -> { if (image != null) montrerPreuve(image); });
                     }
-                }
-                @Override public void echec(String message) { }
-            });
+                    @Override public void echec(String message) { }
+                });
+            }
         }
         if (!actionAffichee) {   // on ne remplace pas ce que le responsable est en train de taper
             actionAffichee = true;

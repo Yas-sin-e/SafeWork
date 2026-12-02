@@ -7,6 +7,7 @@ import android.view.ViewGroup;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
+import androidx.recyclerview.widget.DiffUtil;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.safework.app.R;
@@ -16,6 +17,7 @@ import com.safework.app.utils.DateUtils;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
+import java.util.Objects;
 
 /** Adapter de la liste des notifications (RecyclerView) : les non lues sont en gras avec un point orange. */
 public class NotificationAdapter extends RecyclerView.Adapter<NotificationAdapter.ViewHolder> {
@@ -27,10 +29,24 @@ public class NotificationAdapter extends RecyclerView.Adapter<NotificationAdapte
 
     public NotificationAdapter(OnClic onClic) { this.onClic = onClic; }
 
+    /** Remplace la liste : DiffUtil ne redessine que les notifications ajoutées ou passées en « lue ». */
     public void setNotifications(List<Notification> nouvelle) {
+        List<Notification> ancienne = new ArrayList<>(notifications);
+        DiffUtil.DiffResult difference = DiffUtil.calculateDiff(new DiffUtil.Callback() {
+            @Override public int getOldListSize() { return ancienne.size(); }
+            @Override public int getNewListSize() { return nouvelle.size(); }
+            @Override public boolean areItemsTheSame(int a, int n) {
+                return Objects.equals(ancienne.get(a).id, nouvelle.get(n).id);
+            }
+            @Override public boolean areContentsTheSame(int a, int n) {
+                Notification x = ancienne.get(a), y = nouvelle.get(n);
+                return x.lue == y.lue && Objects.equals(x.titre, y.titre)
+                        && Objects.equals(x.message, y.message) && Objects.equals(x.date, y.date);
+            }
+        });
         notifications.clear();
         notifications.addAll(nouvelle);
-        notifyDataSetChanged();
+        difference.dispatchUpdatesTo(this);
     }
 
     @Override public int getItemCount() { return notifications.size(); }

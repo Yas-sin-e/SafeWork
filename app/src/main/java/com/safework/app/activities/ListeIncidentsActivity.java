@@ -66,6 +66,7 @@ public class ListeIncidentsActivity extends AppCompatActivity {
         adapter = new IncidentAdapter(incident -> startActivity(new Intent(this, DetailIncidentActivity.class)
                 .putExtra(Constantes.EXTRA_INCIDENT_ID, incident.id)));
         vue.listeIncidents.setLayoutManager(new LinearLayoutManager(this));
+        vue.listeIncidents.setHasFixedSize(true); // la taille de la liste ne dépend pas de son contenu : moins de calculs
         vue.listeIncidents.setAdapter(adapter);
 
         UiUtils.remplirSpinner(vue.filtreStatut, R.array.filtre_statuts);

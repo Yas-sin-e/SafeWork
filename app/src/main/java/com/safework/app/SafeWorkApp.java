@@ -21,9 +21,12 @@ public class SafeWorkApp extends Application {
         UiUtils.appliquerTheme(this);
         FirebaseConfig.initialiser(this);
         NotificationService.creerCanaux(this);
-        // Une fois par jour : rappel des actions correctives en retard (responsables)
-        WorkManager.getInstance(this).enqueueUniquePeriodicWork("rappel_echeances",
+        // Une fois par jour : rappel des actions correctives en retard (responsables).
+        // Programmé sur un fil d'arrière-plan : l'initialisation de WorkManager (une petite base de données)
+        // ne retarde plus l'affichage du premier écran.
+        new Thread(() -> WorkManager.getInstance(this).enqueueUniquePeriodicWork("rappel_echeances",
                 ExistingPeriodicWorkPolicy.KEEP,
-                new PeriodicWorkRequest.Builder(RappelWorker.class, 1, TimeUnit.DAYS).build());
+                new PeriodicWorkRequest.Builder(RappelWorker.class, 1, TimeUnit.DAYS).build()),
+                "safework-demarrage").start();
     }
 }

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Mémorise sur une ImageView la clé de l'image attendue (ImageUtils.afficher) -->
+    <item name="tag_image" type="id" />
+</resources>

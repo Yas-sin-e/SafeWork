@@ -5,7 +5,11 @@ import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.graphics.Matrix;
 import android.net.Uri;
+import android.os.Handler;
+import android.os.Looper;
 import android.util.Base64;
+import android.util.LruCache;
+import android.widget.ImageView;
 
 import androidx.core.content.FileProvider;
 import androidx.exifinterface.media.ExifInterface;
@@ -14,6 +18,10 @@ import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+
+import com.safework.app.R;
 
 /**
  * Photos sans Cloud Storage : on réduit la photo, on la compresse en JPEG
@@ -106,5 +114,51 @@ public final class ImageUtils {
         } catch (IllegalArgumentException e) {
             return null;
         }
+    }
+
+
+    // ---------- Affichage fluide des images (même principe qu'Instagram) ----------
+    // 1. Une image n'est décodée qu'UNE fois, puis gardée en mémoire (cache LRU : les plus anciennes sortent).
+    // 2. Le décodage se fait sur un fil d'arrière-plan : le fil principal reste libre pour le défilement.
+
+    /** Cache mémoire des images décodées (1/8 de la mémoire de l'appli), clé = id de la photo ou « mini_ » + id. */
+    private static final LruCache<String, Bitmap> CACHE =
+            new LruCache<String, Bitmap>((int) (Runtime.getRuntime().maxMemory() / 8)) {
+                @Override protected int sizeOf(String cle, Bitmap image) { return image.getByteCount(); }
+            };
+    private static final ExecutorService DECODEUR = Executors.newFixedThreadPool(2);
+    private static final Handler PRINCIPAL = new Handler(Looper.getMainLooper());
+
+    /** Appelé sur le fil principal quand l'image est prête (null si elle n'a pas pu être lue). */
+    public interface QuandPret { void image(Bitmap image); }
+
+    /** Image déjà décodée pour cette clé, ou null. */
+    public static Bitmap enCache(String cle) { return cle == null ? null : CACHE.get(cle); }
+
+    /** Décode le Base64 en arrière-plan, garde le résultat en cache, puis rappelle sur le fil principal. */
+    public static void decoder(String cle, String base64, QuandPret quandPret) {
+        Bitmap dejaLa = enCache(cle);
+        if (dejaLa != null) { quandPret.image(dejaLa); return; }
+        if (base64 == null || base64.isEmpty()) { quandPret.image(null); return; }
+        DECODEUR.execute(() -> {
+            Bitmap image = depuisBase64(base64);
+            if (image != null && cle != null) CACHE.put(cle, image);
+            PRINCIPAL.post(() -> quandPret.image(image));
+        });
+    }
+
+    /**
+     * Affiche une miniature dans une liste : tout de suite si elle est en cache, sinon une icône
+     * puis l'image dès qu'elle est décodée. Le « tag » garantit qu'une carte recyclée par le
+     * RecyclerView n'affiche jamais la photo d'une autre carte.
+     */
+    public static void afficher(ImageView vue, String cle, String base64, int remplacement) {
+        vue.setTag(R.id.tag_image, cle);
+        Bitmap dejaLa = enCache(cle);
+        if (dejaLa != null) { vue.setImageBitmap(dejaLa); return; }
+        vue.setImageResource(remplacement);
+        decoder(cle, base64, image -> {
+            if (image != null && cle != null && cle.equals(vue.getTag(R.id.tag_image))) vue.setImageBitmap(image);
+        });
     }
 }
