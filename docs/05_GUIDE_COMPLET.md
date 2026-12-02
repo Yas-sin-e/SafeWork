@@ -1,6 +1,6 @@
 # Guide de soutenance — SafeWork V2 (de la création aux tests)
 
-*Binôme : Yassine Aounallah et Yassine Laribi — Mini-projet Développement mobile Android*
+*Auteur : Yassine Aounallah — Mini-projet Développement mobile Android*
 
 Ce guide explique **toute** l'application, dossier par dossier et fichier par fichier. Pour chaque
 fichier, il montre **un vrai morceau du code** (copié du projet), **ce que j'utilise** et **comment je l'ai

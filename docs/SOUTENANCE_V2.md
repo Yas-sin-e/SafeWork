@@ -1,6 +1,6 @@
 # SafeWork — Dossier de soutenance (version 2)
 
-*Binôme : Yassine Aounallah et Yassine Laribi — Mini-projet Développement mobile Android*
+*Auteur : Yassine Aounallah — Mini-projet Développement mobile Android*
 
 ---
 

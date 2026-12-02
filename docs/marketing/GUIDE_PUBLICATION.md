@@ -37,7 +37,7 @@ Pour modifier les PDF : changer [`pdf/generer_pdf.py`](pdf/generer_pdf.py) puis 
 
 ### 4.1 LinkedIn en français (France et pays francophones)
 
-> Sur un chantier ou dans un atelier, un câble dénudé peut rester au sol des jours entiers : chacun pense que quelqu'un d'autre l'a déjà signalé. En France, 764 personnes sont mortes d'un accident du travail en 2024 (Assurance Maladie), et avant un accident il y a souvent un danger que personne n'a fait remonter.
+> Sur un chantier ou dans un atelier, un câble dénudé peut rester au sol des jours entiers : chacun pense que quelqu'un d'autre l'a déjà signalé. En France, 783 personnes sont mortes d'un accident du travail en 2025 (Assurance Maladie, octobre 2026), et avant un accident il y a souvent un danger que personne n'a fait remonter.
 >
 > J'ai développé SafeWork, une application Android pour signaler un danger en 30 secondes. L'ouvrier prend une photo, l'IA propose le type de danger et la gravité, il vérifie et il envoie. Le responsable sécurité reçoit une notification, assigne une action avec une échéance et clôture le dossier avec une photo de preuve.
 >

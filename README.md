@@ -1,138 +1,139 @@
-# SafeWork — version 2
+<p align="center">
+  <img src="docs/identite/rendus/safework-icone-app.png" width="112" alt="Icône SafeWork">
+</p>
 
-**Signalement et suivi des incidents de sécurité au travail.** Application Android SaaS multi-entreprises.
-Binôme : Yassine Aounallah et Yassine Laribi. Mini-projet de développement mobile Android.
+<h1 align="center">SafeWork</h1>
 
-> Projet **100 % gratuit** : Firebase plan Spark (sans carte bancaire), Cloudflare Worker gratuit, pas de Google Play (APK).
+<p align="center">
+  Application Android pour signaler un danger au travail en 30 secondes,<br>
+  et le suivre jusqu'à sa résolution.
+</p>
 
-| Document | Contenu |
-|---|---|
-| [`docs/05_GUIDE_COMPLET.md`](docs/05_GUIDE_COMPLET.md) | **Guide complet, à lire en premier** : toute l'application de la création aux tests, la base de données et comment la voir, les décisions de l'IA vérifiées |
-| [`docs/07_AUDIT_ET_FEUILLE_DE_ROUTE.md`](docs/07_AUDIT_ET_FEUILLE_DE_ROUTE.md) | Audit complet (textes coupés corrigés, testés de 100 % à 200 % de police), priorités P0/P1/P2, pourquoi on garde Java |
-| [`docs/08_PROTECTION_ANTI_COPIE.md`](docs/08_PROTECTION_ANTI_COPIE.md) | Protection contre la copie (droit d'auteur, R8, secrets côté serveur), audit de sécurité du Worker, comment lancer Strix |
-| [`docs/marketing/ETUDE_MARCHE.md`](docs/marketing/ETUDE_MARCHE.md) | Étude de marché sourcée : chiffres OIT et Assurance Maladie, DUERP, concurrents, segments, plan de validation client |
-| [`docs/identite/README.md`](docs/identite/README.md) | Identité visuelle : symbole « Parole » (triangle de danger qui parle), couleurs, fichiers, règles d'usage |
-| [`docs/marketing/GUIDE_PUBLICATION.md`](docs/marketing/GUIDE_PUBLICATION.md) | **Prêt à publier** : carrousel LinkedIn en PDF, plaquette A4, où publier (France, pays francophones, international), textes FR/EN |
-| [`docs/marketing/KIT_MARKETING.md`](docs/marketing/KIT_MARKETING.md) | Kit marketing : positionnement, slogans, textes LinkedIn / Facebook / e-mail, script vidéo, [5 visuels](docs/marketing/visuels/) |
-| [`docs/PROMPT_MAITRE_V3.md`](docs/PROMPT_MAITRE_V3.md) | Prompt complet pour continuer le projet dans une nouvelle session Claude |
-| [`docs/04_EVAL_IA.md`](docs/04_EVAL_IA.md) | Évaluation de l'IA sur 16 vraies photos et architecture de l'IA (quota, apprentissage par corrections) |
-| [`docs/SOUTENANCE_V2.md`](docs/SOUTENANCE_V2.md) | **Dossier de soutenance** : fichiers et relations, schémas, scénario de démo, questions du professeur |
-| [`docs/03_TESTS_V2.md`](docs/03_TESTS_V2.md) | Résultats des tests (parcours A à E, règles, IA, hors-ligne) + [captures](docs/captures/) |
-| [`docs/02_PLAN_V2.md`](docs/02_PLAN_V2.md) · [`docs/01_ANALYSE_V1.md`](docs/01_ANALYSE_V1.md) | Plan de la v2 et analyse de la v1 |
-| [`docs/PROMPT_2_V2.md`](docs/PROMPT_2_V2.md) · [`CLAUDE.md`](CLAUDE.md) | Consignes (prompt 2 prioritaire pour l'architecture, prompt 1 pour les fonctionnalités) |
+<p align="center">
+  <img src="https://img.shields.io/badge/Android-8.0%2B-3DDC84?logo=android&logoColor=white" alt="Android 8.0+">
+  <img src="https://img.shields.io/badge/Java-17-ED8B00?logo=openjdk&logoColor=white" alt="Java 17">
+  <img src="https://img.shields.io/badge/Firebase-Firestore%20%C2%B7%20Auth%20%C2%B7%20FCM-FFCA28?logo=firebase&logoColor=black" alt="Firebase">
+  <img src="https://img.shields.io/badge/IA-ML%20Kit%20%2B%20Gemini-4285F4?logo=google&logoColor=white" alt="ML Kit et Gemini">
+  <img src="https://img.shields.io/badge/licence-propri%C3%A9taire-0F2340" alt="Licence propriétaire">
+</p>
 
-La **version 1** est conservée sous le tag Git `v1.0`.
+<p align="center">
+  <img src="docs/marketing/visuels/sources/m_accueil.png" width="230" alt="Accueil">
+  <img src="docs/marketing/visuels/sources/m_signalement.png" width="230" alt="Nouveau signalement">
+  <img src="docs/marketing/visuels/sources/m_liste.png" width="230" alt="Liste des incidents">
+</p>
 
-## Ce que fait l'application
+## Le problème
 
-- **Ouvrier** : signale un danger en moins de 30 secondes (photo, GPS, type, gravité, description, dictée vocale), suit ses signalements, reçoit les notifications.
-- **Responsable sécurité** : est prévenu tout de suite, assigne une action corrective avec une échéance, ajoute la photo de preuve, clôture ; tableau de bord et résumé IA.
-- **Admin** : crée l'entreprise, invite l'équipe avec des codes (le code fixe le rôle), gère les membres et les zones.
-- **IA** : ML Kit (sur le téléphone) puis Gemini via Firebase AI Logic proposent des suggestions **modifiables**, jamais une décision automatique.
+En France, 783 personnes sont mortes d'un accident du travail en 2025 (Assurance Maladie, chiffres publiés en octobre 2026). Avant un accident, il y a souvent un danger visible que personne n'a signalé, parce que le signalement se fait à l'oral, sur papier ou sur WhatsApp, et que le responsable sécurité l'apprend trop tard.
 
-## Organisation du code
+SafeWork donne à chaque ouvrier un gros bouton orange : une photo, quelques secondes, et le responsable est prévenu. Le danger est ensuite suivi jusqu'à sa résolution, avec une photo de preuve.
+
+## Fonctionnalités
+
+**Ouvrier.** Signale un danger avec photo, position GPS, type, gravité et description (dictée vocale possible). Suit ses signalements et reçoit une notification à chaque étape.
+
+**Responsable sécurité.** Reçoit une notification immédiate, assigne une action corrective avec une échéance, ajoute la photo de preuve et clôture. Le tableau de bord montre les incidents par zone et par gravité, le temps moyen de résolution et un résumé automatique.
+
+**Gérant (admin).** Crée l'entreprise et ses zones, invite l'équipe avec des codes qui fixent le rôle de chacun, active ou désactive les membres.
+
+**IA.** ML Kit reconnaît les objets sur le téléphone, même sans réseau. Gemini (Firebase AI Logic) propose ensuite le type, la gravité, une description et des actions correctives. Tout reste modifiable : l'IA ne décide jamais seule. Sur un test avec 16 vraies photos de dangers, elle a proposé le bon type 15 fois ([évaluation](docs/04_EVAL_IA.md)).
+
+**Terrain.** Fonctionne hors ligne (envoi automatique au retour du réseau), reste lisible de 100 % à 200 % de taille de texte, thème sombre et clair, interface 100 % en français.
+
+## Architecture
+
+```mermaid
+flowchart LR
+    A[Application Android<br>Java 17, 10 Activities] -->|Auth, lecture, écriture| F[(Firestore<br>règles de sécurité)]
+    A -->|photo + contexte| G[Gemini<br>Firebase AI Logic]
+    A -->|POST /notifier + jeton Firebase| W[Cloudflare Worker<br>TypeScript]
+    W -->|vérifie le membre, trouve les destinataires| F
+    W -->|FCM HTTP v1| P[Téléphones des destinataires]
+```
+
+Il n'y a pas de serveur payant : les règles Firestore font office de backend (isolation des entreprises, rôles, cycle de vie des incidents) et un Cloudflare Worker gratuit envoie les notifications push. Tout tourne sur des offres gratuites (Firebase Spark, Cloudflare Workers Free).
 
 ```
 app/src/main/java/com/safework/app/
-    activities/   10 Activities (une par écran, navigation par Intent)
-    adapters/     IncidentAdapter, NotificationAdapter, MembreAdapter (RecyclerView), RaccourciAdapter (GridView)
+    activities/   10 écrans, navigation par Intent
+    adapters/     listes (RecyclerView avec DiffUtil, GridView)
     models/       Entreprise, Zone, Invitation, Utilisateur, Incident, HistoriqueStatut, ActionCorrective, Notification
-    config/       FirebaseConfig (tout Firebase), WorkerConfig (push), NotificationService (réception FCM)
-    ia/           AIService (ML Kit + Gemini)
-    utils/        Constantes, DateUtils, ImageUtils, UiUtils, RappelWorker
-firestore.rules   règles de sécurité (notre « serveur »)
-tests-regles/     37 tests des règles sur l'émulateur Firestore
-worker/           Cloudflare Worker des notifications push (TypeScript)
-donnees-demo/     données de démonstration pour l'émulateur local
-docs/             documents du projet et de la soutenance
+    config/       FirebaseConfig (tout Firebase), WorkerConfig (push), NotificationService (FCM)
+    ia/           AIService (ML Kit + Gemini, cache, limite quotidienne)
+    utils/        dates, images (cache et décodage en arrière-plan), interface, rappels WorkManager
+firestore.rules   règles de sécurité
+tests-regles/     tests des règles sur l'émulateur Firestore
+worker/           Worker des notifications (TypeScript) et ses tests
+docs/             documentation du projet
 ```
 
-Stack : Java 17 · vues XML Material 3 · ViewBinding · Firebase Auth + Firestore + Messaging + AI Logic · ML Kit · MPAndroidChart · WorkManager · minSdk 26 / targetSdk 36 · AGP 9.3.3 · Gradle 9.6.0.
+**Technologies.** Java 17, vues XML Material 3, ViewBinding, Firebase Auth, Firestore, Cloud Messaging et AI Logic, ML Kit Image Labeling, MPAndroidChart, WorkManager, Cloudflare Workers. minSdk 26, targetSdk 36.
 
-## Lancer l'application (sans compte Firebase, avec l'émulateur local)
+## Sécurité et qualité
 
-Il faut Android Studio (et son émulateur) et **Node.js LTS** (https://nodejs.org).
+| Vérification | Résultat |
+|---|---|
+| Tests des règles Firestore (isolation des entreprises, rôles, clôture avec preuve) | 42 tests |
+| Tests unitaires (IA, modèles, résumé du tableau de bord) | 23 tests |
+| Tests de sécurité du Worker (identifiants refusés s'ils sortent de l'entreprise) | 4 tests |
+| Android Lint | 0 erreur |
+| Version release | R8 (code réduit et renommé), aucun journal de débogage |
 
-1. Démarrer l'émulateur Firebase avec les données de démo (laisser ce terminal ouvert) :
+Les secrets (compte de service Firebase) restent dans le Worker, jamais dans l'application ni dans le dépôt.
+
+## Lancer le projet
+
+Il faut Android Studio et Node.js LTS. Sans compte Firebase, la version de debug se connecte toute seule à l'émulateur Firebase local.
+
+1. Démarrer l'émulateur Firebase avec les données de démonstration (laisser ce terminal ouvert) :
 
 ```powershell
 cd tests-regles; npm install; npm run demo
 ```
 
-2. Ouvrir le projet dans Android Studio (File → Open → ce dossier) puis ▶ **Run** sur un émulateur Android.
-   En ligne de commande :
+2. Ouvrir le projet dans Android Studio, puis **Run** sur un émulateur Android. En ligne de commande :
 
 ```powershell
-$env:JAVA_HOME="C:\Program Files\Android\Android Studio\jbr"; .\gradlew installDebug
+.\gradlew installDebug
 ```
 
-Sans `google-services.json`, l'application de debug se connecte automatiquement à l'émulateur local (projet `demo-safework`). L'interface de l'émulateur est sur http://127.0.0.1:4000.
+Comptes de démonstration, valables **uniquement sur l'émulateur local** : `chef@safework.fr` (admin) et `marc@safework.fr` (ouvrier), mot de passe `demo1234`.
 
-### Comptes de démonstration (émulateur local uniquement)
-
-| Rôle | E-mail | Mot de passe |
-|---|---|---|
-| Admin (responsable) | `chef@safework.fr` | `demo1234` |
-| Ouvrier | `marc@safework.fr` | `demo1234` |
-
-Entreprise « Chantier Demo » avec 3 zones et 2 incidents. Codes d'invitation déjà créés : `ACZ87LZX` (ouvrier) et `D9489U5C` (responsable), valables jusqu'au 05/12/2026 ; l'admin peut en générer d'autres dans Profil → « Gérer l'équipe et les zones ».
-
-## Tests
+### Tests
 
 ```powershell
-.\gradlew testDebugUnitTest
-```
-```powershell
-.\gradlew lintDebug
+.\gradlew testDebugUnitTest lintDebug
 ```
 ```powershell
 cd tests-regles; npm test
 ```
 ```powershell
-cd worker; npm install; npm run verifier
+cd worker; npm install; npm test
 ```
 
-## Passer au vrai projet Firebase (à faire par vous, gratuit)
+### Vrai projet Firebase, notifications et version signée
 
-1. https://console.firebase.google.com → « Ajouter un projet » → **rester sur le plan Spark** (ne jamais passer en Blaze).
-2. Ajouter une application Android, package **`com.safework.app`**, télécharger `google-services.json` dans `app/` (il est ignoré par Git).
-3. **Authentication** → activer « E-mail/Mot de passe ». **Firestore** → créer la base (mode production, région `eur3`).
-4. Publier les règles : `cd tests-regles; npx firebase login; npx firebase deploy --only firestore:rules --project <id-du-projet>`.
-5. **Firebase AI Logic** → « Commencer » → fournisseur **Gemini Developer API** (niveau gratuit). C'est ce qui active les vraies suggestions de l'IA.
-6. Recompiler : avec `google-services.json`, l'app utilise le vrai projet (l'émulateur n'est plus utilisé).
+La configuration complète (projet Firebase sur le plan gratuit, Worker Cloudflare, clé de signature) est décrite pas à pas dans [l'installation complète](docs/09_INSTALLATION.md). Les fichiers sensibles (`google-services.json` de production, clé de signature, `keystore.properties`) ne sont jamais versionnés.
 
-## Notifications push (Cloudflare Worker, gratuit)
+## Documentation
 
-1. Compte gratuit sur https://dash.cloudflare.com/sign-up (sans carte).
-2. Console Firebase → Paramètres du projet → Comptes de service → « Générer une nouvelle clé privée » (fichier JSON, **à ne jamais mettre dans Git**).
-3. Dans `worker/` :
+| Document | Contenu |
+|---|---|
+| [Guide complet](docs/05_GUIDE_COMPLET.md) | Toute l'application, fichier par fichier, avec des extraits de code |
+| [Installation complète](docs/09_INSTALLATION.md) | Vrai projet Firebase, Worker de notifications, version signée |
+| [Évaluation de l'IA](docs/04_EVAL_IA.md) | Test sur 16 vraies photos, architecture de l'IA |
+| [Tests](docs/03_TESTS_V2.md) | Parcours testés de bout en bout, captures |
+| [Audit et feuille de route](docs/07_AUDIT_ET_FEUILLE_DE_ROUTE.md) | Ce qui est fait, ce qui reste, priorités |
+| [Protection et sécurité](docs/08_PROTECTION_ANTI_COPIE.md) | Ce qui protège le projet, audit du Worker |
+| [Identité visuelle](docs/identite/README.md) | Le symbole « Parole », couleurs, règles d'usage |
+| [Étude de marché](docs/marketing/ETUDE_MARCHE.md) | Chiffres sourcés, concurrents, segments |
+| [Dossier de soutenance](docs/SOUTENANCE_V2.md) | Schémas, scénario de démonstration |
 
-```powershell
-npx wrangler login
-```
-```powershell
-npx wrangler kv namespace create CACHE
-```
+## Auteur
 
-   Coller l'identifiant obtenu et l'id du projet Firebase dans `wrangler.toml`, puis :
+Yassine Aounallah. Projet réalisé dans le cadre d'un mini-projet de développement mobile Android.
 
-```powershell
-npx wrangler secret put FIREBASE_SERVICE_ACCOUNT
-```
-```powershell
-npm run deployer
-```
+## Licence
 
-4. Mettre l'adresse du Worker dans `gradle.properties` : `safework.workerUrl=https://safework-notifications.<vous>.workers.dev`, puis recompiler.
-
-Sans Worker, les notifications in-app (cloche, écran Notifications) fonctionnent quand même.
-
-## Release (APK signé)
-
-La clé de signature se crée **vous-mêmes** (elle ne doit jamais être dans Git) :
-
-```powershell
-keytool -genkeypair -v -keystore safework-release.jks -keyalg RSA -keysize 2048 -validity 10000 -alias safework
-```
-
-Ensuite : `keystore.properties` (ignoré par Git) + `signingConfigs` dans `app/build.gradle.kts`, puis `.\gradlew assembleRelease`.
+Code source sous licence propriétaire, tous droits réservés : voir [LICENSE](LICENSE). SafeWork aide à signaler les dangers ; il ne remplace pas les secours. En cas de danger grave et immédiat, appelez le 112.

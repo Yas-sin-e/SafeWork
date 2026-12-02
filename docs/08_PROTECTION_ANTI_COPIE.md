@@ -13,7 +13,7 @@
 | Protection | Ce qu'elle empêche | État |
 |---|---|---|
 | **Droit d'auteur** (automatique dès la création, sans démarche) | Copier le code, le design, les textes | ✅ Actif, précisé par le fichier [`LICENSE`](../LICENSE) (« Tous droits réservés ») |
-| **Dépôt GitHub privé** | Lire le code source | ✅ Privé |
+| **Dépôt GitHub** | ⚠️ Le dépôt `Yas-sin-e/SafeWork` est **public** : tout le monde peut lire le code (utile comme portfolio, mais le code est copiable). Le passer en privé protège le code ; le laisser public le montre aux recruteurs. Décision à prendre | ⚠️ Public |
 | **R8 en version release** | Le code est réduit et renommé (`seConnecter()` devient `a()`), donc difficile à lire après décompilation | ✅ `isMinifyEnabled = true` |
 | **Aucun journal de débogage en release** | Lire les réponses de Gemini et le fonctionnement de l'IA avec `adb logcat` | ✅ Ajouté aujourd'hui (`proguard-rules.pro`) |
 | **La sécurité est sur le serveur** | Les règles Firestore et le Worker Cloudflare ne sont **pas** dans l'APK. Copier l'appli ne donne ni la base, ni les règles, ni les données | ✅ |

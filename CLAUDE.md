@@ -42,7 +42,7 @@ Travaille de façon autonome, **phase par phase** (voir section 11). À la fin d
 | **Nom** | SafeWork |
 | **Sous-titre** | Signalement et suivi des incidents de sécurité au travail |
 | **Type** | Application mobile Android, modèle SaaS multi-entreprises |
-| **Binôme** | Yassine Aounallah et Yassine Laribi |
+| **Auteur** | Yassine Aounallah |
 | **Cadre** | Mini-projet — Développement mobile Android |
 | **Langue de l'interface** | **100 % français** (tous les textes dans `res/values/strings.xml`, aucun texte en dur) |
 

@@ -158,9 +158,9 @@ def carrousel(chemin):
     entete(c, 2)
     c.setFillColor(ORANGE)
     c.setFont("Gras", 260)
-    c.drawString(80, H - 470, "764")
-    lignes(c, 90, H - 560, ["décès par accident du travail", "en France en 2024."], "Gras", 64, BLANC, 1.15)
-    lignes(c, 90, H - 730, ["Source : Assurance Maladie – Risques professionnels,", "rapport annuel 2024."], "Texte", 28, GRIS, 1.3)
+    c.drawString(80, H - 470, "783")
+    lignes(c, 90, H - 560, ["décès par accident du travail", "en France en 2025."], "Gras", 64, BLANC, 1.15)
+    lignes(c, 90, H - 730, ["Source : Assurance Maladie – Risques professionnels,", "chiffres 2025 publiés en octobre 2026."], "Texte", 28, GRIS, 1.3)
     lignes(c, 90, H - 900, ["Et combien de dangers jamais signalés ?", ""], "Gras", 46, BLANC)
     lignes(c, 90, H - 980, ["À l'oral, sur papier ou sur WhatsApp : le responsable", "sécurité l'apprend trop tard, et rien n'est tracé."],
            "Texte", 38, GRIS, 1.35)
@@ -330,7 +330,7 @@ def plaquette(chemin):
 
     y = h - 345
     lignes(c, m, y, ["Le problème"], "Gras", 16, texte_fonce)
-    y = paragraphe(c, m, y - 20, "En France, 764 personnes sont mortes d'un accident du travail en 2024 (Assurance Maladie). "
+    y = paragraphe(c, m, y - 20, "En France, 783 personnes sont mortes d'un accident du travail en 2025 (Assurance Maladie, octobre 2026). "
                    "Avant un accident, il y a souvent des dangers visibles et des presque-accidents que personne ne signale : "
                    "à l'oral, sur papier ou sur WhatsApp, le responsable l'apprend trop tard et rien n'est tracé.",
                    "Texte", 11, gris_fonce, colonne)

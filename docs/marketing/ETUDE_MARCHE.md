@@ -12,7 +12,8 @@
 |---|---|
 | **Près de 3 millions** de personnes meurent chaque année à cause du travail (accidents + maladies), dont **330 000** par accident du travail | Organisation internationale du Travail (OIT), estimations 2023 sur les données 2019 |
 | **Plus de 395 millions** de travailleurs subissent chaque année un accident du travail non mortel | OIT, 2023 |
-| En France, **764 décès** par accident du travail en 2024 (759 en 2023), **1 297** décès liés au travail au total | Assurance Maladie – Risques professionnels, rapport annuel 2024 (publié en novembre 2025) |
+| En France, **783 décès** par accident du travail en 2025 (764 en 2024, 759 en 2023), **1 331** décès liés au travail au total (783 accidents du travail, 344 accidents de trajet, 204 maladies professionnelles) | Assurance Maladie – Risques professionnels, chiffres 2025 présentés le 13 octobre 2026 |
+| En France, **551 225** accidents du travail avec arrêt ou incapacité permanente en 2025 (+0,3 %) | Même communiqué, cité par Addéo Conseil |
 | En France, **26,4 accidents** pour 1 000 salariés en 2024 | Même rapport |
 
 **Ce que ça veut dire pour SafeWork :** chaque accident est souvent précédé de dangers visibles et de presque-accidents que personne n'a signalés. Plus on signale tôt, plus on peut agir avant l'accident. C'est exactement le rôle de SafeWork.
@@ -111,6 +112,9 @@ La consigne actuelle est « 100 % gratuit » et le champ `plan` de l'entreprise 
 ## Sources
 
 - [OIT — Près de 3 millions de personnes meurent d'accidents et de maladies liés au travail](https://www.ilo.org/resource/news/nearly-3-million-people-die-work-related-accidents-and-diseases)
+- [Addéo Conseil — Accidents du travail 2025 : 783 décès](https://www.addeoconseil.fr/2026/10/20/accidents-travail-2025-783-deces/)
+- [Laboris — Morts au travail : records confirmés par l'Assurance maladie (chiffres 2025)](https://laboris-info.fr/morts-au-travail-tristes-records-confirmes-par-lassurance-maladie/)
+- [Assurance Maladie — Les principaux chiffres de la branche AT/MP en 2025 (communiqué)](https://www.assurance-maladie.ameli.fr/presse/2026-10-13-cp-sinistralite-2025)
 - [Vie-publique.fr — Accidents du travail mortels : 764 décès en 2024](https://www.vie-publique.fr/en-bref/301137-accidents-du-travail-mortels-764-deces-en-2024)
 - [Previssima — 764 morts au travail en 2024](https://www.previssima.fr/actualite/prevoyance-764-morts-travail-2024-record.html)
 - [Econostrum — 764 salariés morts sur leur lieu de travail en 2024](https://econostrum.info/?p=125987)
