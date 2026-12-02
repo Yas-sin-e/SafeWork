@@ -68,23 +68,9 @@ Toutes les captures sont de **vraies captures de l'appli** avec des données de 
 
 ## 6. Textes prêts à publier
 
-### 6.1 LinkedIn — post de lancement (avec le visuel 01)
+### 6.1 LinkedIn — post de lancement (avec le carrousel PDF)
 
-> 🦺 Dans beaucoup d'usines et de chantiers, un danger repéré par un ouvrier finit… dans une conversation à la machine à café.
->
-> Nous avons créé **SafeWork**, une application Android qui permet de **signaler un danger en moins de 30 secondes** :
-> 📸 une photo, 📍 la position, ⚠️ la gravité, et le responsable sécurité est prévenu tout de suite.
->
-> Ce qui la rend différente :
-> ✅ l'IA lit la photo et pré-remplit le signalement (l'humain vérifie toujours) ;
-> ✅ elle fonctionne même sans réseau ;
-> ✅ chaque incident est suivi jusqu'à sa résolution, avec une photo de preuve ;
-> ✅ un tableau de bord montre les zones à risque.
->
-> Projet réalisé par Yassine Aounallah et Yassine Laribi dans le cadre de notre mini-projet de développement Android.
-> Vos retours de responsables HSE et de chefs de chantier nous intéressent beaucoup 👇
->
-> #SantéSécuritéAuTravail #HSE #QHSE #Prévention #Android #IA
+Texte à jour, écrit à la première personne : voir le [guide de publication](GUIDE_PUBLICATION.md), section 4.1 (français) et 4.2 (anglais).
 
 ### 6.2 LinkedIn — post sur l'IA (avec le visuel 02)
 
@@ -96,7 +82,7 @@ Toutes les captures sont de **vraies captures de l'appli** avec des données de 
 >
 > Mais rien n'est envoyé sans validation humaine : chaque suggestion est modifiable. Et quand l'équipe corrige l'IA, ces corrections sont réutilisées pour les analyses suivantes.
 >
-> Sur notre test avec 16 vraies photos de dangers, l'IA a proposé le bon type 15 fois.
+> Lors d'un test sur 16 vraies photos de dangers, l'IA a proposé le bon type 15 fois.
 >
 > #IA #SécuritéAuTravail #Prévention #Innovation
 
@@ -115,7 +101,7 @@ Toutes les captures sont de **vraies captures de l'appli** avec des données de 
 >
 > Sur vos sites, combien de presque-accidents ne remontent jamais jusqu'à vous ?
 >
-> Nous avons développé **SafeWork**, une application Android gratuite :
+> J'ai développé **SafeWork**, une application Android gratuite :
 > - vos équipes signalent un danger en moins de 30 secondes (photo, position, gravité) ;
 > - vous êtes prévenu immédiatement, vous assignez une action avec une échéance ;
 > - l'incident est clôturé avec une photo de preuve, et tout reste dans l'historique ;

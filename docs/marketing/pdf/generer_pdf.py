@@ -139,7 +139,7 @@ def glissez(c):
 def carrousel(chemin):
     c = canvas.Canvas(chemin, pagesize=(L, H))
     c.setTitle("SafeWork : un danger ? Signalé en 30 secondes")
-    c.setAuthor("Yassine Aounallah et Yassine Laribi")
+    c.setAuthor("Yassine Aounallah")
     c.setSubject("Application Android de signalement des dangers au travail")
 
     # 1. Couverture
@@ -194,7 +194,7 @@ def carrousel(chemin):
                            "Tout reste modifiable", "Apprend des corrections de l'équipe"], 34)
     c.setFillColor(NAVY2)
     c.roundRect(70, 110, 470, 260, 28, stroke=0, fill=1)
-    lignes(c, 100, 310, ["Notre test sur", "16 vraies photos :"], "Texte", 32, GRIS, 1.25)
+    lignes(c, 100, 310, ["Test réalisé sur", "16 vraies photos :"], "Texte", 32, GRIS, 1.25)
     lignes(c, 100, 175, ["15 / 16"], "Gras", 84, ORANGE)
     lignes(c, 100, 135, ["bien classées"], "Texte", 30, GRIS)
     telephone(c, "ia", 590, -180, 430)
@@ -266,15 +266,15 @@ def carrousel(chemin):
     # 8. Appel à l'action
     fond(c, L, H)
     entete(c, 8)
-    lignes(c, 70, H - 300, ["On cherche", "2 entreprises", "pilotes."], "Gras", 100, BLANC, 1.08)
+    lignes(c, 70, H - 300, ["Je cherche", "2 entreprises", "pilotes."], "Gras", 100, BLANC, 1.08)
     lignes(c, 70, H - 690, ["Responsable HSE, chef de chantier, gérant de PME :", "testez SafeWork avec votre équipe pendant",
                             "2 semaines, gratuitement."], "Texte", 38, GRIS, 1.35)
     c.setFillColor(ORANGE)
     c.roundRect(70, H - 1000, 700, 110, 55, stroke=0, fill=1)
     c.setFillColor(NAVY)
     c.setFont("Gras", 42)
-    c.drawCentredString(420, H - 958, "Écrivez-nous en message privé")
-    lignes(c, 70, 230, ["Projet de Yassine Aounallah et Yassine Laribi"], "Gras", 30, BLANC)
+    c.drawCentredString(420, H - 958, "Écrivez-moi en message privé")
+    lignes(c, 70, 230, ["Créé par Yassine Aounallah"], "Gras", 30, BLANC)
     lignes(c, 70, 150, ["SafeWork aide à signaler les dangers. Il ne remplace pas les secours :",
                         "en cas de danger grave et immédiat, appelez le 112."], "Texte", 24, GRIS, 1.35)
     c.showPage()
@@ -308,7 +308,7 @@ def plaquette(chemin):
     l, h = A4
     c = canvas.Canvas(chemin, pagesize=A4)
     c.setTitle("SafeWork : présentation")
-    c.setAuthor("Yassine Aounallah et Yassine Laribi")
+    c.setAuthor("Yassine Aounallah")
     m = 44
     texte_fonce, gris_fonce = rgb(15, 35, 64), rgb(80, 95, 120)
 
@@ -350,7 +350,7 @@ def plaquette(chemin):
         y = paragraphe(c, m + 26, y, t, "Texte", 11, gris_fonce, colonne - 26) - 6
 
     # Bande de 4 chiffres vérifiés
-    chiffres = [("30 s", "pour signaler un danger"), ("15 / 16", "photos réelles bien classées par l'IA (notre test)"),
+    chiffres = [("30 s", "pour signaler un danger"), ("15 / 16", "photos réelles bien classées par l'IA (test réalisé)"),
                 ("42 tests", "vérifient les règles de sécurité des données"), ("0 €", "gratuit, sans carte bancaire")]
     ecart = 12
     lc = (l - 2 * m - 3 * ecart) / 4
@@ -370,7 +370,7 @@ def plaquette(chemin):
     blocs = [
         ("IA qui aide, humain qui décide", "ML Kit reconnaît les objets sur le téléphone, même sans réseau ; Gemini propose le type, "
          "la gravité et des actions correctives. Tout reste modifiable, et l'IA réutilise les corrections de l'équipe. "
-         "Sur notre test avec 16 vraies photos de dangers, le bon type a été proposé 15 fois."),
+         "Lors d'un test sur 16 vraies photos de dangers, le bon type a été proposé 15 fois."),
         ("Suivi complet", "Ouvert → En traitement → Résolu, action corrective avec responsable et échéance, photo de preuve "
          "obligatoire pour clôturer, historique daté, notification à chaque étape."),
         ("Tableau de bord", "Incidents par zone et par gravité, temps moyen de résolution, évolution dans le temps, résumé "
@@ -419,12 +419,12 @@ def plaquette(chemin):
     hb = 150
     c.setFillColor(NAVY)
     c.roundRect(m, 60, l - 2 * m, hb, 14, stroke=0, fill=1)
-    lignes(c, m + 24, 60 + hb - 38, ["On cherche 2 entreprises pilotes"], "Gras", 18, BLANC)
-    paragraphe(c, m + 24, 60 + hb - 64, "Testez SafeWork gratuitement avec votre équipe pendant 2 semaines. Nous mesurons avec "
+    lignes(c, m + 24, 60 + hb - 38, ["Je cherche 2 entreprises pilotes"], "Gras", 18, BLANC)
+    paragraphe(c, m + 24, 60 + hb - 64, "Testez SafeWork gratuitement avec votre équipe pendant 2 semaines. Je mesure avec "
                "vous le nombre de signalements et le temps de résolution, avant et après.", "Texte", 11, GRIS, l - 2 * m - 48)
     c.setFillColor(ORANGE)
     c.setFont("Gras", 12)
-    c.drawString(m + 24, 60 + 22, "Contact : message privé sur LinkedIn · Yassine Aounallah et Yassine Laribi")
+    c.drawString(m + 24, 60 + 22, "Contact : Yassine Aounallah, en message privé sur LinkedIn")
     c.setFillColor(gris_fonce)
     c.setFont("Texte", 8.5)
     c.drawString(m, 36, "SafeWork aide à signaler les dangers ; il ne remplace pas les secours. En cas de danger grave et immédiat : 112.")

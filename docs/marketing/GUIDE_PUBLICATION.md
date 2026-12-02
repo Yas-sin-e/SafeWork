@@ -16,7 +16,7 @@ Pour modifier les PDF : changer [`pdf/generer_pdf.py`](pdf/generer_pdf.py) puis 
 
 ## 2. Avant de publier (5 minutes)
 
-- [ ] **Accord de Yassine Laribi** : son nom est dans les PDF. Il doit être d'accord, et vous pouvez publier tous les deux le même jour.
+- [ ] **Relire le PDF une dernière fois** : nom, chiffres, captures.
 - [ ] **Profil LinkedIn à jour** : photo, titre (ex. « Étudiant en développement mobile · Créateur de SafeWork »), section « Projets » avec SafeWork.
 - [ ] **Pas de lien de téléchargement public pour l'instant** : l'APK n'est pas diffusé publiquement. On invite donc à écrire en **message privé** pour une démo ou un pilote (c'est ce que disent les PDF).
 - [ ] Pour une campagne publique à grande échelle (pas pour un post de présentation), vérifier d'abord le nom « SafeWork » : il est déjà utilisé par des organismes de sécurité au travail (voir [08_PROTECTION](../08_PROTECTION_ANTI_COPIE.md)).
@@ -37,49 +37,39 @@ Pour modifier les PDF : changer [`pdf/generer_pdf.py`](pdf/generer_pdf.py) puis 
 
 ### 4.1 LinkedIn en français (France et pays francophones)
 
-> 🦺 Ce câble dénudé, tout le monde l'a vu. Personne ne l'a signalé.
+> Sur un chantier ou dans un atelier, un câble dénudé peut rester au sol des jours entiers : chacun pense que quelqu'un d'autre l'a déjà signalé. En France, 764 personnes sont mortes d'un accident du travail en 2024 (Assurance Maladie), et avant un accident il y a souvent un danger que personne n'a fait remonter.
 >
-> En France, 764 personnes sont mortes d'un accident du travail en 2024. Avant un accident, il y a souvent des dangers visibles que personne ne remonte : à l'oral, sur papier ou sur WhatsApp, le responsable sécurité l'apprend trop tard.
+> J'ai développé SafeWork, une application Android pour signaler un danger en 30 secondes. L'ouvrier prend une photo, l'IA propose le type de danger et la gravité, il vérifie et il envoie. Le responsable sécurité reçoit une notification, assigne une action avec une échéance et clôture le dossier avec une photo de preuve.
 >
-> Avec Yassine Laribi, nous avons créé **SafeWork**, une application Android qui permet de **signaler un danger en 30 secondes** :
-> 📸 une photo
-> 🤖 l'IA propose le type et la gravité (l'humain vérifie toujours)
-> 🔔 le responsable est prévenu tout de suite, et suit le danger jusqu'à sa résolution, preuve à l'appui
+> L'appli fonctionne sans réseau, elle est gratuite et entièrement en français. Lors d'un test sur 16 vraies photos de dangers, l'IA a proposé le bon type 15 fois.
 >
-> Elle marche sans réseau, elle est gratuite et 100 % en français.
+> Je cherche deux entreprises (industrie, BTP, logistique) prêtes à la tester avec une équipe pendant deux semaines. Si vous êtes responsable HSE, chef de chantier ou gérant de PME, écrivez-moi en message privé. Et si vous avez déjà un outil, dites-moi en commentaire ce qui lui manque.
 >
-> 👉 Nous cherchons **2 entreprises pilotes** (industrie, BTP, logistique) pour la tester pendant 2 semaines. Responsable HSE, chef de chantier, gérant de PME : écrivez-nous en message privé, ou dites-nous en commentaire ce qui manque à votre outil actuel.
+> Les 8 pages ci-dessous montrent l'appli écran par écran.
 >
-> #SantéSécuritéAuTravail #QHSE #HSE #Prévention #BTP #Industrie #Android
+> #SantéSécuritéAuTravail #QHSE #HSE #Prévention #BTP #Industrie
 
 ### 4.2 LinkedIn en anglais (tous les autres pays)
 
-> 🦺 Everyone saw that exposed cable. Nobody reported it.
+> On a building site, an exposed cable can sit on the floor for days because everyone assumes someone else has already reported it. The ILO estimates that close to 3 million people die every year from work-related accidents and diseases, and an accident is often preceded by a hazard nobody reported.
 >
-> Close to 3 million people die every year from work-related accidents and diseases, according to the ILO. Many accidents are preceded by hazards that nobody reports, because reporting is slow, done on paper, or never followed up.
+> I built SafeWork, an Android app for reporting a workplace hazard in 30 seconds. A worker takes a photo, the AI suggests the hazard type and severity, the worker checks it and sends it. The safety manager gets a notification, assigns a corrective action with a deadline, and closes the case with a photo as proof.
 >
-> With Yassine Laribi, we built **SafeWork**, an Android app to **report a workplace hazard in 30 seconds**:
-> 📸 take a photo
-> 🤖 AI suggests the hazard type and severity (a human always confirms)
-> 🔔 the safety manager is notified instantly and tracks the hazard until it is fixed, with photo proof
+> It works offline and it's free. The interface is in French for now, and other languages are planned. In a test on 16 real hazard photos, the AI suggested the right type 15 times.
 >
-> It works offline and it is free. The interface is in French for now; other languages are on our roadmap.
+> If you work in EHS, how do people report hazards on your sites today? I'd like to hear what works and what doesn't, in the comments or by message.
 >
-> 👉 We'd love feedback from EHS professionals: what does your current hazard reporting process look like? Comments and DMs welcome.
->
-> #WorkplaceSafety #EHS #OSH #NearMiss #HSE #SafetyFirst #Android
+> #WorkplaceSafety #EHS #OSH #NearMiss #HSE
 
-> Le carrousel PDF est en français : en anglais, publie plutôt **une image** (visuel 01) ou le PDF avec ce texte, en précisant que l'appli est en français pour l'instant.
+> Le carrousel PDF est en français : en anglais, publie plutôt **une image** (visuel 01) avec ce texte.
 
 ### 4.3 Groupe Facebook (BTP, QHSE, prévention)
 
-> Bonjour à tous 👋 Nous sommes deux étudiants en développement mobile et nous avons créé SafeWork, une appli Android gratuite pour signaler un danger au travail en 30 secondes (photo, IA qui propose le type et la gravité, suivi jusqu'à la résolution).
-> Nous cherchons des retours de gens du terrain : qu'est-ce qui vous empêche aujourd'hui de signaler un danger ? Merci d'avance 🙏
-> (Si ce message n'est pas autorisé dans le groupe, dites-le-moi et je le retire.)
+> Bonjour à tous. J'ai développé SafeWork, une appli Android gratuite pour signaler un danger au travail en 30 secondes : une photo, l'IA propose le type et la gravité, et le responsable suit le danger jusqu'à ce qu'il soit réglé. Je cherche des avis de gens du terrain : qu'est-ce qui vous empêche aujourd'hui de signaler un danger ? Si ce message n'est pas autorisé dans le groupe, dites-le-moi et je le retire.
 
 ### 4.4 Message privé à un responsable HSE (seulement à quelqu'un qui a réagi à ton post)
 
-> Bonjour [Prénom], merci pour votre réaction à notre post sur SafeWork ! Je serais ravi d'avoir votre avis de professionnel : seriez-vous d'accord pour un appel de 15 minutes, ou pour tester l'appli avec une équipe pendant 2 semaines ? Je vous joins notre plaquette (2 pages). Bonne journée, [Ton prénom]
+> Bonjour [Prénom], merci d'avoir réagi à mon post sur SafeWork. Votre avis de professionnel m'intéresse : seriez-vous d'accord pour un appel de 15 minutes, ou pour tester l'appli avec une équipe pendant deux semaines ? Je vous joins la plaquette de deux pages. Bonne journée, Yassine
 
 ## 5. Où publier
 
@@ -87,7 +77,7 @@ Pour modifier les PDF : changer [`pdf/generer_pdf.py`](pdf/generer_pdf.py) puis 
 
 | Où | Format | Pourquoi | Attention |
 |---|---|---|---|
-| **LinkedIn** (ton profil + celui de Yassine Laribi) | Carrousel PDF + texte 4.1 | Les responsables HSE, QHSE et chefs de chantier y sont | Publier depuis vos profils, pas depuis une fausse page entreprise |
+| **LinkedIn** (ton profil) | Carrousel PDF + texte 4.1 | Les responsables HSE, QHSE et chefs de chantier y sont | Publier depuis ton vrai profil, pas depuis une fausse page entreprise |
 | **Groupes LinkedIn** | Texte 4.1 + PDF | Tape « QHSE », « HSE », « prévention des risques », « BTP » dans la recherche, onglet « Groupes » | Lire les règles de chaque groupe ; ne pas poster le même message dans 20 groupes le même jour |
 | **Groupes Facebook** BTP / chantier / QHSE | Texte 4.3 + visuel 01 | Beaucoup de gens de terrain | Certains groupes interdisent la promotion : demander à l'admin |
 | **Ton école / IUT** | Plaquette A4, carrousel | Réseau des anciens, enseignants, incubateur de l'école | Demander au service communication ou à l'incubateur |
@@ -114,7 +104,7 @@ Pour modifier les PDF : changer [`pdf/generer_pdf.py`](pdf/generer_pdf.py) puis 
 
 | Semaine | Action |
 |---|---|
-| 1 | Carrousel PDF sur LinkedIn (vos 2 profils, texte 4.1). Répondre à tous les commentaires |
+| 1 | Carrousel PDF sur LinkedIn (ton profil, texte 4.1). Répondre à tous les commentaires |
 | 2 | Visuel 02 (IA) sur LinkedIn + post en anglais (4.2). Partage dans 2 ou 3 groupes |
 | 3 | Vidéo de 30 s (TikTok, Reels, Shorts) + story 05. Plaquette envoyée aux personnes intéressées |
 | 4 | Bilan : combien de messages, combien de candidats pilotes ? Post « ce qu'on a appris » avec les vrais retours |
