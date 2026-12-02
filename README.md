@@ -9,6 +9,8 @@ Binôme : Yassine Aounallah et Yassine Laribi. Mini-projet de développement mob
 |---|---|
 | [`docs/05_GUIDE_COMPLET.md`](docs/05_GUIDE_COMPLET.md) | **Guide complet, à lire en premier** : toute l'application de la création aux tests, la base de données et comment la voir, les décisions de l'IA vérifiées |
 | [`docs/07_AUDIT_ET_FEUILLE_DE_ROUTE.md`](docs/07_AUDIT_ET_FEUILLE_DE_ROUTE.md) | Audit complet (textes coupés corrigés, testés de 100 % à 200 % de police), priorités P0/P1/P2, pourquoi on garde Java |
+| [`docs/08_PROTECTION_ANTI_COPIE.md`](docs/08_PROTECTION_ANTI_COPIE.md) | Protection contre la copie (droit d'auteur, R8, secrets côté serveur), audit de sécurité du Worker, comment lancer Strix |
+| [`docs/marketing/ETUDE_MARCHE.md`](docs/marketing/ETUDE_MARCHE.md) | Étude de marché sourcée : chiffres OIT et Assurance Maladie, DUERP, concurrents, segments, plan de validation client |
 | [`docs/marketing/KIT_MARKETING.md`](docs/marketing/KIT_MARKETING.md) | Kit marketing : positionnement, slogans, textes LinkedIn / Facebook / e-mail, script vidéo, [5 visuels](docs/marketing/visuels/) |
 | [`docs/PROMPT_MAITRE_V3.md`](docs/PROMPT_MAITRE_V3.md) | Prompt complet pour continuer le projet dans une nouvelle session Claude |
 | [`docs/04_EVAL_IA.md`](docs/04_EVAL_IA.md) | Évaluation de l'IA sur 16 vraies photos et architecture de l'IA (quota, apprentissage par corrections) |

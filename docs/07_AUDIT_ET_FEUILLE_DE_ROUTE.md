@@ -55,6 +55,15 @@ Lint : 0 erreur. Tests unitaires : 23/23.
 
 > ⚠️ Le point 1 touche `SafeWorkApp.java`, où tu as du travail non commité. Je ne l'ai pas modifié.
 
+### P0 bis — Fait le 02/12/2026 : fluidité et sécurité
+
+| Sujet | Résultat |
+|---|---|
+| **Fluidité** (commit `6acd076`) | Images décodées en arrière-plan et mises en cache, DiffUtil, démarrage depuis le cache, fond d'écran dessiné une fois. Émulateur : démarrage 5,4–8,6 s → 3,7–4,7 s ; images en retard 73 % → 35–55 % ; images lentes à cause du fil principal 8 → 0–2. À re-mesurer sur le S25 Ultra en version release (plus rapide que le debug) |
+| **Faille du Worker** | Identifiants non vérifiés dans l'URL Firestore : corrigé + 4 tests ; **à déployer** (voir [08_PROTECTION](08_PROTECTION_ANTI_COPIE.md), section 5) |
+| **Journaux de débogage** | Supprimés de la version release (R8) |
+| Taille de l'APK release | 49 Mo : à réduire plus tard (Android App Bundle si Play Store, ou vérifier les modèles ML Kit embarqués) |
+
 ### P1 — Pour une vraie entreprise (qualité produit)
 
 | # | Ajout | Bénéfice |

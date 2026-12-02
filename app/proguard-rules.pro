@@ -5,3 +5,12 @@
 # de champs et les règles de sécurité refusent l'écriture (PERMISSION_DENIED).
 -keep class com.safework.app.models.** { *; }
 -keepattributes Signature,*Annotation*,InnerClasses,EnclosingMethod
+
+# Protection de la version release : aucun journal de débogage (Log.v / Log.d / Log.i).
+# Sans cette règle, n'importe qui pourrait lire avec « adb logcat » les réponses de Gemini
+# et le fonctionnement interne de l'IA. Les avertissements et erreurs (Log.w / Log.e) restent.
+-assumenosideeffects class android.util.Log {
+    public static int v(...);
+    public static int d(...);
+    public static int i(...);
+}

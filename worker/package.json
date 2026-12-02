@@ -1,9 +1,11 @@
 {
   "name": "safework-worker",
   "private": true,
+  "type": "module",
   "description": "Notifications push SafeWork (Cloudflare Worker gratuit + FCM HTTP v1)",
   "scripts": {
-    "verifier": "tsc --noEmit && wrangler deploy --dry-run --outdir dist",
+    "test": "node --test \"test/*.test.mts\"",
+    "verifier": "tsc --noEmit && node --test \"test/*.test.mts\" && wrangler deploy --dry-run --outdir dist",
     "deployer": "wrangler deploy"
   },
   "devDependencies": {

@@ -19,7 +19,7 @@ export interface Env {
   CACHE: KVNamespace;
 }
 
-type Demande = { type: string; entrepriseId: string; incidentId: string };
+import { demandeValide, type Demande } from "./validation";
 
 export default {
   async fetch(requete: Request, env: Env): Promise<Response> {
@@ -36,9 +36,10 @@ export default {
       // 2. Anti-abus : 30 appels / minute / utilisateur
       if (!(await sousLaLimite(env, uid))) return json({ erreur: "Trop de demandes" }, 429);
 
-      const demande = (await requete.json()) as Demande;
-      if (!demande.entrepriseId || !demande.incidentId || !demande.type) {
-        return json({ erreur: "Paramètres manquants" }, 400);
+      let demande: Partial<Demande> | null = null;
+      try { demande = (await requete.json()) as Partial<Demande>; } catch { /* corps illisible */ }
+      if (!demandeValide(demande)) {
+        return json({ erreur: "Paramètres invalides" }, 400);
       }
 
       const acces = await jetonGoogle(env);
@@ -168,7 +169,8 @@ async function jetonGoogle(env: Env): Promise<string> {
     headers: { "Content-Type": "application/x-www-form-urlencoded" },
     body: `grant_type=urn%3Aietf%3Aparams%3Aoauth%3Agrant-type%3Ajwt-bearer&assertion=${assertion}`,
   });
-  const donnees = (await reponse.json()) as { access_token: string };
+  const donnees = (await reponse.json()) as { access_token?: string };
+  if (!reponse.ok || !donnees.access_token) throw new Error(`jeton Google refusé (${reponse.status})`);
   await env.CACHE.put("jeton_google", donnees.access_token, { expirationTtl: 3000 });
   return donnees.access_token;
 }
