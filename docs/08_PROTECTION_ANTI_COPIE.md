@@ -60,7 +60,7 @@ Aucune donnée ne pouvait être lue ni modifiée, mais l'isolation entre entrepr
 |---|---|
 | **Correction** | [`worker/src/validation.ts`](../worker/src/validation.ts) : seuls les identifiants faits de lettres, chiffres, `_` et `-` sont acceptés, et seulement les 3 types de notification connus |
 | **Tests** | [`worker/test/validation.test.mts`](../worker/test/validation.test.mts) : 4 tests, lancés avec `cd worker; npm test` |
-| **État** | ⚠️ Corrigé dans le code, **pas encore déployé** : le Worker en production a toujours la faille tant que `npm run deployer` n'a pas été lancé |
+| **État** | ✅ **Déployé le 02/12/2026** (version Cloudflare `d54e7c45`). Vérifié en ligne : 401 sans jeton valide, 404 hors de `/notifier`, secret du compte de service toujours présent. L'envoi d'une vraie notification n'a pas encore été retesté de bout en bout |
 
 Ce qui était déjà bien fait : la signature du jeton Firebase est vérifiée avec les clés publiques de Google, l'appelant doit être membre actif de l'entreprise, il y a une limite de 30 appels par minute, et les erreurs ne renvoient aucun détail interne.
 
@@ -73,7 +73,7 @@ Strix lance des agents IA qui attaquent l'appli pour de vrai et ne signalent que
 
 Cibles conseillées, qui appartiennent toutes au projet :
 - le **code** : `strix -n -t ./worker -t ./firestore.rules --scan-mode quick --max-budget 2` ;
-- le **Worker déployé** (après le déploiement de la correction) : `https://safework-notifications.yassineaounallah22.workers.dev`.
+- le **Worker déployé** : `https://safework-notifications.yassineaounallah22.workers.dev`.
 
 ## 6. Pour la soutenance
 
